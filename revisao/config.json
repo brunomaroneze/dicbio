@@ -1,0 +1,15 @@
+{
+  "repositorio": "brunomaroneze/dicbio",
+  "pasta_obras": "corpus_digital/obras",
+  "base_imagens": "imagens/",
+  "obras": [
+    {"id": "carvalhoaviso", "titulo": "Aviso á Gente do Mar (Mauran/Carvalho)", "ativa": true},
+    {"id": "observSemmedo", "titulo": "Observações Médicas Doutrinais (Semedo)", "ativa": true},
+    {"id": "anatomiasantucci", "titulo": "Anatomia do Corpo Humano (Santucci)", "ativa": true},
+    {"id": "diciovandelli", "titulo": "Diccionario dos Termos Technicos (Vandelli)", "ativa": true},
+    {"id": "compendio1brotero", "titulo": "Compendio de Botanica, tomo 1 (Brotero)", "ativa": true},
+    {"id": "compendio2brotero", "titulo": "Compendio de Botanica, tomo 2 (Brotero)", "ativa": true},
+    {"id": "fazendeiroimbert", "titulo": "Manual do Fazendeiro (Imbert)", "ativa": true},
+    {"id": "novaesfebreamarela", "titulo": "Febre amarela (Novais)", "ativa": true}
+  ]
+}

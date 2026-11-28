@@ -40,6 +40,8 @@
             <div class="mb-4 border-bottom pb-2">
                 <h2 class="mb-0 h4">{{ obra_atual.titulo }}</h2>
                 <p class="text-muted mb-0 small">{{ obra_atual.autor }}</p>
+                <p class="alert alert-light border py-1 px-2 mt-2 mb-0 small">Esta transcrição pode conter erros. Se encontrar algum, por favor, escreva para
+                    <a href="mailto:brunomaroneze@ufgd.edu.br?subject={{ 'Erro de transcrição: '|add:obra_atual.titulo|urlencode }}">brunomaroneze@ufgd.edu.br</a>, informando a obra e a página.</p>
             </div>
             {% endif %}
 
@@ -62,7 +64,14 @@
                 <img id="imagem-pagina-ativa" src="" alt="Imagem da página"
                     class="figure-img img-fluid rounded shadow-sm">
                 <figcaption id="legenda-pagina-ativa" class="figure-caption text-center mt-2">Página: -</figcaption>
+                {% if credito_imagens %}
+                {% with instituicao=credito_imagens.0 endereco=credito_imagens.1 situacao=credito_imagens.2 %}
+                <p class="small text-muted mb-0">Imagens: {% if endereco %}<a href="{{ endereco }}" target="_blank" rel="noopener">{{ instituicao }}</a>{% else %}{{ instituicao }}{% endif %} ({{ situacao }}).</p>
+                {% endwith %}
+                {% endif %}
             </figure>
+            <p id="imagem-indisponivel" class="small" hidden>Imagem indisponível.
+                <a target="_blank" rel="noopener">Ver no site de origem</a></p>
             <div class="d-flex justify-content-center mt-3">
                 <button class="btn btn-outline-secondary btn-sm me-2" id="prev-page-btn">
                     <i class="bi bi-arrow-left"></i> Página Anterior
