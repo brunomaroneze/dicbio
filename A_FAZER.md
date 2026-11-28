@@ -44,8 +44,10 @@ As etapas estão em ordem de dependência: cada uma pressupõe as anteriores (as
 - [ ] Divulgar nas listas do W3C OntoLex e da comunidade LLOD; considerar um artigo (por ex. conferência LDK ou periódico de dados/Semantic Web).
 
 ### 7. Integração entre o RDF e o córpus
-- [ ] Rodar `scripts/numerar_tags.py` quando o grafo for finalizado (incluir antes o Carvalho e o Imbert no `MAPA_OBRAS`).
-- [ ] Gerar as atestações e o `corpus_index.ttl` diretamente das anotações dos termos nos XML, num fluxo único e reproduzível, conferido pelo SHACL.
+- [ ] Rodar `scripts/numerar_tags.py` quando o grafo for finalizado (o Carvalho e o Imbert já estão no `MAPA_OBRAS`). Até lá, os `<term>` sem `xml:id` (o Semmedo quase inteiro, as marcações novas do Santucci) ficam fora do índice.
+- [x] Gerar as atestações e o `corpus_index.ttl` diretamente das anotações dos termos nos XML (`scripts/gerar_indice_ttl.py`; relatório em `relatorios/indice_corpus_revisao.csv`).
+- [ ] Conferir o `corpus_index.ttl` pelo SHACL junto com os verbetes.
+- [ ] Incluir em `sources.ttl` as obras do córpus que ainda faltam (Novaes, Carvalho, Imbert), para as atestações delas terem data.
 - [ ] Ligações externas (Wikidata, outros recursos lexicais) para os conceitos e as obras.
 
 ### 8. GraphRAG

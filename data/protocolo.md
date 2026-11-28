@@ -95,7 +95,7 @@
 - A propriedade "dicbio:attestationDate" indica o ano da atestação e a propriedade "dcterms:source" indica a fonte da datação. Só é necessário inserir a data e a fonte da atestação nos casos em que a atestação deriva de uma fonte externa ao córpus do projeto (primária ou secundária).
 
 - A atestação pode ser:
-- a) Uma ocorrência da acepção do termo no córpus do projeto (nesse caso, é gerada automaticamente);
+- a) Uma ocorrência da acepção do termo no córpus do projeto (nesse caso, é gerada automaticamente por `scripts/gerar_indice_ttl.py`: uma atestação por acepção e por obra, ligada por `dicbio:attestedByOccurrence` à ocorrência de contexto mais explicativo, com `dcterms:source` na obra e `dicbio:attestationDate` tirada do `dcterms:issued` da obra em `sources.ttl`);
 - b) Uma ocorrência da acepção do termo ou do seu étimo em alguma fonte primária, em geral localizada pelo Google Livros (caso em que a fonte deve ser inserida na lista de fontes);
 - c) Um registro da acepção do termo ou do seu étimo em alguma fonte secundária, em geral algum dicionário de latim ou grego.
 

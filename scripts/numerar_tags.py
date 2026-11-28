@@ -14,7 +14,10 @@ MAPA_OBRAS = {
     "diciovandelli.xml": "vandelli",
     "observSemmedo.xml": "semmedo",
     "novaesfebreamarela.xml": "novaes",
+    "carvalhoaviso.xml": "carvalho",
+    "fazendeiroimbert.xml": "imbert",
 }
+# O MAPA_OBRAS também é usado por gerar_indice_ttl.py.
 DIRETORIO_CORPUS = "corpus_digital/obras/"
 
 # Tags que queremos numerar e seus respectivos prefixos de ID

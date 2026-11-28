@@ -999,14 +999,15 @@ dsh:AttestationLinkedShape
         sh:message "Atestação solta: nenhuma acepção aponta para ela com dicbio:hasAttestation." ;
     ] .
 
-# Data sem fonte: ERRO — datação só se aplica a fontes externas ao córpus.
+# Data sem fonte: ERRO. (Nas atestações do córpus, a data e a fonte são
+# preenchidas juntas por scripts/gerar_indice_ttl.py.)
 dsh:AttestationDateSourceCoOccurrenceShape
     a sh:NodeShape ;
     sh:targetClass dicbio:Attestation ;
 
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Atestação com dicbio:attestationDate precisa ter dcterms:source — datação só se aplica a fontes externas ao córpus." ;
+        sh:message "Atestação com dicbio:attestationDate precisa ter dcterms:source." ;
         sh:select """
             PREFIX dicbio: <https://dicbio.fflch.usp.br/ontology/>
             PREFIX dcterms: <http://purl.org/dc/terms/>
