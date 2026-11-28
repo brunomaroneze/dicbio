@@ -546,12 +546,13 @@ dsh:EtymologyShape
         sh:message "Toda hipótese etimológica precisa de dicbio:confidenceLevel, com um dos 6 valores previstos (inclusive notApplicable, para pendingResearch/outOfScope)." ;
     ] ;
 
+    # A falta da argumentação é avisada em dsh:EtymologyArgumentationNoticeShape
+    # (dispensada para outOfScope); aqui só se confere o tipo do valor.
     sh:property [
         sh:path dicbio:etymologicalArgumentation ;
-        sh:minCount 1 ;
         sh:datatype rdf:langString ;
         sh:severity sh:Warning ;
-        sh:message "Recomenda-se sempre preencher dicbio:etymologicalArgumentation (explicação discursiva da hipótese)." ;
+        sh:message "dicbio:etymologicalArgumentation deve ser um texto com marca de língua (por ex. \"...\"@pt)." ;
     ] ;
 
     sh:property [
@@ -700,6 +701,26 @@ dsh:EtymologyProcessConsistencyShape
                     $this dicbio:etymologicalProcess ?p .
                     FILTER (?p IN (dicbio:pendingResearch, dicbio:outOfScope))
                 }
+            }
+        """ ;
+    ] .
+
+# Aviso: toda hipótese deveria ter dicbio:etymologicalArgumentation, exceto
+# as outOfScope (palavras fora do escopo do dicionário, sem pesquisa
+# etimológica própria). Em NodeShape separada por causa do sh:severity.
+dsh:EtymologyArgumentationNoticeShape
+    a sh:NodeShape ;
+    sh:targetClass lemonety:Etymology ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Recomenda-se preencher dicbio:etymologicalArgumentation (explicação discursiva da hipótese); dispensado quando etymologicalProcess for outOfScope." ;
+        sh:select """
+            PREFIX dicbio: <https://dicbio.fflch.usp.br/ontology/>
+            SELECT $this
+            WHERE {
+                FILTER NOT EXISTS { $this dicbio:etymologicalArgumentation ?a }
+                FILTER NOT EXISTS { $this dicbio:etymologicalProcess dicbio:outOfScope }
             }
         """ ;
     ] .

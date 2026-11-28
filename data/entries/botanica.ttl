@@ -50,7 +50,8 @@ dbres:entry_botanica_lat a ontolex:LexicalEntry ;
     lexinfo:partOfSpeech lexinfo:noun ;
     lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_botanica_lat ;
-    ontolex:sense dbres:entry_botanica_lat_sense1 .
+    ontolex:sense dbres:entry_botanica_lat_sense1 ;
+    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/142882> .
 
 dbres:form_botanica_lat a ontolex:Form ;
     ontolex:writtenRep "Botanica"@la .
@@ -72,7 +73,6 @@ dbres:etym_botanica_lat a lemonety:Etymology ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_botanikos_sense1 ;
     dicbio:formalEtymon dbres:form_botanike ;
-    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/142882> ;
     dicbio:etymologicalArgumentation "O emprego em latim científico deriva da forma feminina do adjetivo grego βοτανικός (*botanikós*) \"relativo às ervas\", atestado desde a Antiguidade (conforme informa o dicionário de Liddell, Scott e Jones)."@pt ;
     dicbio:confidenceLevel dicbio:probable . # Para ser "certain", preciso de mais dados do latim científico e do grego. O LSJ registra "ἡ β. παράδοσις the science of herbal remedies". Assim, a forma latina derivaria de uma expressão maior (botanike paradosis), com a perda do elemento "paradosis". Mas ainda não tenho dados para afirmar isso. Talvez registro como uma hipótese?
 
