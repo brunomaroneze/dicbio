@@ -48,6 +48,7 @@ dbres:entry_bilis a ontolex:LexicalEntry ;
     lexinfo:partOfSpeech lexinfo:noun ;
     lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_bilis ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/91603> ;
     ontolex:sense dbres:entry_bilis_sense1 .
 
 dbres:form_bilis a ontolex:Form ;
