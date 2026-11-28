@@ -1,8 +1,8 @@
 # A fazer
 
+## Geral
+
 - [ ] Semedo: definir os lemas e criar os verbetes dos termos marcados (139 formas sem verbete, em `relatorios/lemas_sem_verbete.csv`); até lá, ficam sem verbete e sem link.
-- [ ] RDF: trocar os URIs `dicbio.fflch.usp.br` pelo URI permanente.
-- [ ] RDF: rodar `scripts/numerar_tags.py` quando o grafo for finalizado (incluir antes o Carvalho e o Imbert no `MAPA_OBRAS`).
 - [ ] Equipe: atualizar os membros em `documentacao/textos/tecnicos/equipe.md` (incluir os da FFLCH e da UFRGS).
 - [ ] UFRGS: logotipo (o texto já está no prefácio).
 - [ ] Imagens: verificar as licenças de Santucci (Duke), Novaes (National Library of Medicine) e Brotero (autorização da Universidade de Coimbra ou Google Books). Até lá, "Imagem indisponível".
@@ -10,3 +10,46 @@
 - [ ] Novaes: completar os 205 verbetes provisórios (ocultos).
 - [ ] Carvalho: conferir o relatório `carvalhoavisotranskribus/scripts/relatorios/hifen_palavras_raras.txt` (em `corpus_digital/obras`, fora do Git).
 - [ ] Brotero 2: conferir os 26 relatórios de `brotero2transkribus/revisao/` (em `corpus_digital/obras`, fora do Git).
+
+## RDF, ontologia e dados abertos
+
+As etapas estão em ordem de dependência: cada uma pressupõe as anteriores (as etapas 7 e 8 podem andar em paralelo).
+
+### 1. Concluir a conversão dos verbetes para RDF
+- [ ] Validar os verbetes revisados pela skill `revisar-verbete` (Bruno).
+- [ ] Validação SHACL automática a cada push (GitHub Actions), para que nenhum verbete quebrado entre no `main`.
+
+### 2. URIs permanentes (w3id.org)
+- [ ] Escolher o esquema de URIs (por ex. `https://w3id.org/dicbio/ontology/`, `.../recurso/`, `.../fontes/`, `.../autores/`) e pedir o registro no repositório `perma-id/w3id.org` (pull request com um `.htaccess`).
+- [ ] Negociação de conteúdo no site: o mesmo URI devolve HTML para navegadores e Turtle/JSON-LD para máquinas (exigido pelo LOV e pela nuvem de Linked Data).
+- [ ] Trocar os URIs `dicbio.fflch.usp.br` pelos URIs permanentes na ontologia, no SHACL, nos verbetes, no `corpus_index.ttl` e nos `ref` dos XML TEI.
+
+### 3. Ontologia 1.0
+- [ ] Completar os metadados exigidos/recomendados pelo LOV: `vann:preferredNamespacePrefix`, `vann:preferredNamespaceUri`, rótulos e definições também em inglês (`@en`), `dcterms:creator` com ORCID, `owl:versionIRI` já no w3id.
+- [ ] Congelar a versão 1.0 (tag no Git; o arquivo da versão fica imutável em `.../ontology/1.0/`).
+- [ ] Gerar a documentação HTML (WIDOCO ou pyLODE), aproveitando o texto de `data/DicBio_Ontology_1.0_skeleton.md`, e colocá-la num menu do site.
+
+### 4. Publicação dos dados
+- [ ] Dump completo para download (Turtle e JSON-LD, num único arquivo compactado), com uma descrição VoID/DCAT do conjunto de dados (licença, tamanho, endpoint, data).
+- [ ] SPARQL endpoint no site (Fuseki ou Oxigraph na VPS), somente leitura, com limite de tempo por consulta e algumas consultas de exemplo na página.
+
+### 5. DOIs (Zenodo)
+- [ ] Ligar o repositório ao Zenodo: cada release no GitHub gera um DOI versionado, mais um DOI "conceito" que aponta sempre para a última versão.
+- [ ] Decidir as unidades: um DOI para a ontologia, um para o conjunto de dados (dump) e talvez um para o software do site. Para cada verbete, o URI w3id basta (citação = URI + DOI do conjunto de dados).
+- [ ] Atualizar o `CITATION.cff` (versão, DOI; licença MIT só para o código, CC BY 4.0 para dados e ontologia).
+
+### 6. Divulgação
+- [ ] Registrar a ontologia no LOV.
+- [ ] Registrar o conjunto de dados na nuvem LLOD (linguistic-lod.org) e na nuvem LOD.
+- [ ] Divulgar nas listas do W3C OntoLex e da comunidade LLOD; considerar um artigo (por ex. conferência LDK ou periódico de dados/Semantic Web).
+
+### 7. Integração entre o RDF e o córpus
+- [ ] Rodar `scripts/numerar_tags.py` quando o grafo for finalizado (incluir antes o Carvalho e o Imbert no `MAPA_OBRAS`).
+- [ ] Gerar as atestações e o `corpus_index.ttl` diretamente das anotações dos termos nos XML, num fluxo único e reproduzível, conferido pelo SHACL.
+- [ ] Ligações externas (Wikidata, outros recursos lexicais) para os conceitos e as obras.
+
+### 8. GraphRAG
+- [ ] Retomar o teste inicial (a view `verbete_pelo_turtle`, apagada no commit 0ebaf41 e recuperável com `git show 0ebaf41^:verbetes/views.py`).
+- [ ] Interface de perguntas em linguagem natural ("Qual é a etimologia de *botânica*?"): o LLM gera a consulta SPARQL (talvez via um servidor MCP sobre o endpoint), executa-a e redige a resposta citando os verbetes.
+- [ ] Conjunto de perguntas de teste com respostas esperadas, para medir a qualidade.
+- [ ] Controle de custos e abuso: limite de perguntas por usuário e consultas somente leitura.
