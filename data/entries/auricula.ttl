@@ -214,7 +214,7 @@ dbres:entry_orelha_do_coracao_sense1 a ontolex:LexicalSense ;
     skos:definition "Cavidade superior do coração."@pt ;
     ontolex:reference dbres:concept_atrio ;
     lemonety:etymology dbres:etym_orelha_do_coracao_sense1 ;
-    dicbio:hasAttestation dbres:attestation_orelha_do_coracao_sense1_santucci . # Santucci, "Anatomia do Corpo Humano", 1739, p. 125, fala em "orelhas do coraçaõ" em vez de "aurículas". É preciso marcar essa ocorrência no XML do Santucci
+    dicbio:hasAttestation dbres:attestation_orelha_do_coracao_sense1_santucci .
 
 dbres:etym_orelha_do_coracao_sense1 a lemonety:Etymology ;
     dicbio:etymologicalProcess dicbio:outOfScope ;
