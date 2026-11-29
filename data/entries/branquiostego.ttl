@@ -42,9 +42,9 @@ dbres:etym_branquiostego_sense1 a lemonety:Etymology ;
 dbres:entry_branchiostegus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:sammara_valim_santos ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:sammara_valim_santos ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_branchiostegus ;
     ontolex:sense dbres:entry_branchiostegus_sense1 .
 
@@ -56,11 +56,8 @@ dbres:entry_branchiostegus_sense1 a ontolex:LexicalSense ;
     # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
 
 dbres:attestation_branchiostegus_sense1 a dicbio:Attestation ;
-    dcterms:source "\"Systema Naturae\" de Lineu, de 1748 (https://www.google.com.br/books/edition/Caroli_Linn%C3%A6i/Xh8AAAAAQAAJ" ;
+    dcterms:source dbsrc:source_linne_systema_naturae_1748 ;
     dicbio:attestationDate "1748"^^xsd:gYear .
-    # NOTA (datas): Não é atestado na Antiguidade
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
 
 dbres:form_branquiostego a ontolex:Form ;
     ontolex:writtenRep "branquióstego"@pt .
@@ -82,4 +79,3 @@ dbres:entry_branquiostego_sense1 a ontolex:LexicalSense ;
 dbres:entry_branquiostego_sense2 a ontolex:LexicalSense ;
     skos:definition "Relativo à abertura das brânquias."@pt .
 
-#------------------------------------------------------------

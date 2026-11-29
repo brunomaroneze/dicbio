@@ -152,3 +152,12 @@ dbsrc:source_pourchot_institutio_philosophica_1700 a bibo:Book ;
     dcterms:creator <https://www.wikidata.org/entity/Q3719426> ;
     dcterms:issued "1700"^^xsd:gYear ;
     foaf:page <https://www.google.com.br/books/edition/Institutio_philosophica_ad_faciliorem_ve/fk4KQkeAgUsC> .
+
+# Lineu, Systema Naturae, 6.ª edição (1748)
+dbsrc:source_linne_systema_naturae_1748 a bibo:Book ;
+    dcterms:title "Systema Naturae" ;
+    bibo:edition "6" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q1043> ; # Carl von Linné
+    dcterms:issued "1748"^^xsd:gYear ;
+    owl:sameAs <https://www.wikidata.org/entity/Q56702276> ; # item da 6.ª edição
+    foaf:page <https://www.google.com.br/books/edition/Caroli_Linn%C3%A6i/Xh8AAAAAQAAJ> .
