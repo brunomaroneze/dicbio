@@ -30,14 +30,18 @@ dbres:entry_carpo a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_carpo_sense1 .
 
 dbres:etym_carpo_sense1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): argumentação própria (Bechmann e LSJ atestam os étimos)
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): latim científico carpus
+    dicbio:confidenceLevel dicbio:probable ; # REVISAR (skill): "O étimo é o latim científico carpus" afirmado sem ressalva, com atestação de 1664 → probable
     dicbio:semanticEtymon dbres:entry_carpus_sense1 ;
     dicbio:etymologicalArgumentation "O étimo é o latim científico *carpus*, empregado desde pelo menos o século XVII (por exemplo, na obra \"Systema Physicum\" de Friedemann Bechmann, 1664 - https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC). É, por sua vez, a latinização da forma grega καρπός (karpós), empregada desde a Antiguidade, conforme informa o dicionário de Liddell, Scott e Jones, já com o sentido de \"punho\"."@pt .
 
 dbres:entry_carpus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
-    dcterms:creator dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+    dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ; # REVISAR (skill): o L&S só registra o nome próprio Carpus; classe mantida e gênero não informado (latim científico)
     ontolex:canonicalForm dbres:form_carpus ;
     ontolex:sense dbres:entry_carpus_sense1 .
 
@@ -45,15 +49,41 @@ dbres:form_carpus a ontolex:Form ;
     ontolex:writtenRep "carpus"@la .
 
 dbres:entry_carpus_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_carpus_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Punho."@pt ; # REVISAR (skill): glosa da argumentação ("já com o sentido de 'punho'")
+    dicbio:hasAttestation dbres:attestation_carpus_sense1_bechmann_systema_physicum_1664 ;
+    lemonety:etymology dbres:etym_carpus_lat .
 
-dbres:attestation_carpus_sense1 a dicbio:Attestation ;
-    dcterms:source "\"Systema Physicum\" de Friedemann Bechmann, 1664 - https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC" ;
+dbres:attestation_carpus_sense1_bechmann_systema_physicum_1664 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_bechmann_systema_physicum_1664 ; # REVISAR (skill): fonte em texto livre → fonte nova em sources.ttl
     dicbio:attestationDate "1664"^^xsd:gYear .
     # NOTA (datas): A acepção da Antiguidade é outra, o étimo é do latim científico
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
+
+# REVISAR (skill): cadeia etimológica a partir da argumentação (grego καρπός, LSJ); o trecho é da argumentação, sem alteração. A argumentação não dá autor nem data do grego.
+dbres:etym_carpus_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): "latinização da forma grega"
+    dicbio:semanticEtymon dbres:entry_karpos_sense1 ;
+    dicbio:etymologicalArgumentation "É, por sua vez, a latinização da forma grega καρπός (karpós), empregada desde a Antiguidade, conforme informa o dicionário de Liddell, Scott e Jones, já com o sentido de \"punho\"."@pt ;
+    dicbio:confidenceLevel dicbio:probable . # REVISAR (skill): afirmação direta, apoiada no LSJ → probable
+
+dbres:entry_karpos a ontolex:LexicalEntry ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dcterms:language glotto:gree1276 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    ontolex:canonicalForm dbres:form_karpos ;
+    ontolex:sense dbres:entry_karpos_sense1 .
+
+dbres:form_karpos a ontolex:Form ;
+    ontolex:writtenRep "καρπός"@grc .
+
+dbres:entry_karpos_sense1 a ontolex:LexicalSense ;
+    skos:definition "Punho."@pt ;
+    dicbio:hasAttestation dbres:attestation_karpos_sense1_lsj .
+
+dbres:attestation_karpos_sense1_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ . # REVISAR (skill): falta a data (autor abonado no LSJ)
 
 dbres:form_carpo a ontolex:Form ;
     ontolex:writtenRep "carpo"@pt .

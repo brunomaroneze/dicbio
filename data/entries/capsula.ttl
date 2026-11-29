@@ -35,31 +35,48 @@ dbres:entry_capsula a ontolex:LexicalEntry ;
         dbres:entry_capsula_sense2 .
 
 dbres:etym_capsula_sense1 a lemonety:Etymology ;
-    dicbio:semanticEtymon dbres:entry_capsula_lat_sense1 ;
+    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): argumentação própria (OLD e Douglas atestam o étimo)
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): "não é herdada… o étimo é o latim científico capsula"
+    dicbio:confidenceLevel dicbio:certain ; # REVISAR (skill): "O étimo do termo da Anatomia é certamente o latim científico capsula" → certain
+    dicbio:semanticEtymon dbres:entry_capsula_lat_sense2 ; # REVISAR (skill): aponta para a acepção científica (anatômica) do latim, não para "pequena caixa"
     dicbio:etymologicalArgumentation "Ainda que a forma latina *capsula* seja atestada desde a Antiguidade com o sentido de \"pequena caixa\" (conforme se verifica no OLD), a palavra portuguesa não é herdada, como se evidencia pela ocorrência do -l- intervocálico e do encontro consonantal -ps-. O étimo do termo da Anatomia é certamente o latim científico *capsula*, que é atestado com o sentido científico em textos latinos anteriores à obra de Santucci, tais como a obra de Jacob Douglass \"Descriptio comparata mvscvlorvm corporis hvmani et qvadrvpedis\", de 1729 (disponível em https://www.google.com.br/books/edition/Descriptio_comparata_mvscvlorvm_corporis/ddihNnLG1asC?hl=pt-BR&gbpv=1&dq=capsulae&pg=PA165&printsec=frontcover). O sentido empregado na Botânica parece ter sido empregado originalmente por Lineu, conforme afirma Brotero: \"As especies de pericarpo, segundo Linneo, saõ oito, a saber, capsula, siliqua, vagem, 	follilho, drupa, pomo, baga, e pinha\" (Brotero, 1788, vol. 1, p. 169)."@pt .
 
 dbres:entry_capsula_lat a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:fabiani_goncalves ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:fabiani_goncalves ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:feminine ; # REVISAR (skill): L&S "capsŭla, ae, f."
     ontolex:canonicalForm dbres:form_capsula_lat ;
-    ontolex:sense dbres:entry_capsula_lat_sense1 .
+    ontolex:sense dbres:entry_capsula_lat_sense1,
+        dbres:entry_capsula_lat_sense2,
+        dbres:entry_capsula_lat_sense3 .
 
 dbres:form_capsula_lat a ontolex:Form ;
     ontolex:writtenRep "capsula"@la .
 
+# REVISAR (skill): a nota antiga dizia que "o sentido científico não é diretamente derivado do sentido da Antiguidade"; como a argumentação dá os dois sentidos, ficou uma acepção para cada (padrões §8), mais a acepção botânica atribuída a Lineu.
 dbres:entry_capsula_lat_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_capsula_lat_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Pequena caixa."@pt ; # REVISAR (skill): glosa da argumentação
+    dicbio:hasAttestation dbres:attestation_capsula_lat_sense1_old .
 
-dbres:attestation_capsula_lat_sense1 a dicbio:Attestation ;
-    dcterms:source "\"Descriptio comparata mvscvlorvm corporis hvmani et qvadrvpedis\", de 1729 (disponível em https://www.google.com.br/books/edition/Descriptio_comparata_mvscvlorvm_corporis/ddihNnLG1asC?hl=pt-BR&gbpv=1&dq=capsulae&pg=PA165&printsec=frontcover)" ;
+# REVISAR (skill): a argumentação cita o OLD, sem autor nem data. O L&S e o Gaffiot ("Catul. 68, 36") abonam em Catulo (55 a.C.); confira no OLD e preencha a data.
+dbres:attestation_capsula_lat_sense1_old a dicbio:Attestation ;
+    dcterms:source dbsrc:source_old .
+
+dbres:entry_capsula_lat_sense2 a ontolex:LexicalSense ;
+    skos:definition "Membrana que envolve certas estruturas anatômicas."@pt ; # REVISAR (skill): sentido científico, igual ao da acepção portuguesa 1 (a argumentação não glosa)
+    dicbio:hasAttestation dbres:attestation_capsula_lat_sense2_douglas_descriptio_comparata_1729 .
+
+dbres:attestation_capsula_lat_sense2_douglas_descriptio_comparata_1729 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_douglas_descriptio_comparata_1729 ; # REVISAR (skill): fonte em texto livre → fonte nova em sources.ttl
     dicbio:attestationDate "1729"^^xsd:gYear .
-    # NOTA (datas): O sentido científico não é diretamente derivado do sentido da antiguidade.
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
+
+dbres:entry_capsula_lat_sense3 a ontolex:LexicalSense ;
+    skos:definition "Espécie de pericarpo côncavo."@pt . # REVISAR (skill): sentido botânico atribuído a Lineu (via Brotero), igual ao da acepção portuguesa 2; falta a atestação em Lineu (obra e ano não citados)
 
 dbres:form_capsula a ontolex:Form ;
     ontolex:writtenRep "Capsula"@pt,
@@ -75,5 +92,16 @@ dbres:entry_capsula_sense1 a ontolex:LexicalSense ;
     lemonety:etymology dbres:etym_capsula_sense1 .
 
 dbres:entry_capsula_sense2 a ontolex:LexicalSense ;
-    skos:definition "Espécie de pericarpo côncavo."@pt .
+    skos:definition "Espécie de pericarpo côncavo."@pt ;
+    lemonety:etymology dbres:etym_capsula_sense2 .
+
+# REVISAR (skill): a argumentação trata da acepção botânica na última frase ("parece ter sido empregado originalmente por Lineu"), que foi copiada para cá sem alteração; ela continua também em etym_capsula_sense1.
+dbres:etym_capsula_sense2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): sentido do latim científico de Lineu
+    dicbio:semanticEtymon dbres:entry_capsula_lat_sense3 ;
+    dicbio:etymologicalArgumentation "O sentido empregado na Botânica parece ter sido empregado originalmente por Lineu, conforme afirma Brotero: \"As especies de pericarpo, segundo Linneo, saõ oito, a saber, capsula, siliqua, vagem, 	follilho, drupa, pomo, baga, e pinha\" (Brotero, 1788, vol. 1, p. 169)."@pt ;
+    dicbio:confidenceLevel dicbio:plausible . # REVISAR (skill): "parece ter sido" → plausible
 

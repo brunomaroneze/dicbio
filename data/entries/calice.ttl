@@ -37,14 +37,19 @@ dbres:entry_calice a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_calice_sense1 .
 
 dbres:etym_calice_sense1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): argumentação própria (o OLD só atesta o étimo)
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): latim calyx, difundido no latim científico do séc. XVIII
+    dicbio:confidenceLevel dicbio:probable ; # REVISAR (skill): "O étimo é o latim calyx" afirmado sem ressalva → probable
     dicbio:semanticEtymon dbres:entry_calyx_sense1 ;
     dicbio:etymologicalArgumentation "O étimo é o latim *calyx, -ycis*, atestado já na Antiguidade (cf. Oxford Latin Dictionary), por sua vez originário do grego *káluks, -ukos*, com o sentido de “envoltório de um fruto”. Desde a Antiguidade essa forma é confundida com *calix, -icis* “espécie de recipiente” (cf. Oxford Latin Dictionary). O termo foi difundido no latim científico e pode ser encontrado no século XVIII, com ambas as grafias *calix* e *calyx* (cf. a própria obra de Vandelli, 1788, p. 249). O Dicionário Houaiss informa como primeira atestação da forma com C (*calice*) o dicionário de Domingos Vieira (1873), mas essa forma no plural (*calices*) já está presente no dicionário de Vandelli (1788)."@pt .
 
 dbres:entry_calyx a ontolex:LexicalEntry ;
     dcterms:created "2026-11-14"^^xsd:date ;
-    dcterms:creator dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+    dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ; # REVISAR (skill): L&S "călyx, ўcis, m." (o calyx feminino do L&S é nome de planta)
     ontolex:canonicalForm dbres:form_calyx_lat ;
     ontolex:sense dbres:entry_calyx_sense1 .
 
@@ -52,13 +57,35 @@ dbres:form_calyx_lat a ontolex:Form ;
     ontolex:writtenRep "calyx"@la .
 
 dbres:entry_calyx_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_calyx_sense1_old .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Envoltório de um fruto."@pt ; # REVISAR (skill): glosa da argumentação; o L&S traz "any covering, husk, hull, shell" / "the shell of fruits"
+    dicbio:hasAttestation dbres:attestation_calyx_sense1_old ;
+    lemonety:etymology dbres:etym_calyx_lat .
 
 dbres:attestation_calyx_sense1_old a dicbio:Attestation ;
     dcterms:source dbsrc:source_old ;
     dicbio:attestationDate "0077"^^xsd:gYear .
-    # NOTA (datas): O latim calyx deriva do grego, já com o sentido de "envoltório de um fruto".
+
+# REVISAR (skill): cadeia etimológica a partir da nota ("o latim calyx deriva do grego, já com o sentido de 'envoltório de um fruto'") e da argumentação. A argumentação não cita fonte para o grego nem data: a hipótese ficou como do projeto e o grego sem atestação nem gênero.
+dbres:etym_calyx_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_kaluks_sense1 ;
+    dicbio:confidenceLevel dicbio:probable . # REVISAR (skill): "por sua vez originário do grego" afirmado sem ressalva → probable
+
+dbres:entry_kaluks a ontolex:LexicalEntry ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dcterms:language glotto:gree1276 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    ontolex:canonicalForm dbres:form_kaluks ;
+    ontolex:sense dbres:entry_kaluks_sense1 .
+
+dbres:form_kaluks a ontolex:Form ;
+    ontolex:writtenRep "κάλυξ"@grc . # REVISAR (skill): grafia grega do cabeçalho do L&S ("= κάλυξ"); a argumentação translitera káluks
+
+dbres:entry_kaluks_sense1 a ontolex:LexicalSense ;
+    skos:definition "Envoltório de um fruto."@pt .
 
 dbres:form_calice a ontolex:Form ;
     ontolex:writtenRep "cálice"@pt .

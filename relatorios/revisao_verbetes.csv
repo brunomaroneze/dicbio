@@ -1,25 +1,25 @@
 ﻿verbete;status;data;observacoes
 adiposo;conferido;2026-11-17;revisado manualmente (modelo de referência)
-angulado;revisado-skill;2026-11-17;"já estava completo; nada alterado"
-antera;revisado-skill;2026-11-17;"já estava completo; nada alterado"
-arvore;revisado-skill;2026-11-17;"já estava completo; nada alterado"
-auricula;revisado-skill;2026-11-17;"já estava completo; nada alterado"
-balano;revisado-skill;2026-11-17;"já estava completo; nada alterado"
-bifido;revisado-skill;2026-11-17;falta atestação do latim científico (séc. XVIII)
-bile;revisado-skill;2026-11-17;"falta atestação do latim científico; conferir grau certain"
-botanica;revisado-skill;2026-11-17;"fonte nova Pourchot 1700 (conferir edição); cadeia até βοτανικός"
-bractea;revisado-skill;2026-11-17;"étimo dividido em 2 acepções; falta ano da atestação Gaffiot"
-branquia;revisado-skill;2026-11-17;"cadeia até βράγχια; conferir grau certain e gênero neutro"
-branquiostego;pendente;;
-bulbo;pendente;;
-bulboso;pendente;;
-calice;pendente;;
-canaliculado;pendente;;
-capreolo;pendente;;
-capsula;pendente;;
-carotida;pendente;;
-carpo;pendente;;
-cartilagineo;pendente;;
+angulado;conferido;2026-11-29;conferido pelo autor
+antera;conferido;2026-11-29;conferido pelo autor
+arvore;conferido;2026-11-29;conferido pelo autor
+auricula;conferido;2026-11-29;conferido pelo autor
+balano;conferido;2026-11-29;conferido pelo autor
+bifido;conferido;2026-11-29;conferido pelo autor
+bile;conferido;2026-11-29;conferido pelo autor
+botanica;conferido;2026-11-29;conferido pelo autor
+bractea;conferido;2026-11-29;conferido pelo autor
+branquia;conferido;2026-11-29;conferido pelo autor
+branquiostego;revisado-skill;2026-11-29;"acepção 2 como pendingResearch; definição do étimo pela glosa da argumentação"
+bulbo;revisado-skill;2026-11-29;"acepção falsa bulbo (1) virou semanticDerivation da acepção 2; conferir cronologia; acepção 2 sem argumentação"
+bulboso;revisado-skill;2026-11-29;"h1 created (bulbo+-oso) / h2 borrowed; frase repetida nas duas hipóteses"
+calice;revisado-skill;2026-11-29;cadeia grega kaluks sem fonte/data/argumentação
+canaliculado;revisado-skill;2026-11-29;"h1 borrowed certain / h2 created improbable (canalículo); atestação no latim científico a encontrar"
+capreolo;revisado-skill;2026-11-29;atestação antiga (Gaffiot/Varrão) contradiz a nota antiga: conferir
+capsula;revisado-skill;2026-11-29;"latim em 3 acepções; fonte Douglas nova; data do OLD e atestação em Lineu pendentes"
+carotida;revisado-skill;2026-11-29;"cadeia grega karotides (LSJ sem data); gênero latino não informado"
+carpo;revisado-skill;2026-11-29;"fonte Bechmann nova (confirmar Q-id); cadeia grega karpos sem data"
+cartilagineo;revisado-skill;2026-11-29;"segunda atestação (Gaffiot/Plínio); atestação científica anterior a Vandelli a encontrar"
 caruncula;pendente;;
 caule;revisado-skill;2026-11-17;"piloto; atestação científica de caulis ainda a encontrar (nota)"
 cibario;pendente;;
@@ -141,6 +141,7 @@ tunica;pendente;;
 umbilicado;pendente;;
 uropigio;pendente;;
 utriculo;pendente;;
+verbetes_provisorios;pendente;;
 verrucoso;pendente;;
 verticilado;pendente;;
 vibrissa;pendente;;

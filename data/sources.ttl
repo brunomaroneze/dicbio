@@ -161,3 +161,17 @@ dbsrc:source_linne_systema_naturae_1748 a bibo:Book ;
     dcterms:issued "1748"^^xsd:gYear ;
     owl:sameAs <https://www.wikidata.org/entity/Q56702276> ; # item da 6.ª edição
     foaf:page <https://www.google.com.br/books/edition/Caroli_Linn%C3%A6i/Xh8AAAAAQAAJ> .
+
+# Douglas, Descriptio comparata musculorum corporis humani et quadrupedis (1729)
+dbsrc:source_douglas_descriptio_comparata_1729 a bibo:Book ;
+    dcterms:title "Descriptio comparata musculorum corporis humani et quadrupedis" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q321500> ; # James Douglas (1675-1742), anatomista escocês
+    dcterms:issued "1729"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/Descriptio_comparata_mvscvlorvm_corporis/ddihNnLG1asC?hl=pt-BR&gbpv=1&dq=capsulae&pg=PA165&printsec=frontcover> . # REVISAR (skill): a obra não tem item no Wikidata
+
+# Bechmann, Systema Physicum (1664)
+dbsrc:source_bechmann_systema_physicum_1664 a bibo:Book ;
+    dcterms:title "Systema Physicum" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q1262294> ; # REVISAR (skill): Friedemann Bechmann (1628-1703); único resultado da busca no Wikidata ("German theologian"), confira
+    dcterms:issued "1664"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC> . # a obra não tem item no Wikidata

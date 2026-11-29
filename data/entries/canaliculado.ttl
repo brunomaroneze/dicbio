@@ -12,6 +12,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 @prefix dbres: <https://dicbio.fflch.usp.br/recurso/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix nif: <http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#> .
@@ -31,16 +32,57 @@ dbres:entry_canaliculado a ontolex:LexicalEntry ;
         dbres:form_canaliculadas ;
     ontolex:sense dbres:entry_canaliculado_sense1 .
 
-dbres:etym_canaliculado_sense1 a lemonety:Etymology ;
+# REVISAR (skill): a argumentação defende o latim canaliculatus (h1) e examina e rejeita a derivação de "canalículo" (h2); os trechos foram distribuídos sem alteração.
+dbres:etym_canaliculado_sense1_h1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): argumentação própria (o OLD só atesta o étimo)
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:kamila_barbosa ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): "não ingressou por via herdada… decalque advindo do latim científico"
+    dicbio:confidenceLevel dicbio:certain ; # REVISAR (skill): "O étimo é certamente o latim canaliculatus" → certain
     dicbio:semanticEtymon dbres:entry_canaliculatus_sense1 ;
-    dicbio:etymologicalArgumentation "O étimo é certamente o latim  *cănālĭcŭlātus*, atestado desde a Antiguidade (conforme registro no Oxford Latin Dictionary). No entanto, o termo não ingressou na língua portuguesa por via herdada (visto não ter sofrido as mutações fonéticas, como a queda do -l- intervocálico, por exemplo), sendo, portanto, um decalque advindo do latim científico. Seria possível analisá-lo como um derivado sufixal a partir de *canalículo*, mas essa análise fica comprometida pelo fato de que a datação disponível para *canalículo* é de 1873 (segundo o dicionário Houaiss), ou seja, uma datação posterior à data que encontramos para *canaliculado*."@pt .
+    dicbio:etymologicalArgumentation "O étimo é certamente o latim  *cănālĭcŭlātus*, atestado desde a Antiguidade (conforme registro no Oxford Latin Dictionary). No entanto, o termo não ingressou na língua portuguesa por via herdada (visto não ter sofrido as mutações fonéticas, como a queda do -l- intervocálico, por exemplo), sendo, portanto, um decalque advindo do latim científico."@pt .
+
+dbres:etym_canaliculado_sense1_h2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:kamila_barbosa ;
+    dicbio:etymologicalProcess dicbio:created ; # REVISAR (skill): "derivado sufixal a partir de canalículo"
+    dicbio:hasWordFormationRelation dbres:canaliculado_derivation ;
+    dicbio:confidenceLevel dicbio:improbable ; # REVISAR (skill): "essa análise fica comprometida" pela datação de canalículo (1873) → improbable
+    dicbio:etymologicalArgumentation "Seria possível analisá-lo como um derivado sufixal a partir de *canalículo*, mas essa análise fica comprometida pelo fato de que a datação disponível para *canalículo* é de 1873 (segundo o dicionário Houaiss), ou seja, uma datação posterior à data que encontramos para *canaliculado*."@pt .
+
+dbres:canaliculado_derivation a morph:WordFormationRelation ;
+    vartrans:source dbres:entry_canaliculo ;
+    vartrans:target dbres:entry_canaliculado ;
+    vartrans:category dicbio:Suffixation .
+
+dbres:entry_canaliculo a ontolex:LexicalEntry ;
+    dcterms:language glotto:port1283 ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:kamila_barbosa ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ;
+    ontolex:canonicalForm dbres:form_canaliculo ;
+    ontolex:sense dbres:entry_canaliculo_sense1 .
+
+dbres:form_canaliculo a ontolex:Form ;
+    ontolex:writtenRep "canalículo"@pt .
+
+dbres:entry_canaliculo_sense1 a ontolex:LexicalSense ;
+    skos:definition "Pequeno canal."@pt ; # REVISAR (skill): definição dada por mim, a partir da definição de canaliculado ("provido de um pequeno canal")
+    lemonety:etymology dbres:etym_canaliculo_sense1 .
+
+dbres:etym_canaliculo_sense1 a lemonety:Etymology ;
+    dicbio:etymologicalProcess dicbio:outOfScope ;
+    dicbio:confidenceLevel dicbio:notApplicable .
 
 dbres:entry_canaliculatus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:kamila_barbosa ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:kamila_barbosa ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:adjective ; # REVISAR (skill): L&S "cănālĭcŭlātus, a, um, adj." confirma
     ontolex:canonicalForm dbres:form_canaliculatus ;
     ontolex:sense dbres:entry_canaliculatus_sense1 .
 
@@ -48,8 +90,8 @@ dbres:form_canaliculatus a ontolex:Form ;
     ontolex:writtenRep "canaliculatus"@la .
 
 dbres:entry_canaliculatus_sense1 a ontolex:LexicalSense ;
+    skos:definition "Semelhante a um canal; provido de canal."@pt ; # REVISAR (skill): a argumentação não glosa; traduzido do L&S ("like a channel")
     dicbio:hasAttestation dbres:attestation_canaliculatus_sense1_old .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
 
 dbres:attestation_canaliculatus_sense1_old a dicbio:Attestation ;
     dcterms:source dbsrc:source_old ;
@@ -72,5 +114,6 @@ dbres:form_canaliculadas a ontolex:Form ;
 
 dbres:entry_canaliculado_sense1 a ontolex:LexicalSense ;
     skos:definition "Provido de um pequeno canal."@pt ;
-    lemonety:etymology dbres:etym_canaliculado_sense1 .
+    lemonety:etymology dbres:etym_canaliculado_sense1_h1,
+        dbres:etym_canaliculado_sense1_h2 .
 

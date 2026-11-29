@@ -31,14 +31,19 @@ dbres:entry_capreolo a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_capreolo_sense1 .
 
 dbres:etym_capreolo_sense1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): argumentação própria (Vandelli e Gaffiot atestam o étimo)
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): latim científico capreolus
+    dicbio:confidenceLevel dicbio:probable ; # REVISAR (skill): "O étimo é o latim científico capreolus", com a definição do próprio Vandelli → probable
     dicbio:semanticEtymon dbres:entry_capreolus_sense1 ;
     dicbio:etymologicalArgumentation "O étimo é o latim científico *capreolus*, sinônimo de “cirro”, conforme define o próprio Vandelli: “*Capreoli, carbiculae, viticuli:* O mesmo, que os *cirrhos.* Ou he *o cirro.*” (Diccionario dos termos technicos de Historia Natural, 1788, p. 236). O dicionário de Gaffiot afirma que a palavra já tinha o sentido de \"gavinha da videira\" no latim da Antiguidade, embora também pudesse significar \"cabrito\".<br>O Dicionário Houaiss não inclui esse verbete em sua nomenclatura. O Dicionário Aulete inclui apenas com a acepção de \"espécie de cabra\". É possível que a acepção da Botânica esteja em desuso no português contemporâneo."@pt .
 
 dbres:entry_capreolus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
-    dcterms:creator dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+    dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ; # REVISAR (skill): L&S e Gaffiot "căprĕŏlus, i, m."
     ontolex:canonicalForm dbres:form_capreolus ;
     ontolex:sense dbres:entry_capreolus_sense1 .
 
@@ -46,13 +51,20 @@ dbres:form_capreolus a ontolex:Form ;
     ontolex:writtenRep "capreolus"@la .
 
 dbres:entry_capreolus_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_capreolus_sense1_diciovandelli .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Gavinha (da videira); o mesmo que cirro."@pt ; # REVISAR (skill): glosas da argumentação ("gavinha da videira", "o mesmo que os cirrhos")
+    dicbio:hasAttestation dbres:attestation_capreolus_sense1_gaffiot,
+        dbres:attestation_capreolus_sense1_diciovandelli .
+
+# REVISAR (skill): a nota antiga dizia "a acepção da Antiguidade é outra, o étimo é do latim científico", mas a argumentação e o Gaffiot ("vrille de la vigne : Varr. R. 1, 31, 4") dão o sentido de gavinha já na Antiguidade (o L&S também: Columela, Plínio). Incluí a atestação antiga com esse sentido; apague-a se a nota prevalecer.
+dbres:attestation_capreolus_sense1_gaffiot a dicbio:Attestation ;
+    dcterms:source dbsrc:source_gaffiot ;
+    skos:note "O dicionário de Gaffiot abona o termo, com o sentido de \"gavinha da videira\", no *De re rustica* de Varrão (37 a.C.)."@pt ;
+    dicbio:attestationDate "-0037"^^xsd:gYear .
 
 dbres:attestation_capreolus_sense1_diciovandelli a dicbio:Attestation ;
     dcterms:source dbsrc:work_diciovandelli ;
+    skos:note "Emprego no latim científico: \"Capreoli, carbiculae, viticuli: O mesmo, que os cirrhos\" (Vandelli, 1788, p. 236)."@pt ;
     dicbio:attestationDate "1788"^^xsd:gYear .
-    # NOTA (datas): A acepção da Antiguidade é outra, o étimo é do latim científico
 
 dbres:form_capreolo a ontolex:Form ;
     ontolex:writtenRep "capréolo"@pt .
