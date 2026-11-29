@@ -243,6 +243,13 @@ dbres:attestation_branquia_sense1_houaiss a dicbio:Attestation ;
   não: essas atestações são geradas a partir das ocorrências marcadas nos XML
   (`scripts/gerar_indice_ttl.py`). Frases como "o primeiro emprego parece
   ter sido na obra de Vandelli" não pedem atestação nova.
+- Só vale a pena se a datação externa for ANTERIOR à do córpus. A palavra
+  já atestada numa obra do córpus (atestação com fonte `work_…` no verbete,
+  ou ocorrência marcada no XML: confira `data/corpus_index.ttl` e o
+  `dcterms:issued` da obra em sources.ttl) com data igual ou mais antiga não
+  recebe atestação externa. Ex.: bífido — o Houaiss data de 1827, mas
+  Vandelli (1788) é mais antigo; a atestação fica sendo a do córpus. Nesse
+  caso não crie nada nem marque: a datação continua só na argumentação.
 - Se o texto não dá o ano ou a fonte ("parece ser do século XVIII"), não
   invente: deixe `# REVISAR (skill): datação da palavra portuguesa sem ano/fonte`.
 
