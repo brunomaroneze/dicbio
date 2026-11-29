@@ -15,9 +15,10 @@ mão e serve de modelo completo.
 6. Palavra criada (derivação, composição)
 7. Cadeia etimológica (étimo do étimo)
 8. Segunda atestação e mudança de sentido
-9. Fontes novas em sources.ttl
-10. Os casos especiais do modelo antigo
-11. Comentários e marcas
+9. Atestação da acepção portuguesa
+10. Fontes novas em sources.ttl
+11. Os casos especiais do modelo antigo
+12. Comentários e marcas
 
 ---
 
@@ -209,7 +210,43 @@ dá os dois sentidos, a regra do projeto é uma acepção por sentido: crie
 aponte o `dicbio:semanticEtymon` da hipótese portuguesa para a acepção que é
 de fato o étimo. Se o texto não dá os dois sentidos, só marque.
 
-## 9. Fontes novas em sources.ttl
+## 9. Atestação da acepção portuguesa
+
+As seções 7 e 8 tratam da atestação do ÉTIMO. Quando a argumentação dá a
+datação da própria palavra PORTUGUESA ("o dicionário Houaiss informa que a
+primeira atestação é de 1782", "já aparece em X, de 1813, disponível no
+Google Livros"), crie também uma atestação na acepção portuguesa:
+
+```turtle
+dbres:entry_branquia_sense1 a ontolex:LexicalSense ;
+    skos:definition "…"@pt ;
+    lemonety:etymology dbres:etym_branquia_sense1 ;
+    dicbio:hasAttestation dbres:attestation_branquia_sense1_houaiss .   # REVISAR (skill): datação dada na argumentação
+
+dbres:attestation_branquia_sense1_houaiss a dicbio:Attestation ;
+    dcterms:source dbsrc:source_houaiss ;
+    skos:note "O dicionário Houaiss abona o termo em Francisco Antônio de Sampaio, *Historia dos Reinos Vegetal, Animal, e Mineral do Brazil, pertencente à Medicina* (1782)."@pt ;
+    dicbio:attestationDate "1782"^^xsd:gYear .
+```
+
+- O `dicbio:hasAttestation` sai da ACEPÇÃO (`ontolex:LexicalSense`), nunca
+  da hipótese (`lemonety:Etymology`): na hipótese, o SHACL acusa "atestação
+  solta".
+- Fonte: quando um dicionário informa a datação (Houaiss, DHPB…), a fonte é
+  o dicionário, e a obra que ele abona vai na `skos:note`. Quando a
+  argumentação cita diretamente a obra primária (com link), use essa obra
+  como fonte, criando-a em sources.ttl se preciso (seção 10).
+- Data: o ano da obra abonada (`"AAAA"^^xsd:gYear`).
+- Nome: `attestation_<lema>_sense<N>_<slug da fonte>`; confira com
+  `nome-livre`. Se a acepção já tem atestação com a mesma fonte, não duplique.
+- Obras do córpus do projeto (Vandelli, Santucci, Brotero, Semmedo, Novaes…)
+  não: essas atestações são geradas a partir das ocorrências marcadas nos XML
+  (`scripts/gerar_indice_ttl.py`). Frases como "o primeiro emprego parece
+  ter sido na obra de Vandelli" não pedem atestação nova.
+- Se o texto não dá o ano ou a fonte ("parece ser do século XVIII"), não
+  invente: deixe `# REVISAR (skill): datação da palavra portuguesa sem ano/fonte`.
+
+## 10. Fontes novas em sources.ttl
 
 Para trocar uma fonte em texto livre por um IRI:
 
@@ -245,7 +282,7 @@ Fontes em texto livre que são só um nome de dicionário ("Dicionário
 Houaiss", "OLD/LSJ", "Gaffiot/OLD") → use as fontes existentes; com duas
 obras, crie duas atestações.
 
-## 10. Os casos especiais do modelo antigo
+## 11. Os casos especiais do modelo antigo
 
 São acepções falsas, criadas porque o modelo antigo exigia um étimo mesmo
 quando não havia. Têm `dcterms:language` em texto livre:
@@ -261,7 +298,7 @@ quando não havia. Têm `dcterms:language` em texto livre:
 IRIs com `+`, `(`, `)` ou espaços não devem sobreviver: os nomes novos seguem
 as regras de nome do protocolo.
 
-## 11. Comentários e marcas
+## 12. Comentários e marcas
 
 - Toda decisão de julgamento recebe um comentário curto na linha:
   `# REVISAR (skill): <por que esta escolha>`. É o que a pessoa vai conferir

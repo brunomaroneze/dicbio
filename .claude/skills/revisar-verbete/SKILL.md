@@ -42,7 +42,7 @@ e roda da raiz do projeto (abaixo, `R=` esse caminho).
    3. Decida e edite seguindo `references/padroes.md`. Antes de criar
       qualquer IRI novo, `python $R nome-livre <nome> …` (os nomes são únicos
       no projeto inteiro, não só no arquivo).
-   4. Se precisar de fonte nova, crie-a em `data/sources.ttl` (padrões §9),
+   4. Se precisar de fonte nova, crie-a em `data/sources.ttl` (padrões §10),
       procurando autor/obra no Wikidata pela web.
    5. `python $R validar <verbete>` até não sobrar erro que você possa
       resolver com o que o texto dá. Rode também
@@ -61,6 +61,8 @@ Preencha (sempre com `# REVISAR (skill): <motivo>` na linha):
 - classe e gênero do étimo conferidos no L&S;
 - divisão em hipóteses `_h1`/`_h2` quando o texto apresenta origens rivais;
 - entrada do primitivo e `WordFormationRelation` para palavras criadas;
+- atestação da acepção portuguesa, quando a argumentação dá a datação da
+  palavra com fonte e ano (padrões §9);
 - cadeia etimológica, segunda atestação ou acepção de sentido científico,
   quando a argumentação ou a nota trazem os dados (forma, sentido, fonte);
 - fontes novas em sources.ttl para as fontes em texto livre.
