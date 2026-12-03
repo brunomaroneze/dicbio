@@ -84,9 +84,9 @@
                 <byline>Por <docAuthor>FELIX AVELLAR BROTERO</docAuthor>. TOMO SEGUNDO.</byline>
                 <epigraph>
                     <p xml:id="p_brotero2_0001">
-                        <foreign xml:lang="lat">Nisi in ordines redigantur Plantæ et velut
-                            castrorum acies destribuantur in suas classes, omnia fluctuari necesse
-                            est. Cæsalp.</foreign>
+                        <foreign xml:lang="lat">Nisi in ordines redigantur Plantæ et velut castrorum
+                            acies destribuantur in suas classes, omnia fluctuari necesse est.
+                            Cæsalp.</foreign>
                     </p>
                 </epigraph>
                 <docImprint><pubPlace>PARIS</pubPlace>. Vende-se em Lisboa, em caza de PAULO MARTIN,
@@ -25900,21 +25900,22 @@
                 <div type="estampa">
                     <head>ESTAMPA XII.</head>
                     <p>FIG. 1. Folhas cinco em rama, ou quinadas (74): cada hum destes foliolos tem
-                      hum peciolo curto, como se vê no que esta separado à ilharga.</p>
+                        hum peciolo curto, como se vê no que esta separado à ilharga.</p>
                     <p>Fig. 2. Folhas quatro em rama, ou quaternadas (Vej. Quaternata folia,
-                      Dicc.).</p>
+                        Dicc.).</p>
                     <p>Fig. 2. Folha apedada (4), com foliolos curvados para baxo, oblongos, e
                         serreados.</p>
                     <p>Fig. 4. Folhas nove em rama (Ver Novemnata folia, Dicc.)</p>
                     <p>Fig. 5. Folha quasi recomposta (77).</p>
-                    <p>Fig. 6. Folhas articuladas, ou proliferas (3) (a).</p>
+                    <p>Fig. 6. Folhas articuladas, ou proliferas (3)<note>(a) Quando estas
+                            producçoens sam grossas, rentes, persistentes, e nam tem duas faces
+                            diversas, merecem antes o nome de ramos articulados do que de folhas
+                            articuladas.</note>.</p>
                     <p>Fig. 7. Folha conjugada (6).</p>
                     <p>Fig. 8. Folhas distichadas (45-46).</p>
                     <p>Fig. 9. Folha bipinnatifida (56). Vej. taõbem Bipinnatifidum folium,
-                      Dicc.)</p>
-                    <p>Fig. 10. Folha recomposta (77), com foliolos incisos (56). (a) Quando estas
-                      producçoens sam grossas, rentes, persistentes, e nam tem duas faces diversas,
-                      merecem antes o nome de ramos articulados do que de folhas articuladas.</p>
+                        Dicc.)</p>
+                    <p>Fig. 10. Folha recomposta (77), com foliolos incisos (56).</p>
                 </div>
                 <pb xml:id="pb_brotero2_0389" n="estampa" type="apenas_imagem"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0395_est_t24-C-R0120.jpg"/>
@@ -25927,30 +25928,30 @@
                 <pb xml:id="pb_brotero2_0393" n="369"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0399_369_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ES TAMPA XIII.</head>
-                    <p>Tr6. I. Folha partida em sette lacinias (5ó), a que Linneo chama folha
-                        digitada (q) (a).</p>
+                    <head>ESTAMPA XIII.</head>
+                    <p>Tr6. I. Folha partida em sette lacinias (56), a que Linneo chama folha
+                        digitada (74)<note>(a) O nome de folha digitada só devera propramente
+                            pertencer às folhas de cinco ou sette em rama (Vej. Digitatus,
+                            Dicc.)</note>.</p>
                     <p>Fig. 2. Folha ternada, ou tres em rama (73)</p>
                     <p>Fig. 3. Folha tripartida (56)</p>
                     <p>Fig. 4. Folha bipartida (56).</p>
                     <p>Fig. 5. Fólha pinnulada interrompidamente (75).</p>
                     <p>Fig. 6. Folha pinnulada alternadamente (5), e abrompidamente, ou sem impare
-                        ()</p>
+                        (75).</p>
                     <p>Pig. 7. Folha finnulada oppostamente (ys) e sem impare.</p>
-                    <p>Fig. 8. Folha pinnulada oppostamente (75), e com impare (q).</p>
+                    <p>Fig. 8. Folha pinnulada oppostamente (75), e com impare (74).</p>
                     <p>Fig. 9. Folha apedada (7q) com foliolos ovaes (52).</p>
-                    <p>Fig. 10. Fo lha lyrada-sinuada (57)</p>
-                    <p>Fig. 11. Folha pinnulada articuladamente (ô).</p>
-                    <p>Fig. 12. Folha pinnulada decursivamente (25).</p>
+                    <p>Fig. 10. Folha lyrada-sinuada (57)</p>
+                    <p>Fig. 11. Folha pinnulada articuladamente (76).</p>
+                    <p>Fig. 12. Folha pinnulada decursivamente (75).</p>
                     <p>Fig. 13. Folha bijugada (76).</p>
                     <p>Fig. 14. Folha pinnulada com huma gavinha ramosa (74).</p>
                     <p>Fig. 15. Folha triternada, ou tres vezes ternada (78).</p>
                     <p>Fig. 16. Folha bipinnulada ou duas vezes pinnulada (8)</p>
                     <p>Pig. 17. Folha biternada, ou duas vezes ternada (77).</p>
-                    <p>Fig. 18. Folha tripinnulada, ou tres veaes pimulada com impare (yo) (4).</p>
-                    <p>TE. 19. Folha tripinnulada, ou tres vezes pinnulada sem impare (79) (4) (a) O
-                        nome de folha digitada só de e a propramente pertencer às folhas de cineq̃
-                        ou sette em rama (Vej. Digitalus, Dicc.)</p>
+                    <p>Fig. 18. Folha tripinnulada, ou tres veaes pimulada com impare (79) (74).</p>
+                    <p>TE. 19. Folha tripinnulada, ou tres vezes pinnulada sem impare (79) (74).</p>
                 </div>
                 <pb xml:id="pb_brotero2_0394" n="370"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0400_370_t24-C-R0120.jpg"/>
@@ -25981,8 +25982,8 @@
                 <pb xml:id="pb_brotero2_0399" n="371"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0405_371_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTA MPA X V.</head>
-                    <p>TIG. 1. oo, hnma espiga composta (ros): aãaa, espiguettas, ou peque nas
+                    <head>ESTAMPA XV.</head>
+                    <p>FIG. 1. oo, hnma espiga composta (ros): aãaa, espiguettas, ou peque nas
                         espigas (1o5).</p>
                     <p>Fig. 2. Cacho ou racimo dependurado (ro8ro9): a a, pedunculo commum (oó): e
                         e, bagas.</p>
@@ -25994,24 +25995,24 @@
                 <pb xml:id="pb_brotero2_0400" n="372"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0406_372_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTAMPA X VI.</head>
-                    <p>FiC. 1. Panicula sobrecomposta (1oy; ro8). 2. Caule com huma folha ternada e
-                        reclinada (4q): b, hum racimo sevantado (1o9) 3. Caule com folhas alternas,
-                        cujos peciolos, ab, saõ envaginantes (87). 4. Flor casulosa sem calys (1os):
-                        a valvula aristada da coroll(132) (127). 5. Flor casulosa com calys e
-                        corolla: a, corolla de duas valvulas (13a): b, casulo ou calys de duas
-                        valvulas (127). 6. Capsula perforada (16o- 170) 7Panicula recomposta (ro7-
-                        rog) 8. Flores fasciculadas (1o9). 9. Huma cymeira (1ra)</p>
+                    <head>ESTAMPA XVI.</head>
+                    <p>Fig. 1. Panicula sobrecomposta (107-108).</p>
+                    <p>2. Caule com huma folha ternada e reclinada (49): b, hum racimo levantado
+                        (109) 3. Caule com folhas alternas, cujos peciolos, ab, saõ envaginantes
+                        (87). 4. Flor casulosa sem calys (1os): a valvula aristada da coroll(132)
+                        (127). 5. Flor casulosa com calys e corolla: a, corolla de duas valvulas
+                        (13a): b, casulo ou calys de duas valvulas (127). 6. Capsula perforada (16o-
+                        170) 7Panicula recomposta (ro7- rog) 8. Flores fasciculadas (1o9). 9. Huma
+                        cymeira (1ra)</p>
                     <p>10. Nectario petalino, petala com huma fossula no lugar, a, (144145). A. Huma
                         raiz apalmada (16). B Huma raiz bilobada, a que alguns botanicos chamaõ
-                        escrotiforme</p>
-                    <p>(18. nota (a)).</p>
-                    <p>II. Huma das petalas do rainunculo com o seu nectario em forma de huma
+                        escrotiforme (18. nota (a)).</p>
+                    <p>11. Huma das petalas do rainunculo com o seu nectario em forma de huma
                         pequena escama no lugar, a, (1a4- 145)</p>
                     <p>12. Nectario do Asclepias, que consiste em hum corpusculo auricu-</p>
                     <p>lado, guarnecido de hum pequeno fio (144- 145).</p>
                     <p>13. Ponta de huma folha canaliculada (67).</p>
-                    <p>14. Folha espadanea e envaginante (c) (45)</p>
+                    <p>14. Folha espadanea e envaginante (70) (45).</p>
                     <p>15. Ombrella simples do alho ordinario (11o): aa, bolbilhos entre as flores
                         (1ô)</p>
                 </div>
@@ -26026,7 +26027,7 @@
                 <pb xml:id="pb_brotero2_0405" n="373"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0411_373_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ES TA MPA XVII</head>
+                    <head>ESTAMPA XVII</head>
                     <p>Fig. 1. Corolla gomilosa (14o) 2. Corolla arrosetada ou rodada (136) 3.
                         Corolla campanulada (136 4. Corolla afunilada (137) 5. Huma flor completa
                         (I18): aaaãa, corolla de cinco petalas (132): bbbbb, cinco estames oppostos
@@ -26057,7 +26058,7 @@
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0412_374_t24-C-R0120.jpg"/>
                 <div type="estampa">
                     <head>ESTAMPA XVIII.</head>
-                    <p>TIG. I. Musgo, a que alguns Botanicos chamaõ dessurculado (77. v. 2.7: a,
+                    <p>FIG. I. Musgo, a que alguns Botanicos chamaõ dessurculado (77. v. 2.7: a,
                         folhas xadicaes: b, surculo pedunculiforme, a que alguns Botanicos 7. nota
                         (a)): c, anthera chamaõ pedunculo radical (Vej. Vol. 2. ou capsula conica
                         (yo. Vol. 2.) sortoposta a huma trunfa, o, igualmente conica (So. v. 2.), e
@@ -26096,8 +26097,8 @@
                         nectarios (144).</p>
                     <p>xig. 14. Corolla liliacea (139), com hum nectario campanulado, a, (144).</p>
                     <p>rig. 15. Flor da Parnassia: a a, as petalas: b b b cinco nectarios (144)</p>
-                    <p>Pig. 16. a, nectario calycino e rostrado das chagas (145- 146).</p>
-                    <p>Fig. 17. a a, nectarios tortigornes do Aconitum (146)</p>
+                    <p>Pig. 16. a, nectario calycino e rostrado das chagas (145-146).</p>
+                    <p>Fig. 17. a a, nectarios tortigornes do Aconitum (146).</p>
                 </div>
                 <pb xml:id="pb_brotero2_0407" n="estampa" type="apenas_imagem"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0413_est_t24-C-R0120.jpg"/>
@@ -26260,10 +26261,11 @@
                 <pb xml:id="pb_brotero2_0418" n="378"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0424_378_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTAMPA XX II.</head>
-                    <p>Piç. r. Clandulas globulares ape</p>
-                    <p>29. Estame com o filete genicudicelladas (89 lado e a anthera didyma (154) ou
-                        bilolada 2. Clandulas globulares (89 3. Glandulas utriculares (9oY.</p>
+                    <head>ESTAMPA XXII.</head>
+                    <p>Fig. 1. Glandulas globulares apedicelladas (89).</p>
+                    <p>2. Glandulas globulares (89).</p>
+                    <p>3. Glandulas utriculares (90).</p>
+                    <p>29. Estame com o filete genicu lado e a anthera didyma (154) ou bilolada </p>
                     <p>30. Anthéra trilobada.</p>
                     <p>31. Anthera vacillante (154). 4. Glandulas utriculares apedicel-</p>
                     <p>32. Anthera reniforme. ladas (9o). Glandulas vesiculares (9o).</p>
@@ -26301,9 +26303,12 @@
                     <p>loso, ou com muitas glandu saõ ver as quatro sementes las apedicelladas (8o)
                         (15o).</p>
                     <p>nuas, que contem no fundo</p>
-                    <p>23. Hum pelo plumoso (91 (2or) (168)</p>
-                    <p>24. Hum pêlo em forma de asper-</p>
-                    <p>45. Corolla monopetala com an sorio (o1) (a) theras rentes (147)</p>
+                    <p>23. Hum pelo plumoso (91). (2or) (168)</p>
+                    <p>24. Hum pêlo em forma de aspersorio (91)<note>(a) Todas as glandulas, e pêlos
+                            mencionados nas figuras precedentes sam aqui representados em hum volume
+                            maior do que o natural, ou do modo que se observam com huma
+                            lente.</note>.</p>
+                    <p>45. Corolla monopetala com an theras rentes (147)</p>
                     <p>25. Estames do amor perfeito adu j</p>
                     <p>46. Hum germe com cinco esty. nados pelas antheras (148</p>
                     <p>letes, e c nco estigmas sim-</p>
@@ -26313,9 +26318,7 @@
                         48. Germe com hum curto esty-</p>
                     <p>vulas, ãa, abertas debaxo para cte terminado em quatro cima estigmas (159</p>
                     <p>28. Anthera bigorne (154)</p>
-                    <p>I4o. Huma flor prolifera (2ró). (a) Todas as glandulas pêlos mencionados nas
-                        figuras precedente ropresentados em hum volume maior do que o natural, ou do
-                        modo que se observam com huma lente.</p>
+                    <p>I4o. Huma flor prolifera (2ró). </p>
                 </div>
                 <pb xml:id="pb_brotero2_0419" n="estampa" type="apenas_imagem"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0425_est_t24-C-R0120.jpg"/>
@@ -26357,7 +26360,7 @@
                 <pb xml:id="pb_brotero2_0424" n="380"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0430_380_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTAMPA X X IV.</head>
+                    <head>ESTAMPA XXIV.</head>
                     <p>Frc. I. Hum pedaço da espiga da Lingua de serpente (da hg- P? visto ao
                         microscopio: a a, as suas sementes vistas tãõbem ao merpio (óo, e 72. V.
                         2.)</p>
@@ -26404,7 +26407,7 @@
                 <pb xml:id="pb_brotero2_0429" n="381"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0435_381_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTAMPA X X V.</head>
+                    <head>ESTAMPA XXV.</head>
                     <p>TIG. r. O individuo masculino do Polytrichum commune em flor (8ó. v.2.): a,
                         anthera coberta com a sua trunfa (8o v. 2.)</p>
                     <p>Prg. 2. O individuo feminino do Polyrriclum commune em flor: a, flor
@@ -26453,7 +26456,7 @@
                 <pb xml:id="pb_brotero2_0430" n="382"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0436_382_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTAMPA X XVI.</head>
+                    <head>ESTAMPA XXVI.</head>
                     <p>F1ç. 1. Fronde do individuo feminino de huma specie dẽ Riccia (o2. v. 2)</p>
                     <p>Fig. 2. Fronde do individuo monoico de huma specie de Riccia; a b a sua
                         fructificaçaõ (2. v. 2.)</p>
@@ -26500,7 +26503,7 @@
                 <pb xml:id="pb_brotero2_0435" n="383"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0441_383_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTA MPA X XVII.</head>
+                    <head>ESTAMPA XXVII.</head>
                     <p>Fro. 1. Especie de Agarico partido pelo meyo ao alto (113. V. 2.): a a volva
                         incompleta, ou veo s108. V. 2. J: c, resto do veo, ou da volva incompleta
                         lacerada: d, laminas do chapeo do Agarico L113. v. 2. J b b, chapeo
@@ -26560,7 +26563,7 @@
                 <pb xml:id="pb_brotero2_0436" n="384"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0442_384_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTAMPA X XVIII</head>
+                    <head>ESTAMPA XXVIII</head>
                     <p>PIG. 1e 2. O Agaricus cantharellus (11o, 113. v. 2.</p>
                     <p>Fig. 3 e 4. A Peziza cornucopioides. (o4, 115. v. 2.)</p>
                     <p>Fig. 5. A Helvela mitra (I15. v. 2.): a a, o umbraculo ou çhapes</p>
@@ -26607,7 +26610,7 @@
                 <pb xml:id="pb_brotero2_0441" n="385"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0447_385_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTA MPA X X I X.</head>
+                    <head>ESTAMPA XXIX.</head>
                     <p>Fruetificaçam do Cha (al</p>
                     <p>Frc. r, e 2. Calys e Corolla da flor, vistos pela parte posterior.</p>
                     <p>Fig. 3 e 4. Botaõ da flor, em que se vem as pétalas exteriores.</p>
@@ -26639,20 +26642,20 @@
                 <pb xml:id="pb_brotero2_0442" n="386"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0448_386_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>ESTA M PA X X X.</head>
-                    <p>FIG. I. Ramo da arvore do Cha (a) a, folhas bolhosas, e serreadas r, botoens,
-                        ou flores em botaõ. s, flores abertas b, peciolo curtissimo. c, estipula
-                        solitaria, assovelada, e levantada. d, pedunculo axillar. e, o germe visto
-                        depois da florecencia. f, os tres estyletes desconchegados. g, os estigmas.
-                        h, o fructo verde, no estado medio do seu crescimento. t, calys per
-                        fistente. m, fructo, ou capsula madura</p>
+                    <head>ESTAMPA XXX.</head>
+                    <p>FIG. I. Ramo da arvore do Cha <note>(a) Vej. o Tom. I. pag. 362-365.</note>.
+                        a, folhas bolhosas, e serreadas r, botoens, ou flores em botaõ. s, flores
+                        abertas b, peciolo curtissimo. c, estipula solitaria, assovelada, e
+                        levantada. d, pedunculo axillar. e, o germe visto depois da florecencia. f,
+                        os tres estyletes desconchegados. g, os estigmas. h, o fructo verde, no
+                        estado medio do seu crescimento. t, calys per fistente. m, fructo, ou
+                        capsula madura</p>
                     <p>Fig. 2. Pedaço anterior de huma folha: a, topo chanfrado, hum tanto
                         augmentado com huma lente</p>
                     <p>Fig. 3. Pedaço posterior de huma folha vista pela face inferior b, peciolo
                         curtiffimo, e semiroliço, visto pela face inferior da folha</p>
                     <p>Fig. 4. Pedaço posterior de huma folha vista pela face superior; e, principio
-                        da nervura dorsal levemente canaliculada. (a) Vej. o Tom. I. pag. 362
-                        365.</p>
+                        da nervura dorsal levemente canaliculada. </p>
                 </div>
                 <pb xml:id="pb_brotero2_0443" n="estampa" type="apenas_imagem"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0449_est_t24-C-R0120.jpg"/>
@@ -26665,13 +26668,14 @@
                 <pb xml:id="pb_brotero2_0447" n="387"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0453_387_t24-C-R0120.jpg"/>
                 <div type="estampa">
-                    <head>STAMPA X X X I.</head>
-                    <p>ARMARIO (a) Destinado a conter as plantas sêccas.</p>
-                    <p>cl. Cl. As duas portas do Armario, nas quaes se devem pôr os lettreiros das
+                    <head>STAMPA XXXI.</head>
+                    <p>ARMARIO <note>(a) Vej. o Tomo I. pag. 463, e seguintes.</note> Destinado a
+                        conter as plantas sêccas.</p>
+                    <p>Cl. Cl. As duas portas do Armario, nas quaes se devem pôr os lettreiros das
                         Classes corr espondentes a cada huma das parteleiras. os numeros I a, 3,
                         &amp;c. athe 24, indicaõ as parteleiras, ou o vaõ competente a cada
                         parteleira do Armario. As lettras a, b, c, &amp;c. athe x, indicaõ as
-                        travessas das parteleiras. (a) Vej. o Tomo I. pag. 46s. seguintes</p>
+                        travessas das parteleiras. </p>
                 </div>
                 <pb xml:id="pb_brotero2_0448" n="em branco" type="em_branco"
                     facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-16/UCFCTBt-B-78-1-16_item1/UCFCTBt-B-78-1-16_JPG/UCFCTBt-B-78-1-16_JPG_24-C-R0120/UCFCTBt-B-78-1-16_0454_b_t24-C-R0120.jpg"
