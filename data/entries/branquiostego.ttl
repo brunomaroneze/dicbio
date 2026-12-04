@@ -58,7 +58,7 @@ dbres:form_branchiostegus a ontolex:Form ;
     ontolex:writtenRep "branchiostegus"@la .
 
 dbres:entry_branchiostegus_sense1 a ontolex:LexicalSense ;
-    skos:definition "Que protege ou abriga as brânquias."@pt ; # REVISAR (skill): glosa da argumentação ("proteção, abrigo para as brânquias"); branchiostegus não está no L&S
+    skos:definition "Que protege ou abriga as brânquias."@pt ;
     dicbio:hasAttestation dbres:attestation_branchiostegus_sense1_linne_systema_naturae_1748 ;
     lemonety:etymology dbres:etym_branchiostegus_lat .
 
@@ -172,15 +172,19 @@ dbres:form_branchiostegos a ontolex:Form ;
     ontolex:writtenRep "branchiostegos"@pt .
 
 dbres:entry_branquiostego_sense1 a ontolex:LexicalSense ;
-    skos:definition "Diz-se de certo grupo de peixes (o sentido exato é obscuro)."@pt ;
+    skos:definition "Relativo à abertura das brânquias."@pt ;
     lemonety:etymology dbres:etym_branquiostego_sense1 .
 
 dbres:entry_branquiostego_sense2 a ontolex:LexicalSense ;
-    skos:definition "Relativo à abertura das brânquias."@pt ;
+    skos:definition "Diz-se de certo grupo de peixes (o sentido exato é obscuro)."@pt ;
     lemonety:etymology dbres:etym_branquiostego_sense2 .
 
-# REVISAR (skill): a argumentação trata os três empregos (peixes, membrana, abertura) sob o mesmo étimo latino, sem dizer se esta acepção vem direto de branchiostegus (borrowed) ou da acepção 1 (semanticDerivation). Ficou como pendingResearch até a decisão (o cabeçalho já diz "falta acertar as etimologias para cada acepção").
 dbres:etym_branquiostego_sense2 a lemonety:Etymology ;
-    dicbio:etymologicalProcess dicbio:pendingResearch ;
-    dicbio:confidenceLevel dicbio:notApplicable .
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dicbio:etymologicalProcess dicbio:semanticDerivation ;
+    dicbio:semanticEtymon dbres:entry_branquiostego_sense1 ;
+    dicbio:confidenceLevel dicbio:plausible ;
+    dicbio:etymologicalArgumentation "A acepção referente a certo grupo de peixes pode ser uma derivação semântica da acepção \"relativo à abertura das brânquias\"."@pt .
 
