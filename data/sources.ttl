@@ -182,8 +182,7 @@ dbsrc:source_ernout_meillet a bibo:Book, bibo:ReferenceSource ;
     dcterms:creator <https://www.wikidata.org/entity/Q739986>, # Alfred Ernout
                     <https://www.wikidata.org/entity/Q347001> ; # Antoine Meillet
     dcterms:publisher "Klincksieck" ;
+    bibo:edition "3" ;
     dcterms:issued "1951"^^xsd:gYear ;
-    dcterms:description "Os itens do Wikidata com este título são resenhas da obra, não a obra." .
-
-# O Internet Archive disponibiliza a obra em PDF, na terceira edição, de 1951
-# O link é este: https://archive.org/details/ernout-a.-meillet-a.-dictionnaire-etymologique-de-langue-latine/mode/2up
+    dcterms:description "Os itens do Wikidata com este título são resenhas da obra, não a obra." ;
+    foaf:page <https://archive.org/details/ernout-a.-meillet-a.-dictionnaire-etymologique-de-langue-latine/mode/2up> . # PDF da 3.ª edição no Internet Archive

@@ -77,8 +77,13 @@ dbres:form_bolbos_grc a ontolex:Form ;
     ontolex:writtenRep "βολβός"@grc .
 
 dbres:entry_bolbos_sense1 a ontolex:LexicalSense ;
-    skos:definition "Bulbo vegetal, tubérculo, cebola."@pt .
-# A atestação é no dicionário LSJ, em vários autores, como Aristóteles. Podemos colocar a data de Aristóteles mesmo.
+    skos:definition "Bulbo vegetal, tubérculo, cebola."@pt ;
+    dicbio:hasAttestation dbres:attestation_bolbos_sense1_lsj .
+
+dbres:attestation_bolbos_sense1_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ ;
+    skos:note "O dicionário de Liddell, Scott e Jones abona o termo em vários autores, como Aristóteles (antes de 322 a.C.)."@pt ;
+    dicbio:attestationDate "-0321"^^xsd:gYear .
 
 dbres:attestation_bulbus_sense1_gaffiot a dicbio:Attestation ;
     dcterms:source dbsrc:source_gaffiot ;
