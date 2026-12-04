@@ -89,13 +89,12 @@ dbres:branchiostegus_steg_derivation a morph:WordFormationRelation, morph:Compou
     vartrans:target dbres:entry_branchiostegus ;
     vartrans:category dicbio:Compounding .
 
-# Radicais latinos. lexinfo:partOfSpeech é exigido pelo SHACL e o LexInfo não tem valor para radical: lexinfo:noun indica a base nominal do radical.
+# Radicais latinos (lexinfo:RootMorph): sem classe gramatical, que o SHACL dispensa para radicais.
 dbres:entry_branchio a ontolex:LexicalEntry, lexinfo:RootMorph ;
     dcterms:created "2026-12-04"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:sammara_valim_santos ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;
     ontolex:canonicalForm dbres:form_branchio ;
     ontolex:sense dbres:entry_branchio_sense1 .
 
@@ -119,7 +118,6 @@ dbres:entry_steg a ontolex:LexicalEntry, lexinfo:RootMorph ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:sammara_valim_santos ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;
     ontolex:canonicalForm dbres:form_steg ;
     ontolex:sense dbres:entry_steg_sense1 .
 
@@ -152,7 +150,13 @@ dbres:form_stege a ontolex:Form ;
     ontolex:writtenRep "στέγη"@grc .
 
 dbres:entry_stege_sense1 a ontolex:LexicalSense ;
-    skos:definition "Telhado, abrigo."@pt .
+    skos:definition "Telhado, abrigo."@pt ;
+    dicbio:hasAttestation dbres:attestation_stege_sense1_lsj .
+
+dbres:attestation_stege_sense1_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ ;
+    skos:note "O dicionário de Liddell, Scott e Jones abona o termo *στέγη* na tragédia *Agamêmnon* de Ésquilo, encenada em 458 a.C."@pt ;
+    dicbio:attestationDate "-0457"^^xsd:gYear .
 
 dbres:form_branquiostego a ontolex:Form ;
     ontolex:writtenRep "branquióstego"@pt .

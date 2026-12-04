@@ -1,6 +1,10 @@
 ########################################################################
 # SHACL Shapes — Dicionário Histórico de Termos da Biologia
 # Gerado a partir de: protocolo.md (v2) + dicbio-ontology.ttl
+# v2.16 — (1) dicbio:hasWordFormationRelation sem maxCount: na composição
+#   há uma morph:CompoundRelation por constituinte. (2) lexinfo:partOfSpeech
+#   dispensado em radicais (entradas lexinfo:RootMorph), que não têm classe
+#   gramatical; nas demais entradas continua obrigatório (regra SPARQL).
 # v2.15 — (1) Gênero neutro aceito também na ENTRADA, mas só em latim ou
 #   grego (nova dsh:NeuterOnlyClassicalShape, que vale para entrada e
 #   forma). (2) owl:sameAs em livros e periódicos passa a Warning (nem
@@ -168,9 +172,23 @@ dsh:LexicalEntryShape
 
     sh:property [
         sh:path lexinfo:partOfSpeech ;
-        sh:minCount 1 ;
         sh:nodeKind sh:IRI ;
-        sh:message "Todo LexicalEntry precisa de lexinfo:partOfSpeech." ;
+        sh:message "lexinfo:partOfSpeech deve ser um IRI (ex.: lexinfo:noun)." ;
+    ] ;
+
+    # Classe gramatical obrigatória, exceto para radicais (lexinfo:RootMorph),
+    # que não são palavras e não têm classe gramatical.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Todo LexicalEntry precisa de lexinfo:partOfSpeech (dispensado só para radicais, lexinfo:RootMorph)." ;
+        sh:select """
+            PREFIX lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#>
+            SELECT $this
+            WHERE {
+                FILTER NOT EXISTS { $this lexinfo:partOfSpeech ?pos }
+                FILTER NOT EXISTS { $this a lexinfo:RootMorph }
+            }
+        """ ;
     ] ;
 
     sh:property [
