@@ -50,21 +50,25 @@ dbres:entry_calyx a ontolex:LexicalEntry ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
     lexinfo:gender lexinfo:masculine ;
-    ontolex:canonicalForm dbres:form_calyx_lat ;
+    ontolex:canonicalForm dbres:form_calyx_lat, dbres:form_calix_lat ;
+    dbres:externalEntry <http://lila-erc.eu/data/id/lemma/92455> ;
     ontolex:sense dbres:entry_calyx_sense1, dbres:entry_calyx_sense2 .
 
 dbres:form_calyx_lat a ontolex:Form ;
     ontolex:writtenRep "calyx"@la .
 
+dbres:form_calix_lat a ontolex:Form ;
+    ontolex:writtenRep "calix"@la .
+
 dbres:entry_calyx_sense1 a ontolex:LexicalSense ;
     skos:definition "Envoltório de um fruto."@pt ;
     dicbio:hasAttestation dbres:attestation_calyx_sense1_old ;
-    lemonety:etymology dbres:etym_calyx_lat .
+    lemonety:etymology dbres:etym_calyx_lat_sense1 .
 
 dbres:entry_calyx_sense2 a ontolex:LexicalSense ;
     skos:definition "A corola das flores."@pt ;
     dicbio:hasAttestation dbres:attestation_calyx_sense2_gaffiot ;
-    lemonety:etymology dbres:etym_calyx_lat .
+    lemonety:etymology dbres:etym_calyx_lat_sense2 .
 
 dbres:attestation_calyx_sense1_old a dicbio:Attestation ;
     dcterms:source dbsrc:source_old ;
@@ -72,13 +76,21 @@ dbres:attestation_calyx_sense1_old a dicbio:Attestation ;
 
 dbres:attestation_calyx_sense2_gaffiot a dicbio:Attestation ;
     dcterms:source dbsrc:source_gaffiot ;
-    dicbio:attestationDate "0077"^^xsd:gYear . # A acepção 2 deriva da acepção 2 do grego, ou seja, também é um empréstimo.
+    dicbio:attestationDate "0077"^^xsd:gYear .
 
-dbres:etym_calyx_lat a lemonety:Etymology ;
+# Cada acepção latina vem, por empréstimo, da acepção grega correspondente.
+dbres:etym_calyx_lat_sense1 a lemonety:Etymology ;
     dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_kaluks_sense1 ;
+    dicbio:confidenceLevel dicbio:certain .
+
+dbres:etym_calyx_lat_sense2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_kaluks_sense2 ;
     dicbio:confidenceLevel dicbio:certain .
 
 dbres:entry_kaluks a ontolex:LexicalEntry ;
@@ -94,10 +106,22 @@ dbres:form_kaluks a ontolex:Form ;
     ontolex:writtenRep "κάλυξ"@grc .
 
 dbres:entry_kaluks_sense1 a ontolex:LexicalSense ;
-    skos:definition "Envoltório de um fruto."@pt . # A atestação é LSJ, que abona essa forma em Heródoto
+    skos:definition "Envoltório de um fruto."@pt ;
+    dicbio:hasAttestation dbres:attestation_kaluks_sense1_lsj .
+
+dbres:attestation_kaluks_sense1_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ ;
+    skos:note "O dicionário de Liddell, Scott e Jones abona o termo nas *Histórias* de Heródoto (c. 430 a.C.)."@pt ;
+    dicbio:attestationDate "-0429"^^xsd:gYear .
 
 dbres:entry_kaluks_sense2 a ontolex:LexicalSense ;
-    skos:definition "A corola das flores."@pt . # A atestação é LSJ, que abona essa forma em Cratino e Aristóteles
+    skos:definition "A corola das flores."@pt ;
+    dicbio:hasAttestation dbres:attestation_kaluks_sense2_lsj .
+
+dbres:attestation_kaluks_sense2_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ ;
+    skos:note "O dicionário de Liddell, Scott e Jones abona o termo no poeta cômico Cratino (morto c. 420 a.C.) e em Aristóteles."@pt ;
+    dicbio:attestationDate "-0419"^^xsd:gYear .
 
 dbres:form_calice a ontolex:Form ;
     ontolex:writtenRep "cálice"@pt .
