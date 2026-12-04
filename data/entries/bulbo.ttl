@@ -32,20 +32,19 @@ dbres:entry_bulbo a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_bulbo_sense1,
         dbres:entry_bulbo_sense2 .
 
-# REVISAR (skill): os dois étimos eram o latim bulbus (acepção 1) e a acepção falsa "bulbo (1)" do modelo antigo (língua "português"), que representava a derivação da acepção 2 a partir da 1. A acepção falsa foi apagada; a derivação está em etym_bulbo_sense2, abaixo.
 dbres:etym_bulbo_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:source_houaiss ; # REVISAR (skill): "Conforme informa o Dicionário Houaiss, o étimo é o latim bulbus"
-    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): latim bulbus, empregado na Botânica do séc. XVIII → empréstimo erudito
-    dicbio:confidenceLevel dicbio:probable ; # REVISAR (skill): afirmação direta, apoiada no Houaiss → probable
+    dcterms:source dbsrc:source_houaiss ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:confidenceLevel dicbio:certain ;
     dicbio:semanticEtymon dbres:entry_bulbus_sense1 ;
-    dicbio:etymologicalArgumentation "Conforme informa o Dicionário Houaiss, o étimo é o latim *bulbus,i*, que significa \"cebola, bulbo, tubérculo, raiz carnuda\", e é cognato do grego *bolbós,oû*, que significa \"cebola\". A forma latina já era empregada na Botânica no século XVIII, como atesta o dicionário de Vandelli. O Dicionário Houaiss também inclui o verbete *bolbo*, sem data, informando que seria a forma vulgar da palavra.<br>A atestação na \"Anatomia do corpo humano\" de Santucci antecede em algumas décadas a datação na Botânica, o que pode indicar que há uma datação ainda mais antiga na Botânica, ainda a ser encontrada.<br>No índice alfabético do dicionário de Vandelli, encontram-se as expressões latinas “Caulinus bulbus”, “Solitus bulbus”, “Squamatus bulbus” e “Tunicatus bulbus”, todas remetendo para o verbete de número 166; no entanto, esse verbete não existe, visto que o último é o de número 164. Assim, supõe-se que o autor previu a inclusão de um verbete para “bulbus”, mas não o incluiu."@pt .
+    dicbio:etymologicalArgumentation "Conforme informa o Dicionário Houaiss, o étimo é o latim *bulbus,i*, que significa \"cebola, bulbo, tubérculo, raiz carnuda\", e é cognato do grego *bolbós,oû*, que significa \"cebola\". A forma latina já era empregada na Botânica no século XVIII, como atesta o dicionário de Vandelli. O Dicionário Houaiss também inclui o verbete *bolbo*, sem data, informando que seria a forma vulgar da palavra. A atestação na \"Anatomia do corpo humano\" de Santucci antecede em algumas décadas a datação na Botânica, o que pode indicar que há uma datação ainda mais antiga na Botânica, ainda a ser encontrada. No índice alfabético do dicionário de Vandelli, encontram-se as expressões latinas “Caulinus bulbus”, “Solitus bulbus”, “Squamatus bulbus” e “Tunicatus bulbus”, todas remetendo para o verbete de número 166; no entanto, esse verbete não existe, visto que o último é o de número 164. Assim, supõe-se que o autor previu a inclusão de um verbete para “bulbus”, mas não o incluiu."@pt .
 
 dbres:entry_bulbus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    lexinfo:gender lexinfo:masculine ; # REVISAR (skill): L&S "bulbus, i, m."
+    lexinfo:gender lexinfo:masculine ;
     ontolex:canonicalForm dbres:form_bulbus ;
     ontolex:sense dbres:entry_bulbus_sense1 .
 
@@ -53,11 +52,11 @@ dbres:form_bulbus a ontolex:Form ;
     ontolex:writtenRep "bulbus"@la .
 
 dbres:entry_bulbus_sense1 a ontolex:LexicalSense ;
-    skos:definition "Cebola, bulbo, tubérculo, raiz carnuda."@pt ; # REVISAR (skill): glosa da argumentação
-    dicbio:hasAttestation dbres:attestation_bulbus_sense1_houaiss .
+    skos:definition "Cebola, bulbo, tubérculo, raiz carnuda."@pt ;
+    dicbio:hasAttestation dbres:attestation_bulbus_sense1_gaffiot .
 
-dbres:attestation_bulbus_sense1_houaiss a dicbio:Attestation ;
-    dcterms:source dbsrc:source_houaiss ; # REVISAR (skill): fonte em texto livre "Dicionário Houaiss" → source_houaiss
+dbres:attestation_bulbus_sense1_gaffiot a dicbio:Attestation ;
+    dcterms:source dbsrc:source_gaffiot ;
     skos:note "Já aparece com o sentido de \"bulbo vegetal\", especialmente cebola, em Catão (séc. II a.C.)."@pt ;
     dicbio:attestationDate "-0160"^^xsd:gYear .
 
@@ -76,7 +75,6 @@ dbres:entry_bulbo_sense2 a ontolex:LexicalSense ;
     skos:definition "Estrutura anatômica semelhante a um bulbo (1), como o olho."@pt ;
     lemonety:etymology dbres:etym_bulbo_sense2 .
 
-# REVISAR (skill): derivação da acepção 1, conforme a nota antiga ("a segunda acepção é derivada da primeira") e a acepção falsa "bulbo (1)", cuja fonte era "nossa pesquisa". Atenção à cronologia: no córpus, esta acepção aparece em Santucci (1739) e a acepção 1 só em Vandelli (1788), como a própria argumentação observa; se a analogia veio do latim (bulbus já botânico na Antiguidade), o processo seria borrowed. Sem argumentação própria, o grau ficou plausible.
 dbres:etym_bulbo_sense2 a lemonety:Etymology ;
     dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
