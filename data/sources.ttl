@@ -175,3 +175,15 @@ dbsrc:source_bechmann_systema_physicum_1664 a bibo:Book ;
     dcterms:creator <https://www.wikidata.org/entity/Q1262294> ; # REVISAR (skill): Friedemann Bechmann (1628-1703); único resultado da busca no Wikidata ("German theologian"), confira
     dcterms:issued "1664"^^xsd:gYear ;
     foaf:page <https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC> . # a obra não tem item no Wikidata
+
+# Ernout e Meillet, Dictionnaire étymologique de la langue latine
+dbsrc:source_ernout_meillet a bibo:Book, bibo:ReferenceSource ;
+    dcterms:title "Dictionnaire étymologique de la langue latine: histoire des mots" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q739986>, # Alfred Ernout
+                    <https://www.wikidata.org/entity/Q347001> ; # Antoine Meillet
+    dcterms:publisher "Klincksieck" ;
+    dcterms:issued "1951"^^xsd:gYear ;
+    dcterms:description "Os itens do Wikidata com este título são resenhas da obra, não a obra." .
+
+# O Internet Archive disponibiliza a obra em PDF, na terceira edição, de 1951
+# O link é este: https://archive.org/details/ernout-a.-meillet-a.-dictionnaire-etymologique-de-langue-latine/mode/2up

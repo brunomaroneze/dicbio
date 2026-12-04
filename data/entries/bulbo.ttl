@@ -37,7 +37,7 @@ dbres:etym_bulbo_sense1 a lemonety:Etymology ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:confidenceLevel dicbio:certain ;
     dicbio:semanticEtymon dbres:entry_bulbus_sense1 ;
-    dicbio:etymologicalArgumentation "Conforme informa o Dicionário Houaiss, o étimo é o latim *bulbus,i*, que significa \"cebola, bulbo, tubérculo, raiz carnuda\", e é cognato do grego *bolbós,oû*, que significa \"cebola\". A forma latina já era empregada na Botânica no século XVIII, como atesta o dicionário de Vandelli. O Dicionário Houaiss também inclui o verbete *bolbo*, sem data, informando que seria a forma vulgar da palavra. A atestação na \"Anatomia do corpo humano\" de Santucci antecede em algumas décadas a datação na Botânica, o que pode indicar que há uma datação ainda mais antiga na Botânica, ainda a ser encontrada. No índice alfabético do dicionário de Vandelli, encontram-se as expressões latinas “Caulinus bulbus”, “Solitus bulbus”, “Squamatus bulbus” e “Tunicatus bulbus”, todas remetendo para o verbete de número 166; no entanto, esse verbete não existe, visto que o último é o de número 164. Assim, supõe-se que o autor previu a inclusão de um verbete para “bulbus”, mas não o incluiu."@pt .
+    dicbio:etymologicalArgumentation "Conforme informa o Dicionário Houaiss, o étimo é o latim *bulbus,i*, que significa \"cebola, bulbo, tubérculo, raiz carnuda\", por sua vez (segundo Ernout e Meillet) empréstimo do grego *bolbós,oû*, que significa \"cebola\". A forma latina já era empregada na Botânica no século XVIII, como atesta o dicionário de Vandelli. O Dicionário Houaiss também inclui o verbete *bolbo*, sem data, informando que seria a forma vulgar da palavra. A atestação na \"Anatomia do corpo humano\" de Santucci antecede em algumas décadas a datação na Botânica, o que pode indicar que há uma datação ainda mais antiga na Botânica, ainda a ser encontrada. No índice alfabético do dicionário de Vandelli, encontram-se as expressões latinas “Caulinus bulbus”, “Solitus bulbus”, “Squamatus bulbus” e “Tunicatus bulbus”, todas remetendo para o verbete de número 166; no entanto, esse verbete não existe, visto que o último é o de número 164. Assim, supõe-se que o autor previu a inclusão de um verbete para “bulbus”, mas não o incluiu."@pt .
 
 dbres:entry_bulbus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
@@ -53,7 +53,32 @@ dbres:form_bulbus a ontolex:Form ;
 
 dbres:entry_bulbus_sense1 a ontolex:LexicalSense ;
     skos:definition "Cebola, bulbo, tubérculo, raiz carnuda."@pt ;
-    dicbio:hasAttestation dbres:attestation_bulbus_sense1_gaffiot .
+    dicbio:hasAttestation dbres:attestation_bulbus_sense1_gaffiot ;
+    lemonety:etymology dbres:etym_bulbus_lat .
+
+dbres:etym_bulbus_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:source_ernout_meillet ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_bolbos_sense1 ;
+    dicbio:confidenceLevel dicbio:probable ;
+    dicbio:etymologicalArgumentation "Segundo o dicionário etimológico de Ernout e Meillet, o latim *bulbus* é um empréstimo do grego βολβός."@pt .
+
+dbres:entry_bolbos a ontolex:LexicalEntry ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dcterms:language glotto:gree1276 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ;
+    ontolex:canonicalForm dbres:form_bolbos_grc ;
+    ontolex:sense dbres:entry_bolbos_sense1 .
+# form_bolbos_grc, e não form_bolbos, para deixar form_bolbos livre para o plural português de "bolbo" (que ocorre no Brotero).
+
+dbres:form_bolbos_grc a ontolex:Form ;
+    ontolex:writtenRep "βολβός"@grc .
+
+dbres:entry_bolbos_sense1 a ontolex:LexicalSense ;
+    skos:definition "Bulbo vegetal, tubérculo, cebola."@pt .
+# A atestação é no dicionário LSJ, em vários autores, como Aristóteles. Podemos colocar a data de Aristóteles mesmo.
 
 dbres:attestation_bulbus_sense1_gaffiot a dicbio:Attestation ;
     dcterms:source dbsrc:source_gaffiot ;
@@ -69,10 +94,41 @@ dbres:form_bulbos a ontolex:Form ;
 
 dbres:entry_bulbo_sense1 a ontolex:LexicalSense ;
     skos:definition "Órgão vegetal presente em certas plantas, que armazena nutrientes para a planta utilizar em época desfavorável."@pt ;
+    ontolex:reference dbres:concept_bulbo ;
     lemonety:etymology dbres:etym_bulbo_sense1 .
 
+dbres:concept_bulbo a skos:Concept ;
+    skos:definition "Órgão vegetal presente em certas plantas, que armazena nutrientes para a planta utilizar em época desfavorável."@pt ;
+    skos:exactMatch <http://purl.obolibrary.org/obo/PO_0025356> . # Plant Ontology, "bulb"
+
+# Forma herdada, cognata da erudita "bulbo".
+dbres:entry_bolbo a ontolex:LexicalEntry ;
+    dcterms:language glotto:port1283 ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    lexinfo:gender lexinfo:masculine ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    ontolex:canonicalForm dbres:form_bolbo ;
+    ontolex:sense dbres:entry_bolbo_sense1 .
+
+dbres:form_bolbo a ontolex:Form ;
+    ontolex:writtenRep "bolbo"@pt .
+
+dbres:entry_bolbo_sense1 a ontolex:LexicalSense ;
+    skos:definition "Órgão vegetal presente em certas plantas, que armazena nutrientes para a planta utilizar em época desfavorável."@pt ;
+    ontolex:reference dbres:concept_bulbo ;
+    lemonety:etymology dbres:etym_bolbo_sense1 .
+
+dbres:etym_bolbo_sense1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:inherited ;
+    dicbio:semanticEtymon dbres:entry_bulbus_sense1 ;
+    dicbio:confidenceLevel dicbio:certain ;
+    dicbio:etymologicalArgumentation "A forma *bolbo* é a forma herdada do latim *bulbus*, cognata da forma erudita *bulbo*; o Dicionário Houaiss a registra como forma vulgar."@pt .
+
 dbres:entry_bulbo_sense2 a ontolex:LexicalSense ;
-    skos:definition "Estrutura anatômica semelhante a um bulbo (1), como o olho."@pt ;
+    skos:definition "Estrutura anatômica semelhante a um bulbo vegetal, como o olho."@pt ;
     lemonety:etymology dbres:etym_bulbo_sense2 .
 
 dbres:etym_bulbo_sense2 a lemonety:Etymology ;
