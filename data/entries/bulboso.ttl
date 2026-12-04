@@ -34,31 +34,31 @@ dbres:entry_bulboso a ontolex:LexicalEntry ;
 
 # REVISAR (skill): a argumentação apresenta duas origens (derivação de "bulbo" e empréstimo de bulbosus), separadas em h1 e h2. Como as duas estão numa só frase, a frase inteira foi repetida nas duas hipóteses, sem alteração; ajuste se preferir dividi-la.
 dbres:etym_bulboso_sense1_h1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): hipótese não atribuída a nenhum dicionário → projeto
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
-    dicbio:etymologicalProcess dicbio:created ; # REVISAR (skill): "derivação sufixal a partir de bulbo"
+    dicbio:etymologicalProcess dicbio:created ;
     dicbio:hasWordFormationRelation dbres:bulboso_derivation ;
     dicbio:etymologicalArgumentation "É possível considerar o termo como tendo se formado por derivação sufixal a partir de “bulbo”, bem como também considerar um empréstimo direto do latim *bulbosus,a,um*, já empregado no latim científico, conforme atesta o dicionário de Vandelli."@pt ;
-    dicbio:confidenceLevel dicbio:plausible . # REVISAR (skill): "É possível considerar" → plausible
+    dicbio:confidenceLevel dicbio:plausible .
 
 dbres:bulboso_derivation a morph:WordFormationRelation ;
-    vartrans:source dbres:entry_bulbo ; # entrada do verbete "bulbo" (bulbo.ttl)
+    vartrans:source dbres:entry_bulbo ;
     vartrans:target dbres:entry_bulboso ;
     vartrans:category dicbio:Suffixation .
 
 dbres:etym_bulboso_sense1_h2 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): hipótese não atribuída a nenhum dicionário → projeto
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
-    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): "empréstimo direto do latim bulbosus"
+    dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_bulbosus_sense1 ;
     dicbio:etymologicalArgumentation "É possível considerar o termo como tendo se formado por derivação sufixal a partir de “bulbo”, bem como também considerar um empréstimo direto do latim *bulbosus,a,um*, já empregado no latim científico, conforme atesta o dicionário de Vandelli."@pt ;
-    dicbio:confidenceLevel dicbio:plausible . # REVISAR (skill): apresentada em pé de igualdade com h1 ("bem como também considerar") → plausible
+    dicbio:confidenceLevel dicbio:plausible .
 
 dbres:entry_bulbosus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ; # REVISAR (skill): L&S "bulbōsus, a, um, adj." confirma
+    lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_bulbosus ;
     ontolex:sense dbres:entry_bulbosus_sense1 .
 
@@ -66,11 +66,10 @@ dbres:form_bulbosus a ontolex:Form ;
     ontolex:writtenRep "bulbosus"@la .
 
 dbres:entry_bulbosus_sense1 a ontolex:LexicalSense ;
-    skos:definition "Que tem bulbo ou tubérculo."@pt ; # REVISAR (skill): a argumentação não glosa; traduzido do L&S ("bulbous") e do Gaffiot ("bulbeux, tubéreux")
+    skos:definition "Que tem bulbo ou tubérculo."@pt ;
     dicbio:hasAttestation dbres:attestation_bulbosus_sense1_gaffiot,
         dbres:attestation_bulbosus_sense1_diciovandelli .
 
-# REVISAR (skill): duas atestações, como pedia a nota: a da Antiguidade (Gaffiot: "Plin. 21, 102") e a do latim científico (Vandelli, 1788)
 dbres:attestation_bulbosus_sense1_gaffiot a dicbio:Attestation ;
     dcterms:source dbsrc:source_gaffiot ;
     skos:note "O dicionário de Gaffiot abona o termo na *Naturalis Historia* de Plínio, o Velho (77 d.C.)."@pt ;
