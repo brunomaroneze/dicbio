@@ -555,10 +555,12 @@ dsh:EtymologyShape
         sh:message "dicbio:etymologicalArgumentation deve ser um texto com marca de língua (por ex. \"...\"@pt)." ;
     ] ;
 
+    # Sem maxCount: na composição, OntoLex-Morph pede uma relação
+    # (morph:CompoundRelation) para cada constituinte, cada uma com um só
+    # vartrans:source; a hipótese liga-se então a duas ou mais relações.
     sh:property [
         sh:path dicbio:hasWordFormationRelation ;
         sh:minCount 0 ;
-        sh:maxCount 1 ;
         sh:class morph:WordFormationRelation ;
     ] ;
 

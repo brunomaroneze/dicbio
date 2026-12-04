@@ -67,6 +67,8 @@
 - No caso de palavras criadas, usa-se "dicbio:hasWordFormationRelation" para introduzir a explicação morfológica; esta é denominada "dbres:XXXX_derivation", se for um caso de derivação.
 
 - No caso das palavras criadas por derivação, a derivação morfológica "dbres:XXXX_derivation" é indicada com "a morph:WordFormationRelation" e as propriedades "vartrans:source" e "vartrans:target" indicam as relações entre primitivo e derivado, respectivamente. A propriedade "vartrans:category" indica se é derivação sufixal ("dicbio:Suffixation"), prefixal ("dicbio:Prefixation"), composição ("dicbio:Compounding") ou outra.
+- No caso das palavras criadas por composição, segue-se o OntoLex-Morph: há uma relação para cada constituinte ("a morph:WordFormationRelation, morph:CompoundRelation"), cada uma com o constituinte em "vartrans:source" e o composto em "vartrans:target", e a hipótese aponta para todas elas com "dicbio:hasWordFormationRelation". Os nomes seguem o padrão "dbres:<composto>_<constituinte>_derivation" (ex.: "dbres:branchiostegus_branchio_derivation" e "dbres:branchiostegus_steg_derivation", no verbete branquióstego).
+- Quando os constituintes são radicais que não existem como palavras independentes (ex.: os radicais de origem grega *branchio-* e *-steg-* do latim científico), cada radical recebe uma entrada própria na língua em que a palavra foi formada, com a classe "lexinfo:RootMorph" além de "ontolex:LexicalEntry", e a palavra estrangeira de origem do radical fica como étimo da acepção do radical (processo "dicbio:borrowed").
 
 - No caso das palavras emprestadas ou herdadas, usa-se "dicbio:semanticEtymon" para relacionar a hipótese ao étimo.
 

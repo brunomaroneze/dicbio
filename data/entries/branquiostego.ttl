@@ -12,6 +12,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 @prefix dbres: <https://dicbio.fflch.usp.br/recurso/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix nif: <http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#> .
@@ -58,11 +59,100 @@ dbres:form_branchiostegus a ontolex:Form ;
 
 dbres:entry_branchiostegus_sense1 a ontolex:LexicalSense ;
     skos:definition "Que protege ou abriga as brânquias."@pt ; # REVISAR (skill): glosa da argumentação ("proteção, abrigo para as brânquias"); branchiostegus não está no L&S
-    dicbio:hasAttestation dbres:attestation_branchiostegus_sense1_linne_systema_naturae_1748 .
+    dicbio:hasAttestation dbres:attestation_branchiostegus_sense1_linne_systema_naturae_1748 ;
+    lemonety:etymology dbres:etym_branchiostegus_lat .
 
 dbres:attestation_branchiostegus_sense1_linne_systema_naturae_1748 a dicbio:Attestation ;
     dcterms:source dbsrc:source_linne_systema_naturae_1748 ;
     dicbio:attestationDate "1748"^^xsd:gYear .
+
+# Cadeia etimológica: o adjetivo é formado no latim científico (não há composto grego atestado) com dois radicais latinos de origem grega.
+# Em OntoLex-Morph, um composto tem uma CompoundRelation para cada constituinte (vartrans:source = constituinte, vartrans:target = composto).
+# Cada radical latino é uma entrada (lexinfo:RootMorph) cuja hipótese aponta para a palavra grega de origem.
+dbres:etym_branchiostegus_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dicbio:etymologicalProcess dicbio:created ;
+    dicbio:hasWordFormationRelation dbres:branchiostegus_branchio_derivation,
+        dbres:branchiostegus_steg_derivation ;
+    dicbio:etymologicalArgumentation "O termo latino é formado pelos radicais gregos *branchio-* (referente às brânquias dos peixes) e *-steg-* (telhado, abrigo). Assim, o sentido pretendido, em latim, parece ser o de \"proteção, abrigo para as brânquias\"."@pt ;
+    dicbio:confidenceLevel dicbio:probable .
+
+dbres:branchiostegus_branchio_derivation a morph:WordFormationRelation, morph:CompoundRelation ;
+    vartrans:source dbres:entry_branchio ;
+    vartrans:target dbres:entry_branchiostegus ;
+    vartrans:category dicbio:Compounding .
+
+dbres:branchiostegus_steg_derivation a morph:WordFormationRelation, morph:CompoundRelation ;
+    vartrans:source dbres:entry_steg ;
+    vartrans:target dbres:entry_branchiostegus ;
+    vartrans:category dicbio:Compounding .
+
+# Radicais latinos. lexinfo:partOfSpeech é exigido pelo SHACL e o LexInfo não tem valor para radical: lexinfo:noun indica a base nominal do radical.
+dbres:entry_branchio a ontolex:LexicalEntry, lexinfo:RootMorph ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dcterms:language glotto:lati1261 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    ontolex:canonicalForm dbres:form_branchio ;
+    ontolex:sense dbres:entry_branchio_sense1 .
+
+dbres:form_branchio a ontolex:Form ;
+    ontolex:writtenRep "branchio-"@la .
+
+dbres:entry_branchio_sense1 a ontolex:LexicalSense ;
+    skos:definition "Brânquia."@pt ;
+    lemonety:etymology dbres:etym_branchio_lat .
+
+dbres:etym_branchio_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_brankhion_sense1 ; # βράγχιον, já descrito no verbete brânquia
+    dicbio:confidenceLevel dicbio:probable .
+
+dbres:entry_steg a ontolex:LexicalEntry, lexinfo:RootMorph ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dcterms:language glotto:lati1261 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    ontolex:canonicalForm dbres:form_steg ;
+    ontolex:sense dbres:entry_steg_sense1 .
+
+dbres:form_steg a ontolex:Form ;
+    ontolex:writtenRep "-steg-"@la .
+
+dbres:entry_steg_sense1 a ontolex:LexicalSense ;
+    skos:definition "Telhado, abrigo."@pt ;
+    lemonety:etymology dbres:etym_steg_lat .
+
+dbres:etym_steg_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_stege_sense1 ;
+    dicbio:confidenceLevel dicbio:probable .
+
+dbres:entry_stege a ontolex:LexicalEntry ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:sammara_valim_santos ;
+    dcterms:language glotto:gree1276 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:feminine ;
+    ontolex:canonicalForm dbres:form_stege ;
+    ontolex:sense dbres:entry_stege_sense1 .
+
+dbres:form_stege a ontolex:Form ;
+    ontolex:writtenRep "στέγη"@grc .
+
+dbres:entry_stege_sense1 a ontolex:LexicalSense ;
+    skos:definition "Telhado, abrigo."@pt .
 
 dbres:form_branquiostego a ontolex:Form ;
     ontolex:writtenRep "branquióstego"@pt .
