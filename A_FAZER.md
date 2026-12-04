@@ -47,6 +47,7 @@ As etapas estão em ordem de dependência: cada uma pressupõe as anteriores (as
 - [ ] Rodar `scripts/numerar_tags.py` quando o grafo for finalizado (o Carvalho e o Imbert já estão no `MAPA_OBRAS`). Até lá, os `<term>` sem `xml:id` (o Semmedo quase inteiro, as marcações novas do Santucci) ficam fora do índice.
 - [x] Gerar as atestações e o `corpus_index.ttl` diretamente das anotações dos termos nos XML (`scripts/gerar_indice_ttl.py`; relatório em `relatorios/indice_corpus_revisao.csv`).
 - [ ] Conferir o `corpus_index.ttl` pelo SHACL junto com os verbetes.
+- [ ] Cálice: marcar no Vandelli a forma latina "calix" (`form_calix_lat`, em `data/entries/calice.ttl`) para ligá-la a uma atestação. A ligação é feita pela ocorrência: um `<term ref="…/entry_calyx_senseN">Calix</term>` no `diciovandelli.xml`, seguido de `numerar_tags.py` e `gerar_indice_ttl.py`. Antes de marcar, decidir: (a) qual ocorrência (a argumentação cita a p. 249; "Calix" aparece sem marcação no item 105, `p_vandelli_0874`, e em "Consta de Calix, Corolla…"); (b) se nesse ponto "Calix" é o latim científico ou a palavra portuguesa grafada à latina (nesse caso, a forma seria de `entry_calice`); (c) se latim, qual acepção de *calyx* (a 2, "corola das flores", é a mais próxima). O script grava o texto da ocorrência como `@pt`; ajustar se for latim.
 - [ ] Incluir em `sources.ttl` as obras do córpus que ainda faltam (Novaes, Carvalho, Imbert), para as atestações delas terem data.
 - [ ] Ligações externas (Wikidata, outros recursos lexicais) para os conceitos e as obras.
 
