@@ -10,6 +10,8 @@
 - [ ] Novaes: completar os 205 verbetes provisórios (ocultos).
 - [ ] Carvalho: conferir o relatório `carvalhoavisotranskribus/scripts/relatorios/hifen_palavras_raras.txt` (em `corpus_digital/obras`, fora do Git).
 - [ ] Brotero 2: conferir os 26 relatórios de `brotero2transkribus/revisao/` (em `corpus_digital/obras`, fora do Git).
+- [ ] Verbetes TTL: verificar quais formas latinas não têm ligação com o projeto LiLa.
+
 
 ## RDF, ontologia e dados abertos
 
