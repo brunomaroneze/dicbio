@@ -12,6 +12,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 @prefix dbres: <https://dicbio.fflch.usp.br/recurso/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix nif: <http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#> .
@@ -66,3 +67,17 @@ dbres:entry_tronco_sense1 a ontolex:LexicalSense ;
     skos:definition "Parte da planta que se ergue da terra e sustenta os frutos e as folhas."@pt ;
     lemonety:etymology dbres:etym_tronco_sense1 .
 
+# Relações de sentido entre "tronco" e "caule", tal como Brotero e Vandelli as apresentam (ver a argumentação acima e o verbete caule).
+dbres:senserel_tronco_caule_brotero a vartrans:SenseRelation ;
+    vartrans:source dbres:entry_tronco_sense1 ;
+    vartrans:target dbres:entry_caule_sense1 ;
+    vartrans:category lexinfo:hypernym ;
+    dcterms:source dbsrc:work_compendio1brotero ;
+    skos:note "Brotero (1788, vol. 1, p. 20) apresenta tronco como termo geral, de que caule é uma espécie, mas nos exemplos emprega caule também como termo geral."@pt .
+
+dbres:senserel_tronco_caule_vandelli a vartrans:SenseRelation ;
+    vartrans:source dbres:entry_tronco_sense1 ;
+    vartrans:target dbres:entry_caule_sense1 ;
+    vartrans:category lexinfo:approximateSynonym ;
+    dcterms:source dbsrc:work_diciovandelli ;
+    skos:note "No trecho \"Tronco, ou caule\" (1788, p. 196), Vandelli parece tratar os dois termos como sinônimos."@pt .

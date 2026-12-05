@@ -72,3 +72,4 @@ dbres:entry_caule_sense1 a ontolex:LexicalSense ;
     skos:definition "Tronco das plantas herbáceas e similares."@pt ;
     lemonety:etymology dbres:etym_caule_sense1 .
 
+# Relações de sentido com "tronco" (Brotero e Vandelli): dbres:senserel_tronco_caule_brotero e dbres:senserel_tronco_caule_vandelli, no verbete tronco.

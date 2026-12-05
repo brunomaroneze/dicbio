@@ -121,6 +121,15 @@
 - Os casos de substituição de termo (como "aurícula" para "átrio") e de mais de uma denominação para o mesmo conceito (como "uropígio" e "sobrecu") serão modelados usando a atribuição dos sentidos ao mesmo conceito.
 
 ---------------------------------------------------
+## Relações de sentido:
+
+- Quando uma fonte apresenta uma relação entre duas acepções (por exemplo, Brotero afirma que "caule" é uma espécie de "tronco"; Vandelli escreve "Tronco, ou caule"), essa relação pode ser registrada como "a vartrans:SenseRelation". A relação é sempre a que uma fonte apresenta, e não uma afirmação atemporal do projeto; por isso, "dcterms:source" é obrigatório.
+- A relação tem "vartrans:source" (a acepção de origem), "vartrans:target" (a acepção de destino) e "vartrans:category" (o tipo de relação, com os valores do LexInfo: "lexinfo:synonym", "lexinfo:approximateSynonym", "lexinfo:hypernym", "lexinfo:hyponym" ou "lexinfo:antonym"). A categoria se lê da origem para o destino: em "vartrans:source dbres:entry_tronco_sense1 ; vartrans:target dbres:entry_caule_sense1 ; vartrans:category lexinfo:hypernym", lê-se "tronco é hiperônimo de caule".
+- Recomenda-se uma "skos:note" explicando como a fonte apresenta a relação (com a citação, se for curta).
+- O nome segue o padrão "dbres:senserel_<origem>_<destino>_<fonte>" (ex.: "dbres:senserel_tronco_caule_brotero"). A relação fica no arquivo do verbete da acepção de origem; o verbete da outra acepção pode citá-la num comentário.
+- A relação de sentido não substitui a ligação ao conceito ("ontolex:reference"): o conceito compartilhado diz que duas acepções designam a mesma coisa; a relação de sentido registra o que uma fonte histórica afirma sobre o uso dos termos, inclusive quando a fonte é ambígua ou contraditória.
+
+---------------------------------------------------
 ## Autores e fontes:
 - Os autores das obras usadas nas fontes são referidos apenas pelo URI da Wikidata, por meio da propriedade dcterms:creator.
 
@@ -149,6 +158,8 @@
 - attestation_XXXX → atestação (dicbio:Attestation)
 
 - XXXX_derivation → regra de derivação (morph:WordFormationRelation)
+
+- senserel_XXXX_YYYY_FONTE → relação de sentido (vartrans:SenseRelation)
 
 ----------------------------------------------------
 ## Recomendações gerais:

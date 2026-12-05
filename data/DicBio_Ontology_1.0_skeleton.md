@@ -207,7 +207,7 @@ Além das ontologias reutilizadas diretamente na definição da Ontologia DicBio
 | `dcterms:` | Dublin Core Terms | `http://purl.org/dc/terms/` | Metadados avulsos das instâncias; as propriedades são declaradas como anotações (conforme informado em §7.1) |
 | `lexinfo:` | LexInfo | `http://www.lexinfo.net/ontology/3.0/lexinfo#` | Propriedades gramaticais |
 | `bibo:` | The Bibliographic Ontology | `http://purl.org/ontology/bibo/` | Informações bibliográficas |
-| `vartrans:` | Variation and Translation | `http://www.w3.org/ns/lemon/vartrans#` | Origem, alvo e categoria das relações de formação de palavras; também entra indiretamente, importado por OntoLex-Morph e LemonEty |
+| `vartrans:` | Variation and Translation | `http://www.w3.org/ns/lemon/vartrans#` | Origem, alvo e categoria das relações de formação de palavras e das relações de sentido entre acepções (`vartrans:SenseRelation`, §8.11); também entra indiretamente, importado por OntoLex-Morph e LemonEty |
 | `glotto:` | Glottolog | `https://glottolog.org/resource/languoid/id/` | Idiomas das fontes ou dos termos |
 | `skos:` | SKOS | `http://www.w3.org/2004/02/skos/core#` | Anotação avulsa e mapeamento de conceitos (`skos:exactMatch`, só em conceitos; ver §8.10) |
 | `owl:` | Web Ontology Language | `http://www.w3.org/2002/07/owl#` | owl:sameAs para remissões |
@@ -348,7 +348,7 @@ A modelagem detalhada das diferentes categorias de fontes e das convenções uti
 
 Uma acepção (`ontolex:LexicalSense`) pode ser relacionada a um conceito de domínio por meio de `ontolex:reference`. Essa relação pode apontar diretamente para o URI de um conceito definido em outra ontologia — preferencialmente UBERON, no caso de conceitos de anatomia, ou outra ontologia de domínio equivalente — ou para um recurso próprio do DicBio, da classe `skos:Concept` (`dbres:concept_XXXX`), criado quando se considera relevante preservar um ponto de ancoragem estável para fins de estudo histórico-terminológico. Esse recurso intermediário deve conter, no mínimo, `skos:definition` e `skos:exactMatch` (este último ligado ao URI do conceito externo).
 
-Essa estratégia é particularmente útil para modelar dois fenômenos terminológicos recorrentes no domínio: a substituição de um termo por outro para designar o mesmo conceito ao longo do tempo (substituição onomasiológica - como "aurícula", substituído por "átrio") e a coexistência de mais de uma denominação para o mesmo conceito (sinonímia - como "uropígio" e "sobrecu"). Em ambos os casos, os sentidos lexicais envolvidos são associados ao mesmo `dbres:concept_XXXX`, e não entre si diretamente — é o conceito compartilhado que expressa a equivalência referencial, preservando a autonomia de cada acepção enquanto unidade lexicográfica. Ver exemplo em §13.8.
+Essa estratégia é particularmente útil para modelar dois fenômenos terminológicos recorrentes no domínio: a substituição de um termo por outro para designar o mesmo conceito ao longo do tempo (substituição onomasiológica - como "aurícula", substituído por "átrio") e a coexistência de mais de uma denominação para o mesmo conceito (sinonímia - como "uropígio" e "sobrecu"). Em ambos os casos, os sentidos lexicais envolvidos são associados ao mesmo `dbres:concept_XXXX`, e não entre si diretamente — é o conceito compartilhado que expressa a equivalência referencial, preservando a autonomia de cada acepção enquanto unidade lexicográfica. Ver exemplo em §13.8. Quando o que se quer registrar não é a equivalência referencial, mas o modo como uma fonte histórica relaciona os termos, usa-se uma relação de sentido (§8.11).
 
 ### 8.9. Representação de textos com formatação
 
@@ -362,6 +362,14 @@ Uma entrada lexical (`ontolex:LexicalEntry`) pode ser relacionada à entrada, p�
 Essa relação não utiliza `skos:exactMatch` nem `owl:sameAs`, por três razões. Primeiro, `skos:exactMatch` tem domínio e contradomínio `skos:Concept`: aplicado a entradas lexicais, leva o reasoner a classificá-las (e também os recursos externos) como conceitos, o que foi apontado pelos testes com o HermiT. Segundo, os alvos externos não pertencem necessariamente à mesma classe: um lema do LiLa é uma `ontolex:Form`, e o URI do DBnary pode designar uma página (`dbnary:Page`) que reúne várias entradas, e não uma única `ontolex:LexicalEntry`. Terceiro, `owl:sameAs` afirmaria identidade e fundiria, no raciocínio, a entrada do DicBio — com suas acepções, hipóteses etimológicas e autoria próprias — com a entrada externa, cujo inventário de acepções é outro. Por isso, `dicbio:externalEntry` indica apenas correspondência, sem identidade. Remissões de leitura para páginas externas, como o Wikcionário, continuam a ser feitas com `rdfs:seeAlso`.
 
 `skos:exactMatch` permanece reservado a conceitos (`skos:Concept`), como descrito em §8.8.
+
+### 8.11. Relações de sentido atribuídas a uma fonte
+
+Num dicionário histórico, interessa registrar não só o que os termos designam, mas o que as fontes afirmam sobre a relação entre eles — afirmações que podem divergir de uma fonte para outra, ou até ser contraditórias dentro da mesma fonte. É o caso de *tronco* e *caule* no século XVIII: Brotero (1788) apresenta *tronco* como termo geral, de que *caule* seria uma espécie, enquanto Vandelli (1788) escreve "Tronco, ou caule", tratando-os como sinônimos.
+
+Para isso, a Ontologia DicBio reutiliza a classe `vartrans:SenseRelation` do módulo OntoLex-VarTrans, em sua forma reificada: cada relação é um recurso (`dbres:senserel_XXXX`) com `vartrans:source` (acepção de origem), `vartrans:target` (acepção de destino) e `vartrans:category` (tipo de relação, com valores do LexInfo: `lexinfo:synonym`, `lexinfo:approximateSynonym`, `lexinfo:hypernym`, `lexinfo:hyponym`, `lexinfo:antonym`). A categoria se lê da origem para o destino. A forma reificada é preferida às propriedades diretas do LexInfo (como `lexinfo:hypernym` entre duas acepções) porque permite atribuir a relação a uma fonte, por meio de `dcterms:source`, e comentá-la com `skos:note`: a relação é sempre a que uma fonte apresenta, não uma afirmação atemporal do projeto.
+
+A relação de sentido complementa, sem substituir, a vinculação a conceitos (§8.8): o conceito compartilhado expressa a equivalência referencial entre acepções; a relação de sentido documenta como uma fonte histórica articula os termos. Nenhuma classe ou propriedade nova é introduzida: a modelagem usa apenas vocabulário já reutilizado pela ontologia. Ver exemplo em §13.12.
 ---
 
 ## 9. Visão geral da ontologia
@@ -719,8 +727,8 @@ Além das propriedades próprias descritas acima, os dados do DicBio empregam di
 | `ontolex:writtenRep` | OntoLex-Lemon | Representação escrita de uma forma lexical |
 | `ontolex:reference` | OntoLex-Lemon | Relaciona uma acepção a um conceito de domínio (`skos:Concept`), eventualmente alinhado a ontologias biomédicas externas (ver exemplo em §13.8) |
 | `lemonety:etymology` | LemonEty | Relaciona uma acepção à hipótese etimológica (`lemonety:Etymology`) que descreve sua origem |
-| `vartrans:source` / `vartrans:target` | OntoLex-VarTrans | Relacionam uma relação de formação de palavras à entrada primitiva e à entrada derivada |
-| `vartrans:category` | OntoLex-VarTrans | Classifica uma relação de formação de palavras por meio de uma instância de `dicbio:WordFormationType` |
+| `vartrans:source` / `vartrans:target` | OntoLex-VarTrans | Relacionam uma relação de formação de palavras à entrada primitiva e à entrada derivada; numa relação de sentido (`vartrans:SenseRelation`), relacionam-na às acepções de origem e de destino (§8.11) |
+| `vartrans:category` | OntoLex-VarTrans | Classifica uma relação de formação de palavras por meio de uma instância de `dicbio:WordFormationType`, ou uma relação de sentido por meio de um valor do LexInfo (`lexinfo:hypernym`, `lexinfo:approximateSynonym` etc.) |
 | `dcterms:creator` | Dublin Core Terms | Autoria de um recurso (entrada, hipótese etimológica etc.) |
 | `dcterms:created` / `dcterms:modified` | Dublin Core Terms | Datas de criação e última modificação de um recurso |
 | `dcterms:source` | Dublin Core Terms | Relaciona um recurso à fonte documental ou bibliográfica correspondente |
@@ -1062,6 +1070,26 @@ dbres:attestation_adiposo a dicbio:Attestation ;
 (A entrada de *ádipe*, citada acima como primitivo em `vartrans:source`, está descrita por extenso em §13.9.)
 
 ---
+
+### 13.12. Exemplo de uma relação de sentido
+
+No verbete *tronco*, as duas maneiras como Brotero e Vandelli relacionam *tronco* e *caule* (§8.11) são registradas como duas relações de sentido, cada uma com sua fonte:
+
+```turtle
+dbres:senserel_tronco_caule_brotero a vartrans:SenseRelation ;
+    vartrans:source dbres:entry_tronco_sense1 ;
+    vartrans:target dbres:entry_caule_sense1 ;
+    vartrans:category lexinfo:hypernym ;
+    dcterms:source dbsrc:work_compendio1brotero ;
+    skos:note "Brotero apresenta tronco como termo geral, de que caule é uma espécie, mas nos exemplos emprega caule também como termo geral."@pt .
+
+dbres:senserel_tronco_caule_vandelli a vartrans:SenseRelation ;
+    vartrans:source dbres:entry_tronco_sense1 ;
+    vartrans:target dbres:entry_caule_sense1 ;
+    vartrans:category lexinfo:approximateSynonym ;
+    dcterms:source dbsrc:work_diciovandelli ;
+    skos:note "No trecho \"Tronco, ou caule\", Vandelli parece tratar os dois termos como sinônimos."@pt .
+```
 
 ## 14. Alinhamentos com outras ontologias
 

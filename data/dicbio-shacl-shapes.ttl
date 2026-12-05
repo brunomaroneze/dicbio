@@ -1,6 +1,9 @@
 ########################################################################
 # SHACL Shapes — Dicionário Histórico de Termos da Biologia
 # Gerado a partir de: protocolo.md (v2) + dicbio-ontology.ttl
+# v2.18 — nova dsh:SenseRelationShape (§7b): relações de sentido entre
+#   acepções (vartrans:SenseRelation, senserel_XXXX), com origem, alvo,
+#   categoria e fonte obrigatórios.
 # v2.17 — links para o LiLa com http://lila-erc.eu/ (e não https): é o
 #   esquema dos IRIs no grafo do LiLa (conferido no endpoint SPARQL).
 # v2.16 — (1) dicbio:hasWordFormationRelation sem maxCount: na composição
@@ -1172,6 +1175,78 @@ dsh:WordFormationRelationShape
         sh:in ( dicbio:Suffixation dicbio:Prefixation dicbio:Compounding ) ;
         sh:severity sh:Warning ;
         sh:message "Categoria de derivação fora do vocabulário-base (Suffixation/Prefixation/Compounding) — permitido, mas confira." ;
+    ] .
+
+########################################################################
+## 7b. RELAÇÕES DE SENTIDO — vartrans:SenseRelation (senserel_XXXX)
+#
+# Relação entre duas acepções (sinonímia, hiperonímia...) tal como uma
+# fonte a apresenta. A fonte é obrigatória: a relação é uma afirmação
+# histórica, de um autor, e não uma verdade atemporal. Origem e alvo são
+# conferidos pelo nome (entry_X_senseN), e não pela classe, porque a outra
+# acepção costuma estar em outro arquivo e a validação é feita por arquivo.
+########################################################################
+
+dsh:SenseRelationShape
+    a sh:NodeShape ;
+    sh:targetClass vartrans:SenseRelation ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://dicbio\\.fflch\\.usp\\.br/recurso/senserel_" ;
+
+    sh:property [
+        sh:path vartrans:source ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "/entry_.+_sense[0-9]+$" ;
+        sh:message "Toda SenseRelation precisa de exatamente um vartrans:source, que é uma acepção (entry_X_senseN)." ;
+    ] ;
+
+    sh:property [
+        sh:path vartrans:target ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "/entry_.+_sense[0-9]+$" ;
+        sh:message "Toda SenseRelation precisa de exatamente um vartrans:target, que é uma acepção (entry_X_senseN)." ;
+    ] ;
+
+    sh:property [
+        sh:path vartrans:category ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Toda SenseRelation precisa de exatamente uma vartrans:category (ex.: lexinfo:approximateSynonym, lexinfo:hypernym)." ;
+    ] ;
+
+    sh:property [
+        sh:path vartrans:category ;
+        sh:in ( lexinfo:synonym lexinfo:approximateSynonym lexinfo:hypernym lexinfo:hyponym lexinfo:antonym ) ;
+        sh:severity sh:Warning ;
+        sh:message "Categoria de relação de sentido fora do vocabulário-base (synonym, approximateSynonym, hypernym, hyponym, antonym do LexInfo) — permitido, mas confira." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:source ;
+        sh:minCount 1 ;
+        sh:message "Toda SenseRelation precisa de dcterms:source: a relação é a que uma fonte apresenta." ;
+    ] ;
+
+    sh:property [
+        sh:path skos:note ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Recomenda-se uma skos:note explicando como a fonte apresenta a relação." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Na SenseRelation, vartrans:source e vartrans:target não podem ser a mesma acepção." ;
+        sh:select """
+            PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+            SELECT $this
+            WHERE { $this vartrans:source ?a ; vartrans:target ?a . }
+        """ ;
     ] .
 
 ########################################################################
