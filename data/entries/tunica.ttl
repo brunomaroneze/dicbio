@@ -26,7 +26,7 @@ dbres:entry_tunica a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze ;
     lexinfo:gender lexinfo:feminine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_tunica ;
+    ontolex:canonicalForm dbres:form_tunica_accent ;
     ontolex:otherForm dbres:form_tunica,
         dbres:form_tunicas ;
     ontolex:sense dbres:entry_tunica_sense1 .
@@ -57,9 +57,11 @@ dbres:attestation_tunica_lat_sense1 a dicbio:Attestation ;
     # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
     #          (dbsrc:source_... ou dbsrc:work_...)
 
+dbres:form_tunica_accent a ontolex:Form ;
+    ontolex:writtenRep "túnica"@pt .
+
 dbres:form_tunica a ontolex:Form ;
-    ontolex:writtenRep "tunica"@pt,
-        "túnica"@pt .
+    ontolex:writtenRep "tunica"@pt .
 
 dbres:form_tunicas a ontolex:Form ;
     lexinfo:number lexinfo:plural ;

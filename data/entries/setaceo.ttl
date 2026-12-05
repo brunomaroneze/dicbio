@@ -27,7 +27,7 @@ dbres:entry_setaceo a ontolex:LexicalEntry ;
         dbauth:bruno_maroneze,
         dbauth:matheus_casarin ;
     lexinfo:partOfSpeech lexinfo:adjective ;
-    ontolex:canonicalForm dbres:form_setaceo ;
+    ontolex:canonicalForm dbres:form_setaceo_accent ;
     ontolex:otherForm dbres:form_setacea,
         dbres:form_setaceas,
         dbres:form_setaceo,
@@ -60,10 +60,12 @@ dbres:attestation_setaceus_sense1_diciovandelli a dicbio:Attestation ;
     dicbio:attestationDate "1788"^^xsd:gYear .
     # NOTA (datas): Na parte latina da obra de Vandelli
 
+dbres:form_setaceo_accent a ontolex:Form ;
+    ontolex:writtenRep "setáceo"@pt .
+
 dbres:form_setaceo a ontolex:Form ;
     ontolex:writtenRep "Setaceo"@pt,
-        "setaceo"@pt,
-        "setáceo"@pt .
+        "setaceo"@pt .
 
 dbres:form_setacea a ontolex:Form ;
     lexinfo:number lexinfo:singular ;

@@ -27,7 +27,7 @@ dbres:entry_uropigio a ontolex:LexicalEntry ;
         dbauth:sammara_valim_santos ;
     lexinfo:gender lexinfo:masculine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_uropigio ;
+    ontolex:canonicalForm dbres:form_uropigio_accent ;
     ontolex:otherForm dbres:form_uropigio,
         dbres:form_uropygio ;
     ontolex:sense dbres:entry_uropigio_sense1 .
@@ -57,9 +57,11 @@ dbres:attestation_uropygium_sense1_gaffiot a dicbio:Attestation ;
     dicbio:attestationDate "0104"^^xsd:gYear .
     # REVISAR (datas): Gaffiot abona em Marcial (morto em 104 d.C.), mas há diversas formas variantes em latim e em grego. Será preciso encontrar datações para todas.
 
+dbres:form_uropigio_accent a ontolex:Form ;
+    ontolex:writtenRep "uropígio"@pt .
+
 dbres:form_uropigio a ontolex:Form ;
-    ontolex:writtenRep "uropigio"@pt,
-        "uropígio"@pt .
+    ontolex:writtenRep "uropigio"@pt .
 
 dbres:form_uropygio a ontolex:Form ;
     ontolex:writtenRep "uropygio"@pt .

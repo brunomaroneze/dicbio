@@ -27,7 +27,7 @@ dbres:entry_orbita a ontolex:LexicalEntry ;
         dbauth:rafaela_domingos ;
     lexinfo:gender lexinfo:feminine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_orbita ;
+    ontolex:canonicalForm dbres:form_orbita_accent ;
     ontolex:otherForm dbres:form_orbita,
         dbres:form_orbitas ;
     ontolex:sense dbres:entry_orbita_sense1 .
@@ -59,10 +59,12 @@ dbres:attestation_orbita_lat_sense1 a dicbio:Attestation ;
     # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
     #          (dbsrc:source_... ou dbsrc:work_...)
 
+dbres:form_orbita_accent a ontolex:Form ;
+    ontolex:writtenRep "órbita"@pt .
+
 dbres:form_orbita a ontolex:Form ;
     ontolex:writtenRep "Orbita"@pt,
-        "orbita"@pt,
-        "órbita"@pt .
+        "orbita"@pt .
 
 dbres:form_orbitas a ontolex:Form ;
     ontolex:writtenRep "orbitas"@pt .

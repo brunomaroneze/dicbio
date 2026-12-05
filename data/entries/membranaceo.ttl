@@ -25,7 +25,7 @@ dbres:entry_membranaceo a ontolex:LexicalEntry ;
     dcterms:created "2022-02-28"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze ;
     lexinfo:partOfSpeech lexinfo:adjective ;
-    ontolex:canonicalForm dbres:form_membranaceo ;
+    ontolex:canonicalForm dbres:form_membranaceo_accent ;
     ontolex:otherForm dbres:form_membranacea,
         dbres:form_membranaceas,
         dbres:form_membranaceo,
@@ -56,10 +56,12 @@ dbres:attestation_membranaceus_sense1_diciovandelli a dicbio:Attestation ;
     dicbio:attestationDate "1788"^^xsd:gYear .
     # NOTA (datas): Parte latina da obra de Vandelli
 
+dbres:form_membranaceo_accent a ontolex:Form ;
+    ontolex:writtenRep "membranáceo"@pt .
+
 dbres:form_membranaceo a ontolex:Form ;
     ontolex:writtenRep "Membranaceo"@pt,
-        "membranaceo"@pt,
-        "membranáceo"@pt .
+        "membranaceo"@pt .
 
 dbres:form_membranacea a ontolex:Form ;
     lexinfo:number lexinfo:singular ;

@@ -27,7 +27,7 @@ dbres:entry_musculo a ontolex:LexicalEntry ;
         dbauth:bruno_maroneze ;
     lexinfo:gender lexinfo:masculine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_musculo ;
+    ontolex:canonicalForm dbres:form_musculo_accent ;
     ontolex:otherForm dbres:form_musculo,
         dbres:form_musculos ;
     ontolex:sense dbres:entry_musculo_sense1 .
@@ -56,10 +56,12 @@ dbres:attestation_musculus_sense1_old a dicbio:Attestation ;
     dcterms:source dbsrc:source_old ;
     dicbio:attestationDate "-0200"^^xsd:gYear .
 
+dbres:form_musculo_accent a ontolex:Form ;
+    ontolex:writtenRep "músculo"@pt .
+
 dbres:form_musculo a ontolex:Form ;
     ontolex:writtenRep "MUSCULO"@pt,
-        "musculo"@pt,
-        "músculo"@pt .
+        "musculo"@pt .
 
 dbres:form_musculos a ontolex:Form ;
     lexinfo:number lexinfo:plural ;

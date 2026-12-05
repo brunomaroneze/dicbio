@@ -26,7 +26,7 @@ dbres:entry_receptaculo a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze ;
     lexinfo:gender lexinfo:masculine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_receptaculo ;
+    ontolex:canonicalForm dbres:form_receptaculo_accent ;
     ontolex:otherForm dbres:form_receptaculo ;
     ontolex:sense dbres:entry_receptaculo_sense1 .
 
@@ -56,10 +56,12 @@ dbres:attestation_receptaculum_sense1 a dicbio:Attestation ;
     # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
     #          (dbsrc:source_... ou dbsrc:work_...)
 
+dbres:form_receptaculo_accent a ontolex:Form ;
+    ontolex:writtenRep "receptáculo"@pt .
+
 dbres:form_receptaculo a ontolex:Form ;
     ontolex:writtenRep "Receptaculo"@pt,
-        "receptaculo"@pt,
-        "receptáculo"@pt .
+        "receptaculo"@pt .
 
 dbres:entry_receptaculo_sense1 a ontolex:LexicalSense ;
     skos:definition "Base da flor em que se prendem as partes da frutificação."@pt ;

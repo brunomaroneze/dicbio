@@ -29,7 +29,7 @@ dbres:entry_botanica a ontolex:LexicalEntry ;
         dbauth:raissa_buss ;
     lexinfo:gender lexinfo:feminine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_botanica ;
+    ontolex:canonicalForm dbres:form_botanica_accent ;
     ontolex:otherForm dbres:form_botanica ;
     ontolex:sense dbres:entry_botanica_sense1 .
 
@@ -103,10 +103,12 @@ dbres:attestation_botanikos_sense1_lsj a dicbio:Attestation ;
     skos:note "O dicionário de Liddell, Scott e Jones abona o termo nas *Quaestiones convivales* de Plutarco (c. 100 d.C.)."@pt ;
     dicbio:attestationDate "0100"^^xsd:gYear .
 
+dbres:form_botanica_accent a ontolex:Form ;
+    ontolex:writtenRep "Botânica"@pt .
+
 dbres:form_botanica a ontolex:Form ;
     ontolex:writtenRep "BOTANICA"@pt,
         "Botanica"@pt,
-        "Botânica"@pt,
         "botanica"@pt .
 
 dbres:entry_botanica_sense1 a ontolex:LexicalSense ;

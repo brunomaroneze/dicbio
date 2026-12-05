@@ -3229,7 +3229,7 @@ dbres:t_brotero1_0478 a nif:Word ;
     nif:anchorOf "bractéa"@pt ;
     nif:lemma "bráctea"@pt ;
     nif:referenceContext dbres:p_brotero1_0523 ;
-    dicbio:realizesForm dbres:form_bractea ;
+    dicbio:realizesForm dbres:form_bractea_accent_e ;
     dicbio:realizesSense dbres:entry_bractea_sense1 .
 
 dbres:t_brotero1_0479 a nif:Word ;

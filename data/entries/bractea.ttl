@@ -27,8 +27,9 @@ dbres:entry_bractea a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze ;
     lexinfo:gender lexinfo:feminine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_bractea ;
+    ontolex:canonicalForm dbres:form_bractea_accent ;
     ontolex:otherForm dbres:form_bractea,
+        dbres:form_bractea_accent_e,
         dbres:form_bracteas ;
     ontolex:sense dbres:entry_bractea_sense1 .
 
@@ -80,10 +81,14 @@ dbres:attestation_bractea_lat_sense2_diciovandelli a dicbio:Attestation ;
     dcterms:source dbsrc:work_diciovandelli ;
     dicbio:attestationDate "1788"^^xsd:gYear .
 
+dbres:form_bractea_accent a ontolex:Form ;
+    ontolex:writtenRep "bráctea"@pt .
+
+dbres:form_bractea_accent_e a ontolex:Form ;
+    ontolex:writtenRep "bractéa"@pt .
+
 dbres:form_bractea a ontolex:Form ;
-    ontolex:writtenRep "bractea"@pt,
-        "bractéa"@pt,
-        "bráctea"@pt .
+    ontolex:writtenRep "bractea"@pt .
 
 dbres:form_bracteas a ontolex:Form ;
     lexinfo:number lexinfo:plural ;

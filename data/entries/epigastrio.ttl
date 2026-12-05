@@ -27,7 +27,7 @@ dbres:entry_epigastrio a ontolex:LexicalEntry ;
         dbauth:raissa_buss ;
     lexinfo:gender lexinfo:masculine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_epigastrio ;
+    ontolex:canonicalForm dbres:form_epigastrio_accent ;
     ontolex:otherForm dbres:form_epigastrio ;
     ontolex:sense dbres:entry_epigastrio_sense1 .
 
@@ -58,10 +58,12 @@ dbres:attestation_epigastrium_sense1 a dicbio:Attestation ;
     # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
     #          (dbsrc:source_... ou dbsrc:work_...)
 
+dbres:form_epigastrio_accent a ontolex:Form ;
+    ontolex:writtenRep "epigástrio"@pt .
+
 dbres:form_epigastrio a ontolex:Form ;
     ontolex:writtenRep "Epigastrio"@pt,
-        "epigastrio"@pt,
-        "epigástrio"@pt .
+        "epigastrio"@pt .
 
 dbres:entry_epigastrio_sense1 a ontolex:LexicalSense ;
     skos:definition "Região do abdômen situada abaixo do diafragma, terminando um pouco acima do umbigo."@pt ;

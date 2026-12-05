@@ -27,7 +27,7 @@ dbres:entry_pedunculo a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze ;
     lexinfo:gender lexinfo:masculine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_pedunculo ;
+    ontolex:canonicalForm dbres:form_pedunculo_accent ;
     ontolex:otherForm dbres:form_pedunculo,
         dbres:form_pedunculos ;
     ontolex:sense dbres:entry_pedunculo_sense1,
@@ -57,10 +57,12 @@ dbres:attestation_pedunculus_sense1_gaffiot a dicbio:Attestation ;
     dicbio:attestationDate "-0160"^^xsd:gYear .
     # NOTA (datas): Gaffiot abona "pediculus" em Catão, mas em "pedunculus" apenas remete para "pediculus". Assim, fica difícil saber se existem abonações para essa forma.
 
+dbres:form_pedunculo_accent a ontolex:Form ;
+    ontolex:writtenRep "pedúnculo"@pt .
+
 dbres:form_pedunculo a ontolex:Form ;
     ontolex:writtenRep "Pedunculo"@pt,
-        "pedunculo"@pt,
-        "pedúnculo"@pt .
+        "pedunculo"@pt .
 
 dbres:form_pedunculos a ontolex:Form ;
     lexinfo:number lexinfo:plural ;
