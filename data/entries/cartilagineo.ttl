@@ -66,6 +66,8 @@ dbres:attestation_cartilagineus_sense1_diciovandelli a dicbio:Attestation ;
     dicbio:attestationDate "1788"^^xsd:gYear .
 
 dbres:form_cartilagineo a ontolex:Form ;
+    lexinfo:number lexinfo:singular ;
+    lexinfo:gender lexinfo:masculine ;
     ontolex:writtenRep "cartilagíneo"@pt .
 
 dbres:form_cartilaginea a ontolex:Form ;

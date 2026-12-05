@@ -51,7 +51,7 @@ dbres:entry_botanica_lat a ontolex:LexicalEntry ;
     lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_botanica_lat ;
     ontolex:sense dbres:entry_botanica_lat_sense1 ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/142882> .
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/142882> .
 
 dbres:form_botanica_lat a ontolex:Form ;
     ontolex:writtenRep "Botanica"@la .

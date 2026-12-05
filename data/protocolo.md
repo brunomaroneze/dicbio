@@ -84,7 +84,7 @@
 
 - A entrada do étimo deve ainda conter a propriedade "lexinfo:partOfSpeech" (com a classe gramatical) e uma "ontolex:canonicalForm", podendo conter uma ou mais "ontolex:otherForm". Assim, também será necessário criar triplas para as respectivas formas do étimo e suas representações escritas.
 
-- No caso dos étimos em latim, a propriedade "dicbio:externalEntry" pode ser usada para relacionar a entrada do étimo ao seu URI no projeto LiLa.
+- No caso dos étimos em latim, a propriedade "dicbio:externalEntry" pode ser usada para relacionar a entrada do étimo ao seu URI no projeto LiLa. O URI começa com "http://lila-erc.eu/" (sem "s"), que é a forma usada no grafo do LiLa, mesmo que o navegador mostre o endereço com "https".
 
 - Um étimo pode ter outro étimo, formando cadeias etimológicas. Nesse caso, a explicação etimológica pode ficar com o nome "dbres:etym_XXXXX", sem a necessidade de "_sense1".
 

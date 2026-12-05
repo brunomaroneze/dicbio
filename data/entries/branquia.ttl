@@ -46,7 +46,7 @@ dbres:entry_branchia a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:sammara_valim_santos ;
     dcterms:language glotto:lati1261 ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/91854> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/91854> ;
     lexinfo:partOfSpeech lexinfo:noun ;
     lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_branchia ;

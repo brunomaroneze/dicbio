@@ -108,7 +108,7 @@ dbres:entry_adiposus a ontolex:LexicalEntry ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_adiposus ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/152495> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/152495> ;
     ontolex:sense dbres:entry_adiposus_sense1 .
 
 dbres:form_adiposus a ontolex:Form ;

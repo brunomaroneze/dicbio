@@ -857,7 +857,7 @@ dbres:entry_adiposus a ontolex:LexicalEntry ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_adiposus ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/152495> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/152495> ;
     ontolex:sense dbres:entry_adiposus_sense1 .
 
 dbres:entry_adiposus_sense1 a ontolex:LexicalSense ;
@@ -949,7 +949,7 @@ dbres:entry_arbor a ontolex:LexicalEntry ;
     lexinfo:gender lexinfo:feminine ;
     lexinfo:partOfSpeech lexinfo:noun ;
     dcterms:language glotto:lati1261 ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/89780> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/89780> ;
     ontolex:canonicalForm dbres:form_arbor ;
     ontolex:otherForm dbres:form_arborem ;
     ontolex:sense dbres:entry_arbor_sense1 .
@@ -1039,7 +1039,7 @@ dbres:entry_adiposus a ontolex:LexicalEntry ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_adiposus ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/152495> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/152495> ;
     ontolex:sense dbres:entry_adiposus_sense1 .
 
 dbres:form_adiposus a ontolex:Form ;

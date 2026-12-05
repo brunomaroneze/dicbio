@@ -47,7 +47,7 @@ dbres:entry_bractea_lat a ontolex:LexicalEntry ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
     lexinfo:gender lexinfo:feminine ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/91861> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/91861> ;
     ontolex:canonicalForm dbres:form_bractea_lat ;
     ontolex:sense dbres:entry_bractea_lat_sense1,
         dbres:entry_bractea_lat_sense2 .

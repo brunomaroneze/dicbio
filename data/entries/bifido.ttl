@@ -42,7 +42,7 @@ dbres:entry_bifidus a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:adjective ;
-    dicbio:externalEntry <https://lila-erc.eu/data/id/lemma/91574> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/91574> ;
     ontolex:canonicalForm dbres:form_bifidus ;
     ontolex:sense dbres:entry_bifidus_sense1 .
 

@@ -52,7 +52,7 @@ dbres:entry_calyx a ontolex:LexicalEntry ;
     lexinfo:gender lexinfo:masculine ;
     ontolex:canonicalForm dbres:form_calyx_lat ;
     ontolex:otherForm dbres:form_calix_lat ;
-    dbres:externalEntry <http://lila-erc.eu/data/id/lemma/92455> ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/92455> ;
     ontolex:sense dbres:entry_calyx_sense1, dbres:entry_calyx_sense2 .
 
 dbres:form_calyx_lat a ontolex:Form ;

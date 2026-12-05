@@ -1,6 +1,8 @@
 ########################################################################
 # SHACL Shapes — Dicionário Histórico de Termos da Biologia
 # Gerado a partir de: protocolo.md (v2) + dicbio-ontology.ttl
+# v2.17 — links para o LiLa com http://lila-erc.eu/ (e não https): é o
+#   esquema dos IRIs no grafo do LiLa (conferido no endpoint SPARQL).
 # v2.16 — (1) dicbio:hasWordFormationRelation sem maxCount: na composição
 #   há uma morph:CompoundRelation por constituinte. (2) lexinfo:partOfSpeech
 #   dispensado em radicais (entradas lexinfo:RootMorph), que não têm classe
@@ -978,14 +980,14 @@ dsh:LatinEntryLilaNoticeShape
     sh:severity sh:Warning ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Entrada em latim sem dicbio:externalEntry para o LiLa (https://lila-erc.eu/...): recomenda-se ligar o lema ao LiLa." ;
+        sh:message "Entrada em latim sem dicbio:externalEntry para o LiLa (http://lila-erc.eu/...): recomenda-se ligar o lema ao LiLa." ;
         sh:select """
             PREFIX dicbio: <https://dicbio.fflch.usp.br/ontology/>
             SELECT $this
             WHERE {
                 FILTER NOT EXISTS {
                     $this dicbio:externalEntry ?m .
-                    FILTER (STRSTARTS(STR(?m), "https://lila-erc.eu/"))
+                    FILTER (STRSTARTS(STR(?m), "http://lila-erc.eu/"))
                 }
             }
         """ ;
