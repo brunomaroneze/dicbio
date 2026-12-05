@@ -27,7 +27,7 @@ dbres:entry_capsula a ontolex:LexicalEntry ;
         dbauth:fabiani_goncalves ;
     lexinfo:gender lexinfo:feminine ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    ontolex:canonicalForm dbres:form_capsula ;
+    ontolex:canonicalForm dbres:form_capsula_accent ;
     ontolex:otherForm dbres:form_capsula,
         dbres:form_capsulas ;
     ontolex:sense dbres:entry_capsula_sense1,
@@ -61,26 +61,49 @@ dbres:entry_capsula_lat_sense1 a ontolex:LexicalSense ;
     skos:definition "Pequena caixa."@pt ;
     dicbio:hasAttestation dbres:attestation_capsula_lat_sense1_old .
 
-# O OLD abona em Catulo.
 dbres:attestation_capsula_lat_sense1_old a dicbio:Attestation ;
-    dcterms:source dbsrc:source_old .
+    dcterms:source dbsrc:source_old ;
+    skos:note "O Oxford Latin Dictionary abona o termo em Catulo (séc. I a.C.)."@pt ;
+    dicbio:attestationDate "-0054"^^xsd:gYear .
 
 dbres:entry_capsula_lat_sense2 a ontolex:LexicalSense ;
     skos:definition "Membrana que envolve certas estruturas anatômicas."@pt ;
-    dicbio:hasAttestation dbres:attestation_capsula_lat_sense2_douglas_descriptio_comparata_1729 .
-# Vamos colocar essa segunda acepção como derivada da primeira por SemanticDerivation.
+    dicbio:hasAttestation dbres:attestation_capsula_lat_sense2_douglas_descriptio_comparata_1729 ;
+    lemonety:etymology dbres:etym_capsula_lat_sense2 .
+
+dbres:etym_capsula_lat_sense2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:semanticDerivation ;
+    dicbio:semanticEtymon dbres:entry_capsula_lat_sense1 ;
+    dicbio:confidenceLevel dicbio:probable ;
+    dicbio:etymologicalArgumentation "A acepção anatômica, do latim científico, é uma derivação semântica da acepção \"pequena caixa\"."@pt .
 
 dbres:attestation_capsula_lat_sense2_douglas_descriptio_comparata_1729 a dicbio:Attestation ;
     dcterms:source dbsrc:source_douglas_descriptio_comparata_1729 ;
     dicbio:attestationDate "1729"^^xsd:gYear .
 
 dbres:entry_capsula_lat_sense3 a ontolex:LexicalSense ;
-    skos:definition "Espécie de pericarpo côncavo."@pt . # A etimologia seria por derivação semântica da acepção 1, mas precisamos futuramente encontrar a atestação em Lineu.
+    skos:definition "Espécie de pericarpo côncavo."@pt ;
+    lemonety:etymology dbres:etym_capsula_lat_sense3 .
+# REVISAR: falta a atestação desta acepção em Lineu (a argumentação, via Brotero, atribui a ele o sentido botânico).
+
+dbres:etym_capsula_lat_sense3 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:semanticDerivation ;
+    dicbio:semanticEtymon dbres:entry_capsula_lat_sense1 ;
+    dicbio:confidenceLevel dicbio:plausible ;
+    dicbio:etymologicalArgumentation "A acepção botânica, do latim científico, seria uma derivação semântica da acepção \"pequena caixa\"."@pt .
+
+dbres:form_capsula_accent a ontolex:Form ;
+    ontolex:writtenRep "cápsula"@pt .
 
 dbres:form_capsula a ontolex:Form ;
     ontolex:writtenRep "Capsula"@pt,
-        "capsula"@pt,
-        "cápsula"@pt .
+        "capsula"@pt .
 
 dbres:form_capsulas a ontolex:Form ;
     lexinfo:number lexinfo:plural ;
