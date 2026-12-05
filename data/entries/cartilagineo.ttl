@@ -31,30 +31,30 @@ dbres:entry_cartilagineo a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_cartilagineo_sense1 .
 
 dbres:etym_cartilagineo_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ; # REVISAR (skill): argumentação própria (Vandelli e Gaffiot atestam o étimo)
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
-    dicbio:etymologicalProcess dicbio:borrowed ; # REVISAR (skill): "claramente um empréstimo, e não uma palavra herdada"
-    dicbio:confidenceLevel dicbio:certain ; # REVISAR (skill): "claramente um empréstimo" → certain
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:confidenceLevel dicbio:certain ;
     dicbio:semanticEtymon dbres:entry_cartilagineus_sense1 ;
-    dicbio:etymologicalArgumentation "O étimo é o latim científico *cartilagineus,a,um*, com a mesma acepção, conforme mostra o próprio dicionário de Vandelli. Esse termo já era empregado no latim clássico (e está registrado no dicionário de Gaffiot, por exemplo), mas a palavra portuguesa é claramente um empréstimo, e não uma palavra herdada.<br>O Dicionário Houaiss não indica nenhuma rubrica referente à Botânica, mas a acepção de número 3 traz como exemplo a expressão “órgãos vegetais cartilagíneos”, indicando o emprego desse termo em referência a estruturas vegetais."@pt .
+    dicbio:etymologicalArgumentation "O étimo é o latim científico *cartilagineus,a,um*, com a mesma acepção, conforme mostra o próprio dicionário de Vandelli. Esse termo já era empregado no latim clássico (e está registrado no dicionário de Gaffiot, por exemplo), mas a palavra portuguesa é claramente um empréstimo, e não uma palavra herdada. O Dicionário Houaiss não indica nenhuma rubrica referente à Botânica, mas a acepção de número 3 traz como exemplo a expressão “órgãos vegetais cartilagíneos”, indicando o emprego desse termo em referência a estruturas vegetais."@pt .
 
 dbres:entry_cartilagineus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ; # REVISAR (skill): L&S "cartĭlāgĭnĕus, a, um, adj." confirma
+    lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_cartilagineus ;
+    dicbio:externalEntry <http://lila-erc.eu/data/id/lemma/92937> ;
     ontolex:sense dbres:entry_cartilagineus_sense1 .
 
 dbres:form_cartilagineus a ontolex:Form ;
     ontolex:writtenRep "cartilagineus"@la .
 
 dbres:entry_cartilagineus_sense1 a ontolex:LexicalSense ;
-    skos:definition "Cartilaginoso; semelhante a uma cartilagem."@pt ; # REVISAR (skill): a argumentação diz "com a mesma acepção" da portuguesa; traduzido do L&S ("cartilaginous") e do Gaffiot ("cartilagineux")
+    skos:definition "Cartilaginoso; semelhante a uma cartilagem."@pt ;
     dicbio:hasAttestation dbres:attestation_cartilagineus_sense1_gaffiot,
         dbres:attestation_cartilagineus_sense1_diciovandelli .
 
-# REVISAR (skill): o ano 77 estava na atestação de Vandelli; virou uma segunda atestação, com o Gaffiot ("Plin. 9, 78"), e a de Vandelli ficou com 1788 (padrões §8).
 dbres:attestation_cartilagineus_sense1_gaffiot a dicbio:Attestation ;
     dcterms:source dbsrc:source_gaffiot ;
     skos:note "O dicionário de Gaffiot abona o termo na *Naturalis Historia* de Plínio, o Velho (77 d.C.)."@pt ;
@@ -64,7 +64,6 @@ dbres:attestation_cartilagineus_sense1_diciovandelli a dicbio:Attestation ;
     dcterms:source dbsrc:work_diciovandelli ;
     skos:note "Emprego no latim científico, atestado no dicionário de Vandelli."@pt ;
     dicbio:attestationDate "1788"^^xsd:gYear .
-    # NOTA (datas): É atestado na Antiguidade, mas a forma portuguesa deriva de um emprego no latim científico ainda a ser encontrado.
 
 dbres:form_cartilagineo a ontolex:Form ;
     ontolex:writtenRep "cartilagíneo"@pt .
