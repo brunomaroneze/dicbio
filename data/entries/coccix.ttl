@@ -32,31 +32,77 @@ dbres:entry_coccix a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_coccix_sense1 .
 
 dbres:etym_coccix_sense1 a lemonety:Etymology ;
-    dicbio:semanticEtymon dbres:entry_coccyx_sense1 ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; OLD, Gaffiot e LSJ só atestam
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim científico coccyx" afirmado sem ressalva
+    dicbio:semanticEtymon dbres:entry_coccyx_sense2 ;  # REVISAR (skill): aponta para o sentido anatômico (sense2), não o de "cuco"
     dicbio:etymologicalArgumentation "O étimo é o latim científico *coccyx*, que se refere ao osso da base da coluna vertebral. Os dicionários Oxford Latin Dictionary e Gaffiot não registram essa acepção, mas apenas a de \"cuco\" (ave), ambos afirmando ser palavra de origem grega; o dicionário de Liddell, Scott e Jones, por sua vez, afirma que o grego κόκκυξ (kókkyks), além de se referir à ave, também foi empregado por Rufo de Éfeso e por Galeno para se referir ao osso. Dessa forma, o termo no latim científico tem origem no grego da Antiguidade, ainda que essa acepção não tenha registro no latim da mesma época.<br>Santucci emprega a grafia com -y-, mais próxima da grafia em latim. A grafia com -i- (*coccix*) pode ser encontrada em francês já em textos médicos do século XVII (como o \"Traité Complet des Opérations de Chirurgie\", de Vauguion, 1698 - https://www.google.com.br/books/edition/Trait%C3%A9_complet_des_op%C3%A9rations_de_chiru/NxhmAAAAcAAJ), mas não a encontramos em latim."@pt .
 
 dbres:entry_coccyx a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:fabiani_goncalves ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:fabiani_goncalves ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ;  # REVISAR (skill): L&S "coccyx, ȳgis, m."
     ontolex:canonicalForm dbres:form_coccyx_lat ;
-    ontolex:sense dbres:entry_coccyx_sense1 .
+    ontolex:sense dbres:entry_coccyx_sense1,
+        dbres:entry_coccyx_sense2 .
 
 dbres:form_coccyx_lat a ontolex:Form ;
     ontolex:writtenRep "coccyx"@la .
 
+# REVISAR (skill): uma acepção por sentido, conforme a nota antiga: "cuco" na Antiguidade (sense1) e o osso no latim científico (sense2).
 dbres:entry_coccyx_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_coccyx_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Cuco (ave)."@pt .  # REVISAR (skill): glosa dada na argumentação (OLD e Gaffiot); sem atestação (o L&S abona em Plínio, o Velho)
 
-dbres:attestation_coccyx_sense1 a dicbio:Attestation ;
-    dcterms:source "LSJ" ;
+dbres:entry_coccyx_sense2 a ontolex:LexicalSense ;
+    skos:definition "Osso da base da coluna vertebral."@pt ;  # REVISAR (skill): glosa dada na argumentação
+    dicbio:hasAttestation dbres:attestation_coccyx_sense2_vesalius_epitome_anatomica_1616 ;
+    lemonety:etymology dbres:etym_coccyx_lat .
+
+dbres:attestation_coccyx_sense2_vesalius_epitome_anatomica_1616 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_vesalius_epitome_anatomica_1616 ;  # REVISAR (skill): a fonte antiga era "LSJ", mas a data 1616 é a da Epitome de Vesalius (nota antiga)
+    skos:note "Emprego no latim científico, na *Epitome anatomica* de Vesalius (edição de 1616)."@pt ;
     dicbio:attestationDate "1616"^^xsd:gYear .
-    # NOTA (datas): O sentido da Antiguidade não é o mesmo. O sentido moderno está na Epitome Anatomica de Vesalius (https://www.google.com.br/books/edition/Andre%C3%A6_Vesalii_Bruxellensis_Epitome_ana/149nAAAAcAAJ), 1616.
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
+
+# Cadeia etimológica: o sentido anatômico vem do grego, não do latim da Antiguidade.
+dbres:etym_coccyx_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): conclusão do projeto; o LSJ atesta o sentido anatômico do grego
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_kokkyx_sense2 ;
+    dicbio:etymologicalArgumentation "Os dicionários Oxford Latin Dictionary e Gaffiot não registram essa acepção, mas apenas a de \"cuco\" (ave), ambos afirmando ser palavra de origem grega; o dicionário de Liddell, Scott e Jones, por sua vez, afirma que o grego κόκκυξ (kókkyks), além de se referir à ave, também foi empregado por Rufo de Éfeso e por Galeno para se referir ao osso. Dessa forma, o termo no latim científico tem origem no grego da Antiguidade, ainda que essa acepção não tenha registro no latim da mesma época."@pt ;  # trecho copiado da argumentação de etym_coccix_sense1
+    dicbio:confidenceLevel dicbio:probable .  # REVISAR (skill): "tem origem no grego", afirmado sem ressalva
+
+dbres:entry_kokkyx a ontolex:LexicalEntry ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dcterms:language glotto:gree1276 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ;  # REVISAR (skill): gênero não dado na argumentação; masculino como o latim (L&S "coccyx, ȳgis, m., = κόκκυξ"), confira no LSJ
+    ontolex:canonicalForm dbres:form_kokkyx ;
+    ontolex:sense dbres:entry_kokkyx_sense1,
+        dbres:entry_kokkyx_sense2 .
+
+dbres:form_kokkyx a ontolex:Form ;
+    ontolex:writtenRep "κόκκυξ"@grc .
+
+dbres:entry_kokkyx_sense1 a ontolex:LexicalSense ;
+    skos:definition "Cuco (ave)."@pt .
+
+dbres:entry_kokkyx_sense2 a ontolex:LexicalSense ;
+    skos:definition "Osso da base da coluna vertebral."@pt ;
+    dicbio:hasAttestation dbres:attestation_kokkyx_sense2_lsj .
+
+dbres:attestation_kokkyx_sense2_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ ;
+    skos:note "O dicionário de Liddell, Scott e Jones abona o sentido anatômico em Rufo de Éfeso e em Galeno."@pt ;
+    dicbio:attestationDate "0150"^^xsd:gYear .  # REVISAR (skill): ano não dado aqui; usei o de Rufo de Éfeso (c. 150) da nota do verbete clitóris
 
 dbres:form_coccix a ontolex:Form ;
     ontolex:writtenRep "cóccix"@pt .

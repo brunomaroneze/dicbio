@@ -29,14 +29,17 @@ dbres:entry_coarctado a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_coarctado_sense1 .
 
 dbres:etym_coarctado_sense1 a lemonety:Etymology ;
+    dcterms:source dbsrc:source_houaiss ;  # REVISAR (skill): "Conforme informa o Dicionário Houaiss, o étimo é…"
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, já usado na Botânica no latim do séc. XVIII
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): afirmação direta, com apoio do Houaiss e da atestação em Vandelli
     dicbio:semanticEtymon dbres:entry_coarctatus_sense1 ;
     dicbio:etymologicalArgumentation "Conforme informa o Dicionário Houaiss, o étimo é o latim *coarctatus,a,um*, particípio passado de *coarctare*, que significa \"apertar, estreitar\". Já era empregado na acepção da Botânica no latim do século XVIII, conforme atestado na própria obra de Vandelli. O Dicionário Houaiss não inclui nenhuma rubrica referente à Botânica; a datação informada é possivelmente para outra acepção."@pt .
 
 dbres:entry_coarctatus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
-    dcterms:creator dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+    dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR (skill): particípio passado de coarctare usado como adjetivo ("coarctatus, a, um"); não está no L&S
     ontolex:canonicalForm dbres:form_coarctatus ;
     ontolex:sense dbres:entry_coarctatus_sense1 .
 
@@ -44,13 +47,13 @@ dbres:form_coarctatus a ontolex:Form ;
     ontolex:writtenRep "coarctatus"@la .
 
 dbres:entry_coarctatus_sense1 a ontolex:LexicalSense ;
+    skos:definition "Apertado, estreitado."@pt ;  # REVISAR (skill): a partir da glosa do verbo dada na argumentação ("apertar, estreitar")
     dicbio:hasAttestation dbres:attestation_coarctatus_sense1_diciovandelli .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
 
 dbres:attestation_coarctatus_sense1_diciovandelli a dicbio:Attestation ;
     dcterms:source dbsrc:work_diciovandelli ;
+    skos:note "Emprego no latim científico da Botânica, na parte latina do dicionário de Vandelli."@pt ;
     dicbio:attestationDate "1788"^^xsd:gYear .
-    # NOTA (datas): Está na parte latina da obra de Vandelli
 
 dbres:form_coarctado a ontolex:Form ;
     ontolex:writtenRep "coarctado"@pt .

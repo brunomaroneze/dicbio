@@ -19,7 +19,7 @@
 @prefix dbsrc: <https://dicbio.fflch.usp.br/fontes/> .
 
 ### --- VERBETE: CIRRO ---
-### Falta acertar a etimologia da acepção 2
+### REVISAR (skill): etimologia da acepção 2 feita a partir da argumentação (grafia cirrhus, sentido botânico); antes: "Falta acertar a etimologia da acepção 2"
 
 dbres:entry_cirro a ontolex:LexicalEntry ;
     dcterms:language glotto:port1283 ;
@@ -35,30 +35,58 @@ dbres:entry_cirro a ontolex:LexicalEntry ;
         dbres:entry_cirro_sense2 .
 
 dbres:etym_cirro_sense1 a lemonety:Etymology ;
-    dicbio:semanticEtymon dbres:entry_cirrus_sense1 ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; OLD, Milne e Gronovius só atestam o étimo
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, especializado no latim científico
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim cirrus"; "o mais provável é que o étimo latino seja o mesmo" para as duas grafias
+    dicbio:semanticEtymon dbres:entry_cirrus_sense3 ;  # REVISAR (skill): acepção zoológica (apêndice dos animais), atestada em Gronovius
     dicbio:etymologicalArgumentation "O étimo é o latim *cirrus*, que no latim da Antiguidade significava “mecha de cabelo cacheado, cacho de cabelo”, mas também “excrescência em forma de tufo numa planta”, conforme informa o Oxford Latin Dictionary. Aparentemente, o latim científico especializou a grafia *cirrhus* para a acepção da Botânica (“gavinha”) e a grafia *cirrus* para a acepção da Zoologia (apêndice de certos animais). É possível observar isso, por exemplo, no “A Botanical Dictionary”, de Colin Milne (1770 - disponível em https://www.google.com.br/books/edition/A_Botanical_Dictionary_Or_Elements_of_Sy/jbZgAAAAcAAJ), que registra apenas *cirrhus*, e no “Zoophylacium Gronovianum”, de Laurens Theodorus Gronovius (1763 - disponível em https://www.google.com.br/books/edition/Zoophylacium_Gronovianum_exhibens_animal/aUxnAAAAcAAJ), que registra apenas *cirrus*. Ainda que haja duas grafias, o mais provável é que o étimo latino seja o mesmo. <br>No dicionário de Vandelli, a forma latina aparece grafada ora como *cirrus*, ora como *cirrhus*, tanto no sentido do apêndice dos animais quanto do das plantas. Porém, o equivalente português em Vandelli é sempre grafado *cirro* ao se referir ao apêndice animal, e *cirrho* ao se referir ao apêndice vegetal (com uma única exceção à p. 236). Já Brotero não emprega esse termo em português, preferindo o equivalente vernáculo *gavinha*."@pt .
 
 dbres:entry_cirrus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
-    dcterms:creator dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+    dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ;  # REVISAR (skill): L&S "cirrus, i, m."
     ontolex:canonicalForm dbres:form_cirrus ;
-    ontolex:sense dbres:entry_cirrus_sense1 .
+    ontolex:otherForm dbres:form_cirrhus_lat ;  # REVISAR (skill): grafia do latim científico citada na argumentação
+    ontolex:sense dbres:entry_cirrus_sense1,
+        dbres:entry_cirrus_sense2,
+        dbres:entry_cirrus_sense3 .
 
 dbres:form_cirrus a ontolex:Form ;
     ontolex:writtenRep "cirrus"@la .
 
-dbres:entry_cirrus_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_cirrus_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+dbres:form_cirrhus_lat a ontolex:Form ;
+    ontolex:writtenRep "cirrhus"@la .
 
-dbres:attestation_cirrus_sense1 a dicbio:Attestation ;
-    dcterms:source "“A Botanical Dictionary”, de Colin Milne (1770 - disponível em https://www.google.com.br/books/edition/A_Botanical_Dictionary_Or_Elements_of_Sy/jbZgAAAAcAAJ" ;
+# REVISAR (skill): uma acepção por sentido, conforme a argumentação: cacho de cabelo (sense1), tufo nas plantas/gavinha (sense2), apêndice dos animais (sense3).
+dbres:entry_cirrus_sense1 a ontolex:LexicalSense ;
+    skos:definition "Mecha de cabelo cacheado, cacho de cabelo."@pt .  # REVISAR (skill): glosa dada na argumentação; sem atestação (o L&S abona em Marcial e Juvenal)
+
+dbres:entry_cirrus_sense2 a ontolex:LexicalSense ;
+    skos:definition "Excrescência em forma de tufo numa planta; no latim científico, gavinha (com a grafia cirrhus)."@pt ;  # REVISAR (skill): glosas dadas na argumentação
+    dicbio:hasAttestation dbres:attestation_cirrus_sense2_old,
+        dbres:attestation_cirrus_sense2_milne_botanical_dictionary_1770 .
+
+dbres:attestation_cirrus_sense2_old a dicbio:Attestation ;
+    dcterms:source dbsrc:source_old ;  # REVISAR (skill): a data 0077 estava com a fonte de Milne; atribuí-a ao OLD, citado na argumentação
+    skos:note "Já aparece em Plínio, o Velho, com o sentido de \"excrescência em forma de tufo numa planta\"."@pt ;
     dicbio:attestationDate "0077"^^xsd:gYear .
-    # NOTA (datas): A forma "cirrus" já tinha em Plínio o sentido da botânica atual.
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
+
+dbres:attestation_cirrus_sense2_milne_botanical_dictionary_1770 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_milne_botanical_dictionary_1770 ;
+    skos:note "O *Botanical Dictionary* de Colin Milne registra apenas a grafia *cirrhus*, no sentido de \"gavinha\"."@pt ;
+    dicbio:attestationDate "1770"^^xsd:gYear .
+
+dbres:entry_cirrus_sense3 a ontolex:LexicalSense ;
+    skos:definition "Apêndice de certos animais (com a grafia cirrus, no latim científico)."@pt ;  # REVISAR (skill): glosa dada na argumentação
+    dicbio:hasAttestation dbres:attestation_cirrus_sense3_gronovius_zoophylacium_1763 .
+
+dbres:attestation_cirrus_sense3_gronovius_zoophylacium_1763 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_gronovius_zoophylacium_1763 ;
+    skos:note "O *Zoophylacium Gronovianum* de Laurens Theodorus Gronovius registra apenas a grafia *cirrus*, para o apêndice dos animais."@pt ;
+    dicbio:attestationDate "1763"^^xsd:gYear .
 
 dbres:form_cirro a ontolex:Form ;
     ontolex:writtenRep "cirro"@pt .
@@ -79,5 +107,15 @@ dbres:entry_cirro_sense1 a ontolex:LexicalSense ;
     lemonety:etymology dbres:etym_cirro_sense1 .
 
 dbres:entry_cirro_sense2 a ontolex:LexicalSense ;
-    skos:definition "Apêndice em espiral pelo qual a planta se une a outros corpos."@pt .
+    skos:definition "Apêndice em espiral pelo qual a planta se une a outros corpos."@pt ;
+    lemonety:etymology dbres:etym_cirro_sense2 .
+
+# A argumentação está em etym_cirro_sense1 e trata das duas acepções.
+dbres:etym_cirro_sense2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): mesmo étimo, na acepção botânica (grafia cirrhus), conforme a argumentação de etym_cirro_sense1
+    dicbio:semanticEtymon dbres:entry_cirrus_sense2 ;
+    dicbio:formalEtymon dbres:form_cirrhus_lat ;  # REVISAR (skill): Vandelli grafa "cirrho" no sentido vegetal
+    dicbio:confidenceLevel dicbio:probable .
 

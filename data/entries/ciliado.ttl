@@ -12,6 +12,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 @prefix dbres: <https://dicbio.fflch.usp.br/recurso/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix nif: <http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#> .
@@ -32,16 +33,57 @@ dbres:entry_ciliado a ontolex:LexicalEntry ;
         dbres:form_ciliados ;
     ontolex:sense dbres:entry_ciliado_sense1 .
 
-dbres:etym_ciliado_sense1 a lemonety:Etymology ;
+# REVISAR (skill): a argumentação apresenta duas possibilidades, ambas do projeto, sem preferir uma; o texto foi dividido em "; ou 2 -", sem alteração.
+dbres:etym_ciliado_sense1_h1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:kamila_barbosa ;
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): "decalque do latim cĭlĭātus … por meio do latim científico"
     dicbio:semanticEtymon dbres:entry_ciliatus_sense1 ;
-    dicbio:etymologicalArgumentation "Há duas possibilidades de descrição do étimo: 1 - pode ser analisado como um decalque do latim *cĭlĭātus* (atestado na Antiguidade, conforme registrado no dicionário de Gaffiot), que teria entrado na língua portuguesa por meio do latim científico (visto não ser palavra herdada, como se percebe pela conservação do -l- intervocálico); ou 2 - como adjetivo derivado do substantivo *cílio* acrescido do sufixo -*ado*, visto que o substantivo teve, segundo o Dicionário Houaiss, sua primeira atestação em 1344; portanto, no momento da elaboração do dicionário de Vandelli, há a possibilidade de o autor ter utilizado o recurso da própria língua portuguesa para introduzir a palavra na língua através do processo de derivação."@pt .
+    dicbio:etymologicalArgumentation "Há duas possibilidades de descrição do étimo: 1 - pode ser analisado como um decalque do latim *cĭlĭātus* (atestado na Antiguidade, conforme registrado no dicionário de Gaffiot), que teria entrado na língua portuguesa por meio do latim científico (visto não ser palavra herdada, como se percebe pela conservação do -l- intervocálico);"@pt ;
+    dicbio:confidenceLevel dicbio:plausible .  # REVISAR (skill): "pode ser analisado"
+
+dbres:etym_ciliado_sense1_h2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:kamila_barbosa ;
+    dicbio:etymologicalProcess dicbio:created ;
+    dicbio:hasWordFormationRelation dbres:ciliado_derivation ;
+    dicbio:etymologicalArgumentation "ou 2 - como adjetivo derivado do substantivo *cílio* acrescido do sufixo -*ado*, visto que o substantivo teve, segundo o Dicionário Houaiss, sua primeira atestação em 1344; portanto, no momento da elaboração do dicionário de Vandelli, há a possibilidade de o autor ter utilizado o recurso da própria língua portuguesa para introduzir a palavra na língua através do processo de derivação."@pt ;
+    dicbio:confidenceLevel dicbio:plausible .  # REVISAR (skill): "há a possibilidade"
+
+dbres:ciliado_derivation a morph:WordFormationRelation ;
+    vartrans:source dbres:entry_cilio ;
+    vartrans:target dbres:entry_ciliado ;
+    vartrans:category dicbio:Suffixation .
+
+dbres:entry_cilio a ontolex:LexicalEntry ;
+    dcterms:language glotto:port1283 ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:kamila_barbosa ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:masculine ;
+    ontolex:canonicalForm dbres:form_cilio ;
+    ontolex:sense dbres:entry_cilio_sense1 .
+
+dbres:form_cilio a ontolex:Form ;
+    ontolex:writtenRep "cílio"@pt .
+
+dbres:entry_cilio_sense1 a ontolex:LexicalSense ;
+    skos:definition "Pelo da borda das pálpebras."@pt ;  # REVISAR (skill): definição proposta (a argumentação não define); o Houaiss data o substantivo de 1344
+    lemonety:etymology dbres:etym_cilio_sense1 .
+
+dbres:etym_cilio_sense1 a lemonety:Etymology ;
+    dicbio:etymologicalProcess dicbio:outOfScope ;
+    dicbio:confidenceLevel dicbio:notApplicable .
 
 dbres:entry_ciliatus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:kamila_barbosa ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:kamila_barbosa ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR (skill): não está no L&S; adjetivo em -atus (cilium + -atus), confira no Gaffiot
     ontolex:canonicalForm dbres:form_ciliatus ;
     ontolex:sense dbres:entry_ciliatus_sense1 .
 
@@ -49,8 +91,8 @@ dbres:form_ciliatus a ontolex:Form ;
     ontolex:writtenRep "ciliatus"@la .
 
 dbres:entry_ciliatus_sense1 a ontolex:LexicalSense ;
+    skos:definition "Provido de cílios."@pt ;  # REVISAR (skill): a argumentação não glosa e o L&S não registra; confira no Gaffiot
     dicbio:hasAttestation dbres:attestation_ciliatus_sense1_gaffiot .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
 
 dbres:attestation_ciliatus_sense1_gaffiot a dicbio:Attestation ;
     dcterms:source dbsrc:source_gaffiot .
@@ -77,5 +119,6 @@ dbres:form_ciliados a ontolex:Form ;
 
 dbres:entry_ciliado_sense1 a ontolex:LexicalSense ;
     skos:definition "Provido de, ou em forma de cílios."@pt ;
-    lemonety:etymology dbres:etym_ciliado_sense1 .
+    lemonety:etymology dbres:etym_ciliado_sense1_h1,
+        dbres:etym_ciliado_sense1_h2 .
 

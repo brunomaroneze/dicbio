@@ -12,6 +12,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix morph: <http://www.w3.org/ns/lemon/morph#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
 @prefix dbres: <https://dicbio.fflch.usp.br/recurso/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix nif: <http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#> .
@@ -30,16 +31,54 @@ dbres:entry_cistico a ontolex:LexicalEntry ;
     ontolex:otherForm dbres:form_cistica ;
     ontolex:sense dbres:entry_cistico_sense1 .
 
-dbres:etym_cistico_sense1 a lemonety:Etymology ;
+# REVISAR (skill): duas hipóteses rivais (Houaiss: formação vernácula; projeto: latim científico); a argumentação foi distribuída sem alteração.
+dbres:etym_cistico_sense1_h1 a lemonety:Etymology ;
+    dcterms:source dbsrc:source_houaiss ;
+    dicbio:etymologicalProcess dicbio:created ;
+    dicbio:hasWordFormationRelation dbres:cistico_derivation ;
+    dicbio:etymologicalArgumentation "De acordo com o dicionário Houaiss, o adjetivo \"cístico\" é considerado uma formação vernácula, sendo formado pela combinação do radical \"cisto-\" com o sufixo \"-ico\"."@pt ;
+    dicbio:confidenceLevel dicbio:plausible .  # REVISAR (skill): o projeto contesta ("não necessariamente"), mas não refuta
+
+dbres:cistico_derivation a morph:WordFormationRelation ;
+    vartrans:source dbres:entry_cisto_radical ;
+    vartrans:target dbres:entry_cistico ;
+    vartrans:category dicbio:Suffixation .
+
+# Radical (lexinfo:RootMorph), sem classe gramatical, como no verbete branquióstego.
+dbres:entry_cisto_radical a ontolex:LexicalEntry, lexinfo:RootMorph ;
+    dcterms:language glotto:port1283 ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    ontolex:canonicalForm dbres:form_cisto_radical ;
+    ontolex:sense dbres:entry_cisto_radical_sense1 .
+
+dbres:form_cisto_radical a ontolex:Form ;
+    ontolex:writtenRep "cisto-"@pt .
+
+dbres:entry_cisto_radical_sense1 a ontolex:LexicalSense ;
+    skos:definition "Bexiga, vesícula; cisto."@pt ;  # REVISAR (skill): a argumentação não glosa o radical; definição proposta
+    lemonety:etymology dbres:etym_cisto_radical_sense1 .
+
+dbres:etym_cisto_radical_sense1 a lemonety:Etymology ;
+    dicbio:etymologicalProcess dicbio:outOfScope ;
+    dicbio:confidenceLevel dicbio:notApplicable .
+
+dbres:etym_cistico_sense1_h2 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): hipótese do projeto, contra o Houaiss; König só atesta o étimo
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:fabiani_goncalves ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_cysticus_sense1 ;
-    dicbio:etymologicalArgumentation "De acordo com o dicionário Houaiss, o adjetivo \"cístico\" é considerado uma formação vernácula, sendo formado pela combinação do radical \"cisto-\" com o sufixo \"-ico\". A forma \"cysticus\" não consta nos dicionários Gaffiot, Oxford Latin Dictionary e Lexicon Totius Latinitatis. No entanto, a expressão \"bilis cystica\" já aparece em latim científico, por exemplo, na obra \"Regnum animale, sectionibus 3\" de Emanuel König de 1698 (https://www.google.com.br/books/edition/Emanuelis_K%C3%B6nig_Regnum_animale_sectioni/xwMPRS1BbiUC). Dessa forma, é possível que o étimo da forma portuguesa seja o latim científico, e não necessariamente uma formação vernácula, ao contrário do que é sugerido pelo dicionário Houaiss."@pt .
+    dicbio:etymologicalArgumentation "A forma \"cysticus\" não consta nos dicionários Gaffiot, Oxford Latin Dictionary e Lexicon Totius Latinitatis. No entanto, a expressão \"bilis cystica\" já aparece em latim científico, por exemplo, na obra \"Regnum animale, sectionibus 3\" de Emanuel König de 1698 (https://www.google.com.br/books/edition/Emanuelis_K%C3%B6nig_Regnum_animale_sectioni/xwMPRS1BbiUC). Dessa forma, é possível que o étimo da forma portuguesa seja o latim científico, e não necessariamente uma formação vernácula, ao contrário do que é sugerido pelo dicionário Houaiss."@pt ;
+    dicbio:confidenceLevel dicbio:plausible .  # REVISAR (skill): "é possível que o étimo … seja o latim científico"
 
 dbres:entry_cysticus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:fabiani_goncalves ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:fabiani_goncalves ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR (skill): adjetivo pela expressão "bilis cystica"; não está no L&S
     ontolex:canonicalForm dbres:form_cysticus ;
     ontolex:sense dbres:entry_cysticus_sense1 .
 
@@ -47,14 +86,13 @@ dbres:form_cysticus a ontolex:Form ;
     ontolex:writtenRep "cysticus"@la .
 
 dbres:entry_cysticus_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_cysticus_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Relativo à vesícula (diz-se da bile)."@pt ;  # REVISAR (skill): a argumentação não glosa; inferido da expressão "bilis cystica" e da definição portuguesa
+    dicbio:hasAttestation dbres:attestation_cysticus_sense1_konig_regnum_animale_1698 .
 
-dbres:attestation_cysticus_sense1 a dicbio:Attestation ;
-    dcterms:source "\"Regnum animale, sectionibus 3\" de Emanuel König de 1698 (https://www.google.com.br/books/edition/Emanuelis_K%C3%B6nig_Regnum_animale_sectioni/xwMPRS1BbiUC" ;
+dbres:attestation_cysticus_sense1_konig_regnum_animale_1698 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_konig_regnum_animale_1698 ;
+    skos:note "Ocorrência encontrada na expressão \"bilis cystica\"."@pt ;
     dicbio:attestationDate "1698"^^xsd:gYear .
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
 
 dbres:form_cistico a ontolex:Form ;
     ontolex:writtenRep "cístico"@pt .
@@ -66,5 +104,6 @@ dbres:form_cistica a ontolex:Form ;
 
 dbres:entry_cistico_sense1 a ontolex:LexicalSense ;
     skos:definition "Relativo a cisto (diz-se de bile)."@pt ;
-    lemonety:etymology dbres:etym_cistico_sense1 .
+    lemonety:etymology dbres:etym_cistico_sense1_h1,
+        dbres:etym_cistico_sense1_h2 .
 

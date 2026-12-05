@@ -34,31 +34,45 @@ dbres:entry_concameracao a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_concameracao_sense1 .
 
 dbres:etym_concameracao_sense1 a lemonety:Etymology ;
-    dicbio:semanticEtymon dbres:entry_concameratio_sense1 ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; o OLD e Klein só atestam o étimo
+    dcterms:creator dbauth:ana_menegassi_rocha,
+        dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, com o sentido de Vandelli já no latim científico
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim concameratio" afirmado sem ressalva
+    dicbio:semanticEtymon dbres:entry_concameratio_sense2 ;  # REVISAR (skill): aponta para o sentido do latim científico (sense2)
     dicbio:etymologicalArgumentation "O étimo é o latim *concameratio*, atestado desde a Antiguidade, porém com o sentido de “abóbada”, “arcada” (conforme informa o Oxford Latin Dictionary). O sentido empregado por Vandelli parece já ocorrer em textos anteriores em latim científico, como, por exemplo, na obra “Tentamen Methodi Ostracologicae” de Jacob Theodor Klein, 1753 (https://www.google.com.br/books/edition/Tentamen_methodi_ostracologicae/D-hAAAAAcAAJ). O termo parece não ser mais empregado na Biologia no século XXI."@pt .
 
 dbres:entry_concameratio a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:ana_menegassi_rocha,
-        dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): L&S "concameratio, ōnis, f."
     ontolex:canonicalForm dbres:form_concameratio ;
-    ontolex:sense dbres:entry_concameratio_sense1 .
+    ontolex:sense dbres:entry_concameratio_sense1,
+        dbres:entry_concameratio_sense2 .
 
 dbres:form_concameratio a ontolex:Form ;
     ontolex:writtenRep "concameratio"@la .
 
+# REVISAR (skill): uma acepção por sentido, conforme a nota antiga: "abóbada" na Antiguidade (sense1) e "cavidade em forma de abóbada" no latim científico (sense2).
 dbres:entry_concameratio_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_concameratio_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Abóbada, arcada."@pt ;  # REVISAR (skill): glosa dada na argumentação
+    dicbio:hasAttestation dbres:attestation_concameratio_sense1_old .
 
-dbres:attestation_concameratio_sense1 a dicbio:Attestation ;
-    dcterms:source "“Tentamen Methodi Ostracologicae” de Jacob Theodor Klein, 1753 (https://www.google.com.br/books/edition/Tentamen_methodi_ostracologicae/D-hAAAAAcAAJ" ;
+dbres:attestation_concameratio_sense1_old a dicbio:Attestation ;
+    dcterms:source dbsrc:source_old ;  # REVISAR (skill): a data -0020 estava com a fonte de Klein; atribuí-a ao OLD, citado na argumentação (o L&S abona em Vitrúvio)
     dicbio:attestationDate "-0020"^^xsd:gYear .
-    # REVISAR (datas): O sentido da Antiguidade é o de "abóbada", e o empregado em Vandelli é o de cavidade em forma de abóbada. Será preciso também inserir a atestação no latim científico.
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
+
+dbres:entry_concameratio_sense2 a ontolex:LexicalSense ;
+    skos:definition "Cavidade em forma de abóbada presente em estruturas animais e vegetais."@pt ;  # REVISAR (skill): sentido de Vandelli, segundo a nota antiga; mesma redação da acepção portuguesa
+    dicbio:hasAttestation dbres:attestation_concameratio_sense2_klein_tentamen_1753 .
+
+dbres:attestation_concameratio_sense2_klein_tentamen_1753 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_klein_tentamen_ostracologicae_1753 ;
+    skos:note "Emprego no latim científico, no *Tentamen Methodi Ostracologicae* de Jacob Theodor Klein."@pt ;
+    dicbio:attestationDate "1753"^^xsd:gYear .
 
 dbres:form_concameracao a ontolex:Form ;
     ontolex:writtenRep "concameraçaõ"@pt,

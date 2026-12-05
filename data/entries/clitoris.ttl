@@ -33,15 +33,21 @@ dbres:entry_clitoris a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_clitoris_sense1 .
 
 dbres:etym_clitoris_sense1 a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; Verheyen e o LSJ só atestam
+    dcterms:creator dbauth:ana_cristina_lopes,
+        dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "muito provavelmente o latim científico"
     dicbio:semanticEtymon dbres:entry_clitoris_lat_sense1 ;
     dicbio:etymologicalArgumentation "O étimo é muito provavelmente o latim científico *clitoris, idis*, que ocorre, por exemplo, na \"Anatomia\" de Verheyen, 1706 (https://www.google.com.br/books/edition/Corporis_humani_anatomia_etc_With_Philip/gXoAaisWinMC). A forma latina, por sua vez, é um empréstimo do grego κλειτορίς, -ίδος (*kleitorís, -ídos*), forma esta já atestada desde a Antiguidade com o mesmo sentido que o atual, em Rufo de Éfeso (séculos I-II d.C.), conforme informa o dicionário de Liddell, Scott e Jones. Assim, é possível que a forma grega já tenha passado para o latim em data mais remota; mas isso é improvável, visto que os dicionários de latim da Antiguidade que consultamos (Gaffiot e Oxford Latin Dictionary) não registram o termo. Assim, até que mais dados sejam encontrados, é mais adequado supor que se trata de termo do latim científico.<br>É interessante notar que tanto grego κλειτορίς quanto o latim *clitoris* são de gênero feminino; esse também é o gênero em que ocorre a palavra na primeira atestação portuguesa, em Santucci. São necessários mais estudos para identificar quando a palavra passa a ser empregada no gênero masculino."@pt .
 
 dbres:entry_clitoris_lat a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:ana_cristina_lopes,
-        dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): "clitoris, idis", feminino segundo a argumentação; não está no L&S
     ontolex:canonicalForm dbres:form_clitoris_lat ;
     ontolex:sense dbres:entry_clitoris_lat_sense1 .
 
@@ -49,15 +55,46 @@ dbres:form_clitoris_lat a ontolex:Form ;
     ontolex:writtenRep "clitoris"@la .
 
 dbres:entry_clitoris_lat_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_clitoris_lat_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Clitóris."@pt ;  # REVISAR (skill): a argumentação diz que o sentido é "o mesmo que o atual"
+    dicbio:hasAttestation dbres:attestation_clitoris_lat_sense1_verheyen_corporis_humani_anatomia_1706 ;
+    lemonety:etymology dbres:etym_clitoris_lat .
 
-dbres:attestation_clitoris_lat_sense1 a dicbio:Attestation ;
-    dcterms:source "\"Anatomia\" de Verheyen, 1706 (https://www.google.com.br/books/edition/Corporis_humani_anatomia_etc_With_Philip/gXoAaisWinMC" ;
+dbres:attestation_clitoris_lat_sense1_verheyen_corporis_humani_anatomia_1706 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_verheyen_corporis_humani_anatomia_1706 ;
+    skos:note "Emprego no latim científico, na *Corporis humani anatomia* de Philip Verheyen."@pt ;
     dicbio:attestationDate "1706"^^xsd:gYear .
-    # NOTA (datas): 1706 é a data do étimo latino. O étimo grego é mais antigo, está no LSJ: κλειτορίς é registrado no Onomastikon de Rufo de Éfeso (falecido no século II d.C., aproximadamente em 150).
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
+
+# Cadeia etimológica: o latim científico toma o termo do grego.
+dbres:etym_clitoris_lat a lemonety:Etymology ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): afirmação do projeto; o LSJ atesta a forma grega
+    dcterms:creator dbauth:ana_cristina_lopes,
+        dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;
+    dicbio:semanticEtymon dbres:entry_kleitoris_sense1 ;
+    dicbio:etymologicalArgumentation "A forma latina, por sua vez, é um empréstimo do grego κλειτορίς, -ίδος (*kleitorís, -ídos*), forma esta já atestada desde a Antiguidade com o mesmo sentido que o atual, em Rufo de Éfeso (séculos I-II d.C.), conforme informa o dicionário de Liddell, Scott e Jones. Assim, é possível que a forma grega já tenha passado para o latim em data mais remota; mas isso é improvável, visto que os dicionários de latim da Antiguidade que consultamos (Gaffiot e Oxford Latin Dictionary) não registram o termo."@pt ;  # trecho copiado da argumentação de etym_clitoris_sense1
+    dicbio:confidenceLevel dicbio:probable .  # REVISAR (skill): "é um empréstimo do grego", afirmado sem ressalva
+
+dbres:entry_kleitoris a ontolex:LexicalEntry ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    dcterms:creator dbauth:ana_cristina_lopes,
+        dbauth:bruno_maroneze ;
+    dcterms:language glotto:gree1276 ;
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): feminino segundo a argumentação ("κλειτορίς, -ίδος")
+    ontolex:canonicalForm dbres:form_kleitoris ;
+    ontolex:sense dbres:entry_kleitoris_sense1 .
+
+dbres:form_kleitoris a ontolex:Form ;
+    ontolex:writtenRep "κλειτορίς"@grc .
+
+dbres:entry_kleitoris_sense1 a ontolex:LexicalSense ;
+    skos:definition "Clitóris."@pt ;
+    dicbio:hasAttestation dbres:attestation_kleitoris_sense1_lsj .
+
+dbres:attestation_kleitoris_sense1_lsj a dicbio:Attestation ;
+    dcterms:source dbsrc:source_LSJ ;
+    skos:note "O dicionário de Liddell, Scott e Jones abona o termo no *Onomastikon* de Rufo de Éfeso (falecido por volta de 150 d.C.)."@pt ;
+    dicbio:attestationDate "0150"^^xsd:gYear .
 
 dbres:form_clitoris_accent a ontolex:Form ;
     ontolex:writtenRep "clitóris"@pt .

@@ -36,37 +36,52 @@ dbres:entry_caruncula a ontolex:LexicalEntry ;
         dbres:entry_caruncula_sense3 .
 
 dbres:etym_caruncula_sense1 a lemonety:Etymology ;
-    dicbio:semanticEtymon dbres:entry_caruncula_lat_sense1,
-        dbres:entry_caruncula_seminal_sense1 ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; OLD, Winslow e Degravers só atestam o étimo
+    dcterms:creator dbauth:bruno_maroneze,
+        dbauth:matheus_casarin ;
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): "entrou em português pela via erudita"
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim caruncula" sem ressalva; "provavelmente" só na hipótese sobre a fonte de Vandelli
+    dicbio:semanticEtymon dbres:entry_caruncula_lat_sense2 ;  # REVISAR (skill): aponta para o sentido de "protuberância" (sense2); a acepção falsa "carúncula seminal" (modelo antigo) foi retirada daqui
     dicbio:etymologicalArgumentation "O étimo é o latim *caruncula*, que tinha, na Antiguidade, o sentido de “pequeno pedaço de carne”, mas já aparece, em Celso (“De Medicina” 6.8.2.A, citado pelo Oxford Language Dictionary), com o sentido de “protuberância” (especificamente dentro das narinas). A palavra entrou em português pela via erudita (como fica evidenciado pela conservação do -u- postônico). No latim científico, *caruncula* parece ter sido empregada para nomear diversas estruturas anatômicas. Por exemplo, a expressão “caruncula lacrymalis” é empregada para nomear as estruturas que produzem as lágrimas no “Treatise of the human eye” de Peter Degravers (1780 - https://www.google.com.br/books/edition/A_complete_physico_medical_and_chirurgic/0Q1eAAAAcAAJ); na obra “An Anatomical Exposition of the Structure of the Human Body”, de James Benignus Winslow (1756 - https://www.google.com.br/books/edition/An_Anatomical_Exposition_of_the_Structur/vq-wTrSjhGQC), *caruncula* designa uma estrutura presente na próstata. Assim, Vandelli provavelmente buscou esse termo no latim científico para designar diversas estruturas anatômicas animais."@pt .
 # São duas entradas: carúncula e carúncula seminal. Cada uma tem um étimo diferente? É preciso pensar em como registrar os étimos de formas multipalavra.
 dbres:entry_caruncula_lat a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
-        dbauth:matheus_casarin ;  # REVISAR: criadores copiados da entrada principal
+        dbauth:matheus_casarin ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:noun ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:noun ;
+    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): L&S "căruncŭla, ae, f."
     ontolex:canonicalForm dbres:form_caruncula_lat ;
-    ontolex:sense dbres:entry_caruncula_lat_sense1 .
+    ontolex:sense dbres:entry_caruncula_lat_sense1,
+        dbres:entry_caruncula_lat_sense2 .
 
 dbres:form_caruncula_lat a ontolex:Form ;
     ontolex:writtenRep "caruncula"@la .
 
+# REVISAR (skill): uma acepção por sentido, conforme a argumentação: "pequeno pedaço de carne" (sense1) e "protuberância", já em Celso e depois no latim científico (sense2).
 dbres:entry_caruncula_lat_sense1 a ontolex:LexicalSense ;
-    dicbio:hasAttestation dbres:attestation_caruncula_lat_sense1 .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+    skos:definition "Pequeno pedaço de carne."@pt .  # REVISAR (skill): glosa dada na argumentação; sem atestação (o L&S abona em Cícero)
 
-dbres:attestation_caruncula_lat_sense1 a dicbio:Attestation ;
-    dcterms:source "“Treatise of the human eye” de Peter Degravers (1780 - https://www.google.com.br/books/edition/A_complete_physico_medical_and_chirurgic/0Q1eAAAAcAAJ" ;
+dbres:entry_caruncula_lat_sense2 a ontolex:LexicalSense ;
+    skos:definition "Protuberância carnosa; no latim científico, nome de diversas estruturas anatômicas."@pt ;  # REVISAR (skill): glosa dada na argumentação ("protuberância"; "diversas estruturas anatômicas")
+    dicbio:hasAttestation dbres:attestation_caruncula_lat_sense2_old,
+        dbres:attestation_caruncula_lat_sense2_winslow_anatomical_exposition_1756,
+        dbres:attestation_caruncula_lat_sense2_degravers_treatise_1780 .
+
+dbres:attestation_caruncula_lat_sense2_old a dicbio:Attestation ;
+    dcterms:source dbsrc:source_old ;  # REVISAR (skill): a data 0030 (Celso) estava com a fonte de Degravers; atribuí-a ao OLD, que a argumentação cita
+    skos:note "O Oxford Latin Dictionary abona o sentido de \"protuberância\" (dentro das narinas) em Celso, *De Medicina* 6.8.2.A."@pt ;
     dicbio:attestationDate "0030"^^xsd:gYear .
-    # NOTA (datas): Celso já usa com o sentido de "protuberância".
-    # REVISAR: fonte em texto livre (modelo antigo) — criar a fonte em sources.ttl
-    #          (dbsrc:source_... ou dbsrc:work_...)
 
-dbres:entry_caruncula_seminal_sense1 a ontolex:LexicalSense ;
-    dcterms:language "português" ;
-    dcterms:source "nossa pesquisa" ;
-    ontolex:writtenRep "carúncula seminal" .
+dbres:attestation_caruncula_lat_sense2_winslow_anatomical_exposition_1756 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_winslow_anatomical_exposition_1756 ;
+    skos:note "Na obra de Winslow, *caruncula* designa uma estrutura presente na próstata."@pt ;
+    dicbio:attestationDate "1756"^^xsd:gYear .
+
+dbres:attestation_caruncula_lat_sense2_degravers_treatise_1780 a dicbio:Attestation ;
+    dcterms:source dbsrc:source_degravers_treatise_eye_1780 ;
+    skos:note "Na expressão \"caruncula lacrymalis\", para as estruturas que produzem as lágrimas."@pt ;
+    dicbio:attestationDate "1780"^^xsd:gYear .
 
 dbres:form_caruncula_accent a ontolex:Form ;
     ontolex:writtenRep "carúncula"@pt .
@@ -84,8 +99,21 @@ dbres:entry_caruncula_sense1 a ontolex:LexicalSense ;
     lemonety:etymology dbres:etym_caruncula_sense1 .
 
 dbres:entry_caruncula_sense2 a ontolex:LexicalSense ;
-    skos:definition "Redução de \"carúncula seminal\"."@pt .
+    skos:definition "Redução de \"carúncula seminal\"."@pt ;
+    lemonety:etymology dbres:etym_caruncula_sense2 .
+
+# REVISAR (skill): a argumentação não trata desta acepção. O modelo antigo ligava "carúncula seminal" (português, "nossa pesquisa") ao étimo da acepção 1;
+# se for redução da expressão, pode virar semanticDerivation com étimo numa entrada multipalavra "carúncula seminal" (ver o comentário acima, sobre formas multipalavra).
+dbres:etym_caruncula_sense2 a lemonety:Etymology ;
+    dicbio:etymologicalProcess dicbio:pendingResearch ;
+    dicbio:confidenceLevel dicbio:notApplicable .
 
 dbres:entry_caruncula_sense3 a ontolex:LexicalSense ;
-    skos:definition "O mesmo que \"papila renal\" ou \"papila dos rins\"."@pt .
+    skos:definition "O mesmo que \"papila renal\" ou \"papila dos rins\"."@pt ;
+    lemonety:etymology dbres:etym_caruncula_sense3 .
+
+# REVISAR (skill): a argumentação não trata desta acepção; talvez o mesmo empréstimo do latim científico ("diversas estruturas anatômicas") ou derivação semântica da acepção 1 (como em bulbo).
+dbres:etym_caruncula_sense3 a lemonety:Etymology ;
+    dicbio:etymologicalProcess dicbio:pendingResearch ;
+    dicbio:confidenceLevel dicbio:notApplicable .
 

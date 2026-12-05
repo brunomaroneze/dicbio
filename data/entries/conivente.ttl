@@ -31,28 +31,43 @@ dbres:entry_conivente a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_conivente_sense1 .
 
 dbres:etym_conivente_sense1 a lemonety:Etymology ;
-    dicbio:semanticEtymon dbres:entry_connivens_sense1 ;
+    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; o OLD só atesta o étimo
+    dcterms:creator dbauth:bruno_maroneze ;
+    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, já empregado na Botânica no séc. XVIII
+    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim connivens" afirmado sem ressalva
+    dicbio:semanticEtymon dbres:entry_connivens_sense2 ;  # REVISAR (skill): aponta para a acepção botânica (sense2), atestada em Vandelli
     dicbio:etymologicalArgumentation "O étimo é o latim *connivens,entis*, particípio presente de *connivere*, que, no latim da Antiguidade, significava “fechar, piscar os olhos”; o Oxford Latin Dictionary afirma que o sentido desse verbo também podia se estender para outras partes do corpo e outros objetos que se tocam. O termo latino já passa a ser empregado na Botânica no século XVIII, como atesta o próprio dicionário de Vandelli; seu sentido é provavelmente derivado dessa ideia de objetos que se tocam, como as pálpebras que fecham os olhos.O Dicionário Houaiss informa a data de 1836, possivelmente para a acepção da língua geral (“condescendente, complacente”); e a acepção da Botânica é datada de 1858, mas sem indicação da fonte. Se a data de 1836 estiver correta, é possível que a acepção da Botânica tenha sido a primeira na língua, para apenas posteriormente surgir a acepção geral."@pt .
 
 dbres:entry_connivens a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
-    dcterms:creator dbauth:bruno_maroneze ;  # REVISAR: criadores copiados da entrada principal
+    dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR: classe copiada da entrada principal
+    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR (skill): particípio presente de connivere usado como adjetivo ("connivens, entis"); não está no L&S
     ontolex:canonicalForm dbres:form_connivens ;
-    ontolex:sense dbres:entry_connivens_sense1 .
+    ontolex:sense dbres:entry_connivens_sense1,
+        dbres:entry_connivens_sense2 .
 
 dbres:form_connivens a ontolex:Form ;
     ontolex:writtenRep "connivens"@la .
 
+# REVISAR (skill): uma acepção por sentido (padrão do projeto): o da Antiguidade (sense1) e o da Botânica (sense2).
 dbres:entry_connivens_sense1 a ontolex:LexicalSense ;
+    skos:definition "Que fecha ou pisca os olhos; por extensão, diz-se de outras partes do corpo e de objetos que se tocam."@pt ;  # REVISAR (skill): glosas dadas na argumentação (a partir do OLD)
     dicbio:hasAttestation dbres:attestation_connivens_sense1_old .
-    # REVISAR: falta skos:definition (sentido do étimo; ver a argumentação)
+
+dbres:entry_connivens_sense2 a ontolex:LexicalSense ;
+    skos:definition "Na Botânica, diz-se de estruturas cujas extremidades se aproximam ou se tocam."@pt ;  # REVISAR (skill): sentido não glosado na argumentação; redigido a partir da definição portuguesa
+    dicbio:hasAttestation dbres:attestation_connivens_sense2_diciovandelli .
+
+dbres:attestation_connivens_sense2_diciovandelli a dicbio:Attestation ;
+    dcterms:source dbsrc:work_diciovandelli ;
+    skos:note "Emprego no latim científico da Botânica, atestado no dicionário de Vandelli."@pt ;
+    dicbio:attestationDate "1788"^^xsd:gYear .
 
 dbres:attestation_connivens_sense1_old a dicbio:Attestation ;
     dcterms:source dbsrc:source_old ;
+    skos:note "O Oxford Latin Dictionary não registra o adjetivo, mas abona o verbo *conniveo*, de que *connivens* é o particípio presente, em Cícero e outros autores."@pt ;
     dicbio:attestationDate "-0055"^^xsd:gYear .
-    # NOTA (datas): O adjetivo "connivens" não é atestado, mas é o particípio presente do verbo "conniveo", esse sim atestado em Cícero e outros autores (conforme o OLD).
 
 dbres:form_conivente a ontolex:Form ;
     ontolex:writtenRep "conivente"@pt .

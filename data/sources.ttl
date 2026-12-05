@@ -186,3 +186,59 @@ dbsrc:source_ernout_meillet a bibo:Book, bibo:ReferenceSource ;
     dcterms:issued "1951"^^xsd:gYear ;
     dcterms:description "Os itens do Wikidata com este título são resenhas da obra, não a obra." ;
     foaf:page <https://archive.org/details/ernout-a.-meillet-a.-dictionnaire-etymologique-de-langue-latine/mode/2up> . # PDF da 3.ª edição no Internet Archive
+
+# Degravers, A Complete Physico-Medical and Chirurgical Treatise on the Human Eye (1780)
+dbsrc:source_degravers_treatise_eye_1780 a bibo:Book ;
+    dcterms:title "A Complete Physico-Medical and Chirurgical Treatise on the Human Eye" ;
+    dcterms:issued "1780"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/A_complete_physico_medical_and_chirurgic/0Q1eAAAAcAAJ> . # REVISAR (skill): autor (Peter Degravers) não localizado no Wikidata; sem dcterms:creator
+
+# Winslow, An Anatomical Exposition of the Structure of the Human Body (1756)
+dbsrc:source_winslow_anatomical_exposition_1756 a bibo:Book ;
+    dcterms:title "An Anatomical Exposition of the Structure of the Human Body" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q1677684> ; # Jacob Benignus Winslow (1669-1760)
+    dcterms:issued "1756"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/An_Anatomical_Exposition_of_the_Structur/vq-wTrSjhGQC> . # tradução inglesa da Exposition anatomique; sem item da edição no Wikidata
+
+# Milne, A Botanical Dictionary (1770)
+dbsrc:source_milne_botanical_dictionary_1770 a bibo:Book, bibo:ReferenceSource ;
+    dcterms:title "A Botanical Dictionary: or Elements of Systematic and Philosophical Botany" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q5777379> ; # Colin Milne (1743-1815)
+    dcterms:issued "1770"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/A_Botanical_Dictionary_Or_Elements_of_Sy/jbZgAAAAcAAJ> . # o item Q51402257 do Wikidata é a edição de 1805, não esta
+
+# Gronovius, Zoophylacium Gronovianum (1763)
+dbsrc:source_gronovius_zoophylacium_1763 a bibo:Book ;
+    dcterms:title "Zoophylacium Gronovianum" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q473269> ; # Laurens Theodorus Gronovius (1730-1777)
+    dcterms:issued "1763"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/Zoophylacium_Gronovianum_exhibens_animal/aUxnAAAAcAAJ> . # a obra não tem item no Wikidata
+
+# König, Regnum animale (1698)
+dbsrc:source_konig_regnum_animale_1698 a bibo:Book ;
+    dcterms:title "Regnum animale, sectionibus III" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q1334699> ; # Emanuel König (1658-1731), médico suíço
+    dcterms:issued "1698"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/Emanuelis_K%C3%B6nig_Regnum_animale_sectioni/xwMPRS1BbiUC> . # a obra não tem item no Wikidata
+
+# Verheyen, Corporis humani anatomia (1706)
+dbsrc:source_verheyen_corporis_humani_anatomia_1706 a bibo:Book ;
+    dcterms:title "Corporis humani anatomia" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q2281685> ; # Philip Verheyen (1648-1710)
+    dcterms:issued "1706"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/Corporis_humani_anatomia_etc_With_Philip/gXoAaisWinMC> . # a obra não tem item no Wikidata
+
+# Vesalius, Epitome anatomica (1616)
+dbsrc:source_vesalius_epitome_anatomica_1616 a bibo:Book ;
+    dcterms:title "Andreae Vesalii Bruxellensis Epitome anatomica" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q170267> ; # Andreas Vesalius (1514-1564)
+    dcterms:issued "1616"^^xsd:gYear ;
+    foaf:page <https://www.google.com.br/books/edition/Andre%C3%A6_Vesalii_Bruxellensis_Epitome_ana/149nAAAAcAAJ> . # edição póstuma; sem item da edição no Wikidata
+
+# Klein, Tentamen methodi ostracologicae (1753)
+dbsrc:source_klein_tentamen_ostracologicae_1753 a bibo:Book ;
+    dcterms:title "Tentamen methodi ostracologicae" ;
+    dcterms:creator <https://www.wikidata.org/entity/Q65219> ; # Jacob Theodor Klein (1685-1759)
+    dcterms:issued "1753"^^xsd:gYear ;
+    owl:sameAs <https://www.wikidata.org/entity/Q105770634> ;
+    foaf:page <https://www.google.com.br/books/edition/Tentamen_methodi_ostracologicae/D-hAAAAAcAAJ> .
