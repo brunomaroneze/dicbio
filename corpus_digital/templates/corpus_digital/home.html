@@ -50,10 +50,15 @@
                         placeholder="Buscar nesta obra" aria-label="Buscar nesta obra" required>
                     <button class="btn btn-outline-success" type="submit" aria-label="Buscar"><i class="bi bi-search"></i></button>
                 </div>
+                <div class="form-check small mt-1 mb-0">
+                    <input class="form-check-input" type="checkbox" name="atual" value="1" id="busca-obra-atual" {% if atual %}checked{% endif %}>
+                    <label class="form-check-label" for="busca-obra-atual"
+                        title="Digite na grafia atual: amarela acha também amarella">Incluir grafias antigas</label>
+                </div>
             </form>
             {% endif %}
             <p class="small mb-3">
-                <a id="link-busca-corpus" href="{% url 'corpus_digital:busca' %}{% if consulta %}?q={{ consulta|urlencode }}{% endif %}">Buscar em várias obras</a>
+                <a id="link-busca-corpus" href="{% url 'corpus_digital:busca' %}{% if consulta %}?q={{ consulta|urlencode }}{% if atual %}&amp;atual=1{% endif %}{% endif %}">Buscar em várias obras</a>
             </p>
 
             <div id="abas-laterais" class="abas-laterais mb-1" role="tablist" hidden>
@@ -68,7 +73,7 @@
             {% endif %}
             {% if obra_atual %}
             <div id="resultados-obra" class="resultados-obra painel-lateral" aria-live="polite" hidden>
-                {% if consulta %}<p class="small mb-1"><a id="voltar-busca" href="{% url 'corpus_digital:busca' %}?q={{ consulta|urlencode }}" hidden>← voltar aos resultados de todas as obras</a></p>{% endif %}
+                {% if consulta %}<p class="small mb-1"><a id="voltar-busca" href="{% url 'corpus_digital:busca' %}?q={{ consulta|urlencode }}{% if atual %}&amp;atual=1{% endif %}" hidden>← voltar aos resultados de todas as obras</a></p>{% endif %}
                 <p class="resumo-busca small text-muted mb-2"></p>
                 <ol class="list-unstyled mb-2"></ol>
             </div>

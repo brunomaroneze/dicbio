@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form || !painel) return;
 
     const campo = form.querySelector('input[name="q"]');
+    const caixaAtual = form.querySelector('input[name="atual"]');
+    const parametros = consulta => (caixaAtual && caixaAtual.checked ? { q: consulta, atual: '1' } : { q: consulta });
     const abas = document.getElementById('abas-laterais');
     const tituloSumario = document.getElementById('titulo-sumario');
     const resumo = painel.querySelector('.resumo-busca');
@@ -49,7 +51,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function endereco(consulta, ancora) {
         const url = new URL(window.location.href);
-        url.searchParams.set('q', consulta);
+        url.searchParams.delete('atual');
+        for (const [nome, valor] of Object.entries(parametros(consulta))) url.searchParams.set(nome, valor);
         url.hash = ancora || '';
         return url.pathname + url.search + url.hash;
     }
@@ -61,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
         lista.innerHTML = '';
         let dados;
         try {
-            const resposta = await fetch(`${form.dataset.endereco}?${new URLSearchParams({ q: consulta })}`);
+            const resposta = await fetch(`${form.dataset.endereco}?${new URLSearchParams(parametros(consulta))}`);
             dados = await resposta.json();
         } catch (erro) {
             resumo.textContent = 'Não foi possível fazer a busca.';
@@ -103,6 +106,13 @@ document.addEventListener('DOMContentLoaded', function () {
             lista.appendChild(li);
         }
         history.replaceState(null, '', endereco(consulta, window.location.hash.slice(1)));
+    }
+
+    // Mudar a opção refaz a busca já feita.
+    if (caixaAtual) {
+        caixaAtual.addEventListener('change', () => {
+            if (!painel.hidden && campo.value.trim()) buscar(campo.value.trim());
+        });
     }
 
     form.addEventListener('submit', evento => {

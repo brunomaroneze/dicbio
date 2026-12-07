@@ -20,11 +20,17 @@
                 placeholder="Palavra ou expressão" aria-label="Palavra ou expressão" autofocus>
             <button class="btn btn-success" type="submit"><i class="bi bi-search"></i> Buscar</button>
         </div>
+        <div class="form-check mb-1">
+            <input class="form-check-input" type="checkbox" name="atual" value="1" id="busca-atual" {% if atual %}checked{% endif %}>
+            <label class="form-check-label" for="busca-atual">Buscar também as grafias antigas da palavra
+                (digite na grafia atual: <em>amarela</em> acha <em>amarella</em>)</label>
+        </div>
         <p class="small text-muted mb-2">
-            A busca não distingue maiúsculas nem acentos, e mantém a grafia original das obras
-            (<em>amarella</em>, não <em>amarela</em>).
+            A busca não distingue maiúsculas nem acentos. Sem a opção acima, ela segue a grafia das
+            obras: <em>amarela</em> não acha <em>amarella</em>.
             Use <code>*</code> para qualquer sequência de letras e <code>?</code> para uma letra:
             <code>anatom*</code>, <code>*phis*</code>, <code>hu?</code>. Várias palavras são buscadas como frase.
+            A correspondência entre as grafias é gerada automaticamente e pode ter falhas.
         </p>
         <fieldset>
             <legend class="h6 mb-1">Obras
@@ -51,12 +57,16 @@
         {% if total_trechos %}
         <p class="mb-1"><strong>{{ total_ocorrencias }}</strong> ocorrência{{ total_ocorrencias|pluralize }}
             em <strong>{{ total_trechos }}</strong> trecho{{ total_trechos|pluralize }}.</p>
-        <ul class="small text-muted list-unstyled mb-4">
+        <ul class="small text-muted list-unstyled mb-2">
             {% for obra, trechos, ocorrencias in resumo %}
             <li>{{ obra.autor }} — <em>{{ obra.titulo }}</em>: {{ ocorrencias }} ocorrência{{ ocorrencias|pluralize }}
                 em {{ trechos }} trecho{{ trechos|pluralize }}</li>
             {% endfor %}
         </ul>
+        {% if formas|length > 1 %}
+        <p class="small text-muted mb-4">Formas encontradas (sem acentos):
+            {% for forma, n in formas %}<em>{{ forma }}</em> ({{ n }}){% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+        {% else %}<div class="mb-4"></div>{% endif %}
 
         <ol class="resultados-busca list-unstyled" start="{{ pagina.start_index }}">
             {% for r in resultados %}

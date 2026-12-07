@@ -69,6 +69,8 @@ Para executar o site localmente, as seguintes etapas são necessárias:
 8. Converter os arquivos XML do *corpus* para HTML (comando ```python manage.py processar_obras_tei --force```), depois dos verbetes, porque só há *link* para verbete que existe;
 9. Rodar o servidor local (comando ```python manage.py runserver```).
 
+O passo 8 também gera o índice da busca no *corpus*. A busca pela grafia atual usa a tabela `data/grafia/formas.csv`, que está no repositório. Quando o texto das obras mudar, ela pode ser gerada de novo (comando ```python manage.py gerar_tabela_grafia```, depois do passo 8); as linhas com a coluna `conferida` preenchida não são alteradas.
+
 ## Como colaborar com o projeto
 
 Os interessados em colaborar podem fazer seus próprios "forks" e enviar *pull requests* a este repositório.

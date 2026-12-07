@@ -1,5 +1,6 @@
 import json
 import re
+from collections import Counter
 
 from django.shortcuts import render, get_object_or_404
 from django.conf import settings
@@ -50,15 +51,17 @@ def home(request, slug=None):
 
     # Vindo da busca: a expressão, para o JavaScript destacar o trecho.
     consulta = request.GET.get('q', '').strip()
+    atual = request.GET.get('atual') == '1'
     destaque = None
     if obra_selecionada and consulta:
         try:
-            destaque = expressao_js(consulta)
+            destaque = expressao_js(consulta, atual)
         except ExpressaoInvalida:
             pass
 
     context = {
         'consulta': consulta if obra_selecionada else '',
+        'atual': atual,
         'destaque': destaque,
         'obras': obras_list,                     # Obras da lista suspensa
         'obra_atual': obra_selecionada,          # A obra que está sendo visualizada (pode ser None)
@@ -101,37 +104,43 @@ def recorte(texto, posicoes, largura=LARGURA_DO_TRECHO):
 def buscar(regex, slugs):
     """Trechos das obras indicadas em que a expressão aparece, na ordem das obras.
 
-    Devolve a lista de (id do trecho, posições das ocorrências) e, por id de obra,
-    [trechos, ocorrências].
+    Devolve a lista de (id do trecho, posições das ocorrências), por id de obra
+    [trechos, ocorrências], e a contagem das formas encontradas (sem acentos).
     """
     linhas = (Trecho.objects
               .filter(obra__slug__in=slugs, texto_busca__regex=regex.pattern)
               .order_by('obra__ordem', 'obra__autor', 'obra__titulo', 'ordem')
               .values_list('id', 'obra_id', 'texto_busca'))
-    encontrados, por_obra = [], {}
+    encontrados, por_obra, formas = [], {}, Counter()
     for ident, obra_id, texto_busca in linhas:
         posicoes = [m.span() for m in regex.finditer(texto_busca)]
+        formas.update(' '.join(texto_busca[a:b].split()) for a, b in posicoes)
         encontrados.append((ident, posicoes))
         contagem = por_obra.setdefault(obra_id, [0, 0])
         contagem[0] += 1
         contagem[1] += len(posicoes)
-    return encontrados, por_obra
+    return encontrados, por_obra, formas
+
+
+def parametros_da_obra(consulta, atual):
+    return {'q': consulta, 'atual': '1'} if atual else {'q': consulta}
 
 
 def busca(request):
     obras = list(Obra.objects.order_by('ordem', 'autor', 'titulo'))
     consulta = request.GET.get('q', '').strip()
+    atual = request.GET.get('atual') == '1'  # busca pela grafia atual
     # Sem o formulário (um link com ?q=...), busca em todas as obras.
     if 'f' in request.GET:
         selecionadas = set(request.GET.getlist('obra'))
     else:
         selecionadas = {o.slug for o in obras}
 
-    context = {'obras': obras, 'consulta': consulta, 'selecionadas': selecionadas}
+    context = {'obras': obras, 'consulta': consulta, 'selecionadas': selecionadas, 'atual': atual}
     if not consulta:
         return render(request, 'corpus_digital/busca.html', context)
     try:
-        regex = re.compile(expressao(consulta))
+        regex = re.compile(expressao(consulta, atual))
     except ExpressaoInvalida as erro:
         context['erro'] = str(erro)
         return render(request, 'corpus_digital/busca.html', context)
@@ -139,7 +148,7 @@ def busca(request):
         context['erro'] = 'Selecione ao menos uma obra.'
         return render(request, 'corpus_digital/busca.html', context)
 
-    encontrados, por_obra = buscar(regex, selecionadas)
+    encontrados, por_obra, formas = buscar(regex, selecionadas)
 
     pagina = Paginator(encontrados, TRECHOS_POR_PAGINA).get_page(request.GET.get('pagina'))
     detalhes = Trecho.objects.select_related('obra').in_bulk([i for i, _ in pagina.object_list])
@@ -153,7 +162,7 @@ def busca(request):
             'secao': t.secao,
             'tipo': NOMES_DOS_TIPOS.get(t.tipo, ''),
             'recorte': recorte(t.texto, posicoes),
-            'link': f"{endereco}?{urlencode({'q': consulta})}#{t.ancora}",
+            'link': f"{endereco}?{urlencode(parametros_da_obra(consulta, atual))}#{t.ancora}",
         })
 
     parametros = request.GET.copy()
@@ -165,6 +174,7 @@ def busca(request):
         'total_trechos': len(encontrados),
         'total_ocorrencias': sum(c[1] for c in por_obra.values()),
         'resumo': [(o, *por_obra[o.id]) for o in obras if o.id in por_obra],
+        'formas': formas.most_common(),
     })
     return render(request, 'corpus_digital/busca.html', context)
 
@@ -177,18 +187,19 @@ def busca_obra(request, slug):
     """Busca numa obra, para a barra lateral da página da obra (JSON)."""
     obra = get_object_or_404(Obra, slug=slug)
     consulta = request.GET.get('q', '').strip()
+    atual = request.GET.get('atual') == '1'
     try:
-        regex = re.compile(expressao(consulta))
+        regex = re.compile(expressao(consulta, atual))
     except ExpressaoInvalida as erro:
         return JsonResponse({'erro': str(erro)})
-    encontrados, por_obra = buscar(regex, [obra.slug])
+    encontrados, por_obra, _ = buscar(regex, [obra.slug])
     mostrados = encontrados[:LIMITE_NA_OBRA]
     detalhes = Trecho.objects.in_bulk([i for i, _ in mostrados])
     return JsonResponse({
-        'padrao': expressao_js(consulta),
+        'padrao': expressao_js(consulta, atual),
         'trechos': len(encontrados),
         'ocorrencias': por_obra.get(obra.id, [0, 0])[1],
-        'busca_completa': f"{reverse('corpus_digital:busca')}?{urlencode({'q': consulta})}",
+        'busca_completa': f"{reverse('corpus_digital:busca')}?{urlencode(parametros_da_obra(consulta, atual))}",
         'resultados': [{
             'ancora': detalhes[i].ancora,
             'pagina': detalhes[i].pagina,

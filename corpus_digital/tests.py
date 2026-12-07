@@ -160,3 +160,72 @@ class ViewsDeBuscaTests(TestCase):
         self.assertEqual([r['ancora'] for r in dados['resultados']], ['tr-1', 'tr-2'])
         self.assertIn('<mark>Fébre</mark>', dados['resultados'][1]['recorte'])
         self.assertIn('erro', self.client.get('/corpus/obra-b/busca/', {'q': 'a'}).json())
+
+
+class GrafiaTests(SimpleTestCase):
+    def test_regras(self):
+        from corpus_digital.grafia import candidatas
+        formas = lambda f: [c for c, _ in candidatas(f)]
+        self.assertIn('amarela', formas('amarella'))
+        self.assertIn('quais', formas('quaes'))
+        self.assertIn('sintomas', formas('symptomas'))  # y>i, p mudo e, depois, m>n
+        self.assertIn('sai', formas('sahe'))
+        # A que usa menos regras e as mais seguras vem antes.
+        self.assertLess(formas('chamao').index('chamam'), formas('chamao').index('camao'))
+
+    def test_expansor_do_hunspell(self):
+        from corpus_digital.grafia import formas_do_lexico
+        with TemporaryDirectory() as pasta:
+            dic, aff = Path(pasta) / 'x.dic', Path(pasta) / 'x.aff'
+            aff.write_text('SET UTF-8\nFLAG UTF-8\nFORBIDDENWORD ý\n'
+                           'SFX A Y 2\nSFX A 0 s a\nSFX A ão ões ão\n'
+                           'PFX B Y 1\nPFX B 0 des .\n', encoding='utf-8')
+            dic.write_text('3\nfolha/A\nnação/A\ncobrir/B\nerrada/ý\n', encoding='utf-8')
+            self.assertEqual(sorted(formas_do_lexico(dic, aff)),
+                             ['cobrir', 'descobrir', 'folha', 'folhas', 'nação', 'nações'])
+
+    def test_busca_pela_grafia_atual(self):
+        import re
+        from corpus_digital.busca import expressao, normalizar
+        from corpus_digital.grafia import gravar_tabela
+        with TemporaryDirectory() as pasta:
+            tabela = Path(pasta) / 'formas.csv'
+            gravar_tabela([
+                {'forma': 'amarella', 'atual': 'amarela', 'frequencia': 9, 'metodo': 'regras', 'conferida': ''},
+                {'forma': 'amarello', 'atual': 'amarelo', 'frequencia': 2, 'metodo': 'regras', 'conferida': ''},
+                {'forma': 'xyz', 'atual': '', 'frequencia': 1, 'metodo': 'sem correspondência', 'conferida': ''},
+            ], tabela)
+            texto = normalizar('Febre amarella, febre amarela e capim amarello.')
+            with override_settings(GRAFIA_TABELA=tabela):
+                acha = lambda q, atual: re.findall(expressao(q, atual), texto)
+                self.assertEqual(acha('febre amarela', False), ['febre amarela'])
+                self.assertEqual(acha('febre amarela', True), ['febre amarella', 'febre amarela'])
+                self.assertEqual(acha('amarel?', True), ['amarella', 'amarela', 'amarello'])
+
+
+class TabelaDeGrafiaTests(TestCase):
+    def test_linhas_conferidas_sao_mantidas(self):
+        from corpus_digital.busca import normalizar
+        from corpus_digital.grafia import gravar_tabela, ler_tabela
+        from corpus_digital.models import Obra, Trecho
+        obra = Obra.objects.create(titulo='T', autor='A', slug='t', caminho_arquivo='t.xml')
+        texto = 'A corolla amarella, e a corolla.'
+        Trecho.objects.create(obra=obra, ordem=0, ancora='tr-1', tipo='p', texto=texto,
+                              texto_busca=normalizar(texto))
+        with TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            vero = raiz / 'data' / 'grafia' / 'vero'
+            vero.mkdir(parents=True)
+            (vero / 'pt_BR.aff').write_text('SET UTF-8\nFLAG UTF-8\n', encoding='utf-8')
+            (vero / 'pt_BR.dic').write_text('3\ncorola\namarela\ne\n', encoding='utf-8')
+            (raiz / 'obras').mkdir()
+            tabela = raiz / 'formas.csv'
+            gravar_tabela([{'forma': 'amarella', 'atual': 'amarelo (conferir)', 'frequencia': 1,
+                            'metodo': 'manual', 'conferida': 'sim'}], tabela)
+            with override_settings(BASE_DIR=raiz, CORPUS_XML_ROOT=raiz / 'obras', GRAFIA_TABELA=tabela):
+                call_command('gerar_tabela_grafia', stdout=io.StringIO())
+                linhas = {l['forma']: l for l in ler_tabela(tabela)}
+        self.assertEqual(linhas['corolla']['atual'], 'corola')
+        self.assertEqual(linhas['corolla']['frequencia'], '2')
+        self.assertEqual(linhas['amarella']['atual'], 'amarelo (conferir)')  # conferida: não muda
+        self.assertNotIn('corola', linhas)  # já está na grafia atual

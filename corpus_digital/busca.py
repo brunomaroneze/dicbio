@@ -2,7 +2,9 @@
 
 A busca não distingue maiúsculas nem acentos. Uma expressão é uma palavra ou uma
 sequência de palavras (buscada como frase); * vale qualquer sequência de letras,
-inclusive nenhuma, e ? vale uma letra: anatom*, *phis*, hu?.
+inclusive nenhuma, e ? vale uma letra: anatom*, *phis*, hu?. Na busca pela
+grafia atual, cada palavra vale também pelas grafias antigas da tabela de
+grafias (grafia.py).
 """
 import re
 import unicodedata
@@ -34,19 +36,51 @@ def _palavras(consulta):
     return palavras
 
 
-def _montar(palavras, letra, nao_letra):
+def _escapar(c):
+    """Escapa só os caracteres especiais das expressões regulares: o JavaScript, com
+    a opção u, recusa escapes desnecessários como o \\- do re.escape."""
+    return '\\' + c if c in '\\^$.|?*+()[]{}/' else c
+
+
+def _escapar_palavra(palavra):
+    return ''.join(_escapar(c) for c in palavra)
+
+
+MAXIMO_DE_GRAFIAS = 300  # grafias antigas por palavra, numa busca pela grafia atual
+
+
+def grafias_antigas(palavra):
+    """Formas antigas, segundo a tabela de grafias, de uma palavra na grafia atual
+    (sem acentos); com * ou ?, de todas as palavras atuais que casam com ela."""
+    from .grafia import formas_antigas  # grafia importa este módulo
+    tabela = formas_antigas()
+    if '*' not in palavra and '?' not in palavra:
+        return sorted(tabela.get(palavra, ()))
+    modelo = re.compile(''.join(r'\w*' if c == '*' else r'\w' if c == '?' else _escapar(c)
+                                for c in palavra))
+    antigas = set()
+    for atual, formas in tabela.items():
+        if modelo.fullmatch(atual):
+            antigas |= formas
+    return sorted(antigas)[:MAXIMO_DE_GRAFIAS]
+
+
+def _montar(palavras, letra, nao_letra, atual):
     def palavra(p):
-        return ''.join(f'{letra}*' if c == '*' else letra if c == '?' else re.escape(c)
-                       for c in p)
+        modelo = ''.join(f'{letra}*' if c == '*' else letra if c == '?' else _escapar(c)
+                         for c in p)
+        antigas = grafias_antigas(p) if atual else []
+        return f"(?:{'|'.join([modelo] + [_escapar_palavra(a) for a in antigas])})" if antigas else modelo
     corpo = f'{nao_letra}+'.join(palavra(p) for p in palavras)
     return f'(?<!{letra}){corpo}(?!{letra})'
 
 
-def expressao(consulta):
-    """Expressão regular (Python) para buscar em texto_busca."""
-    return _montar(_palavras(consulta), r'\w', r'\W')
+def expressao(consulta, atual=False):
+    """Expressão regular (Python) para buscar em texto_busca. Com atual, cada
+    palavra vale também pelas suas grafias antigas (amarela acha amarella)."""
+    return _montar(_palavras(consulta), r'\w', r'\W', atual)
 
 
-def expressao_js(consulta):
+def expressao_js(consulta, atual=False):
     """A mesma expressão, para o JavaScript (com a opção u), que destaca o trecho na obra."""
-    return _montar(_palavras(consulta), r'[\p{L}\p{N}_]', r'[^\p{L}\p{N}_]')
+    return _montar(_palavras(consulta), r'[\p{L}\p{N}_]', r'[^\p{L}\p{N}_]', atual)
