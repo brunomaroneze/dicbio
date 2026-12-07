@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from django.core.management import call_command
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 
 class ExtrairTermosTests(SimpleTestCase):
@@ -127,3 +127,36 @@ class RecorteTests(SimpleTestCase):
         self.assertTrue(saida.startswith('…palavra') and saida.endswith('…'))
         self.assertIn('<mark>febre</mark>', saida)
         self.assertLess(len(saida), LARGURA_DO_TRECHO + 40)
+
+
+class ViewsDeBuscaTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        from corpus_digital.busca import normalizar
+        from corpus_digital.models import Obra, Trecho
+        cls.obras = []
+        for i, slug in enumerate(['obra-a', 'obra-b']):
+            obra = Obra.objects.create(titulo=slug, autor='Autor', slug=slug,
+                                       caminho_arquivo=f'{slug}.xml', ordem=i)
+            cls.obras.append(obra)
+            for j, texto in enumerate(['A febre amarella.', 'Outra Fébre, e febre.', 'Nada aqui.']):
+                Trecho.objects.create(obra=obra, ordem=j, ancora=f'tr-{j + 1}', tipo='p',
+                                      pagina=str(j + 1), secao='Cap. I', texto=texto,
+                                      texto_busca=normalizar(texto))
+
+    def test_busca_em_varias_obras(self):
+        r = self.client.get('/corpus/busca/', {'q': 'febre', 'f': '1', 'obra': ['obra-a', 'obra-b']})
+        self.assertEqual(r.context['total_trechos'], 4)
+        self.assertEqual(r.context['total_ocorrencias'], 6)
+        self.assertEqual(r.context['resultados'][0]['link'], '/corpus/obra-a/?q=febre#tr-1')
+        r = self.client.get('/corpus/busca/', {'q': 'febre', 'f': '1', 'obra': 'obra-b'})
+        self.assertEqual(r.context['total_trechos'], 2)
+        r = self.client.get('/corpus/busca/', {'q': 'febre', 'f': '1'})
+        self.assertIn('erro', r.context)
+
+    def test_busca_numa_obra(self):
+        dados = self.client.get('/corpus/obra-b/busca/', {'q': 'febre'}).json()
+        self.assertEqual((dados['trechos'], dados['ocorrencias']), (2, 3))
+        self.assertEqual([r['ancora'] for r in dados['resultados']], ['tr-1', 'tr-2'])
+        self.assertIn('<mark>Fébre</mark>', dados['resultados'][1]['recorte'])
+        self.assertIn('erro', self.client.get('/corpus/obra-b/busca/', {'q': 'a'}).json())

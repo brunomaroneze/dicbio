@@ -168,13 +168,29 @@ h5.tei-head, h6.tei-head { font-size: 1.05rem; }
 }
 
 @media (min-width: 768px) {
-    .sumario-obra { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 1rem; }
+    .painel-lateral { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 1rem; }
 }
 
 /* --- Busca --- */
 .busca-corpus { max-width: 960px; }
-.resultados-busca mark, .busca-ativa mark { padding: 0 0.1em; background-color: #fff3a3; }
+.resultados-busca mark { padding: 0 0.1em; background-color: #fff3a3; }
 .resultado-link { color: #212529; text-decoration: none; display: block; }
 .resultado-link:hover .resultado-texto { text-decoration: underline; }
 .trecho-encontrado { background-color: #fffbe0; outline: 2px solid #f0d860; outline-offset: 2px; border-radius: 2px; }
 mark.ocorrencia-busca { padding: 0; background-color: #ffe066; }
+
+/* --- Busca na obra (barra lateral) --- */
+.painel-lateral[hidden] { display: none !important; }
+.abas-laterais { display: flex; gap: 0.25rem; border-bottom: 1px solid #dee2e6; }
+.abas-laterais button {
+    border: 0; background: none; padding: 0.2rem 0.5rem; font-size: 0.9rem; font-weight: 500;
+    color: #6c757d; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.abas-laterais button[aria-selected="true"] { color: #212529; border-bottom-color: #198754; }
+.resultados-obra { font-size: 0.8rem; line-height: 1.35; padding-top: 0.4rem; }
+.resultados-obra li { margin-bottom: 0.35rem; }
+.resultados-obra li a { display: block; color: #212529; text-decoration: none; padding: 0.2rem 0.3rem; border-radius: 3px; }
+.resultados-obra li a:hover { background-color: #f1f3f5; }
+.resultados-obra li a.ativo { background-color: #fff3c4; }
+.resultados-obra mark { padding: 0; background-color: #ffe066; }
+.pagina-resultado { color: #6c757d; font-size: 0.75rem; white-space: nowrap; }
