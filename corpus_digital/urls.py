@@ -5,5 +5,6 @@ app_name = 'corpus_digital'
 
 urlpatterns = [
     path('', views.home, name='corpus'),
+    path('busca/', views.busca, name='busca'),  # antes do slug, que também casaria com 'busca'
     path('<slug:slug>/', views.home, name='obra_detalhe'),
 ]

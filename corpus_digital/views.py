@@ -1,9 +1,17 @@
 import json
+import re
 
 from django.shortcuts import render, get_object_or_404
 from django.conf import settings
 from pathlib import Path
-from .models import Obra
+from django.core.paginator import Paginator
+from django.urls import reverse
+from django.utils.html import escape
+from django.utils.http import urlencode
+from django.utils.safestring import mark_safe
+
+from .busca import ExpressaoInvalida, expressao, expressao_js
+from .models import Obra, Trecho
 # Não precisamos mais de: lxml, Path, slugify, reverse (para a conversão de HTML)
 # Também não precisamos das funções converter_tei_para_html e substituir_tags_inadequadas aqui.
 
@@ -39,7 +47,18 @@ def home(request, slug=None):
     if obra_selecionada:
         credito_imagens = settings.OBRAS_COM_IMAGENS.get(Path(obra_selecionada.caminho_arquivo).stem)
 
+    # Vindo da busca: a expressão, para o JavaScript destacar o trecho.
+    consulta = request.GET.get('q', '').strip()
+    destaque = None
+    if obra_selecionada and consulta:
+        try:
+            destaque = expressao_js(consulta)
+        except ExpressaoInvalida:
+            pass
+
     context = {
+        'consulta': consulta if destaque else '',
+        'destaque': destaque,
         'obras': obras_list,                     # Obras da lista suspensa
         'obra_atual': obra_selecionada,          # A obra que está sendo visualizada (pode ser None)
         'credito_imagens': credito_imagens,
@@ -48,3 +67,92 @@ def home(request, slug=None):
     }
 
     return render(request, 'corpus_digital/home.html', context)
+
+
+TRECHOS_POR_PAGINA = 50
+LARGURA_DO_TRECHO = 320  # caracteres mostrados de um trecho longo
+NOMES_DOS_TIPOS = {
+    'note': 'nota', 'head': 'título', 'item': 'item de lista', 'entry': 'verbete',
+    'cell': 'tabela', 'l': 'verso', 'signed': 'assinatura',
+}
+
+
+def recorte(texto, posicoes):
+    """O trecho (ou a parte dele em volta da primeira ocorrência), com as ocorrências marcadas."""
+    ini, fim = 0, len(texto)
+    if fim > LARGURA_DO_TRECHO:
+        ini = max(0, posicoes[0][0] - LARGURA_DO_TRECHO // 3)
+        if ini:
+            ini = texto.rfind(' ', 0, ini) + 1
+        fim = texto.find(' ', ini + LARGURA_DO_TRECHO)
+        fim = len(texto) if fim < 0 else fim
+    partes, cursor = ['…' if ini else ''], ini
+    for a, b in posicoes:
+        a, b = max(a, ini), min(b, fim)
+        if a >= b:
+            continue
+        partes += [escape(texto[cursor:a]), '<mark>', escape(texto[a:b]), '</mark>']
+        cursor = b
+    partes += [escape(texto[cursor:fim]), '…' if fim < len(texto) else '']
+    return mark_safe(''.join(partes))
+
+
+def busca(request):
+    obras = list(Obra.objects.order_by('ordem', 'autor', 'titulo'))
+    consulta = request.GET.get('q', '').strip()
+    # Sem o formulário (um link com ?q=...), busca em todas as obras.
+    if 'f' in request.GET:
+        selecionadas = set(request.GET.getlist('obra'))
+    else:
+        selecionadas = {o.slug for o in obras}
+
+    context = {'obras': obras, 'consulta': consulta, 'selecionadas': selecionadas}
+    if not consulta:
+        return render(request, 'corpus_digital/busca.html', context)
+    try:
+        regex = re.compile(expressao(consulta))
+    except ExpressaoInvalida as erro:
+        context['erro'] = str(erro)
+        return render(request, 'corpus_digital/busca.html', context)
+    if not selecionadas:
+        context['erro'] = 'Selecione ao menos uma obra.'
+        return render(request, 'corpus_digital/busca.html', context)
+
+    linhas = (Trecho.objects
+              .filter(obra__slug__in=selecionadas, texto_busca__regex=regex.pattern)
+              .order_by('obra__ordem', 'obra__autor', 'obra__titulo', 'ordem')
+              .values_list('id', 'obra_id', 'texto_busca'))
+    encontrados, por_obra = [], {}
+    for ident, obra_id, texto_busca in linhas:
+        posicoes = [m.span() for m in regex.finditer(texto_busca)]
+        encontrados.append((ident, posicoes))
+        contagem = por_obra.setdefault(obra_id, [0, 0])
+        contagem[0] += 1
+        contagem[1] += len(posicoes)
+
+    pagina = Paginator(encontrados, TRECHOS_POR_PAGINA).get_page(request.GET.get('pagina'))
+    detalhes = Trecho.objects.select_related('obra').in_bulk([i for i, _ in pagina.object_list])
+    resultados = []
+    for ident, posicoes in pagina.object_list:
+        t = detalhes[ident]
+        endereco = reverse('corpus_digital:obra_detalhe', args=[t.obra.slug])
+        resultados.append({
+            'obra': t.obra,
+            'pagina': t.pagina,
+            'secao': t.secao,
+            'tipo': NOMES_DOS_TIPOS.get(t.tipo, ''),
+            'recorte': recorte(t.texto, posicoes),
+            'link': f"{endereco}?{urlencode({'q': consulta})}#{t.ancora}",
+        })
+
+    parametros = request.GET.copy()
+    parametros.pop('pagina', None)
+    context.update({
+        'pagina': pagina,
+        'resultados': resultados,
+        'parametros': parametros.urlencode(),
+        'total_trechos': len(encontrados),
+        'total_ocorrencias': sum(c[1] for c in por_obra.values()),
+        'resumo': [(o, *por_obra[o.id]) for o in obras if o.id in por_obra],
+    })
+    return render(request, 'corpus_digital/busca.html', context)

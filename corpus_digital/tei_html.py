@@ -154,15 +154,80 @@ def sumario(texto):
     return raiz
 
 
+# Elementos que formam um trecho da busca. Cada texto pertence ao trecho mais
+# interno que o contém: num <p> com <s>, o trecho é a frase; a nota é um trecho
+# à parte, fora do parágrafo em que está.
+UNIDADES = {
+    'p', 's', 'head', 'note', 'item', 'entry', 'cell', 'l',
+    'titlePart', 'byline', 'docAuthor', 'docImprint', 'docDate', 'docEdition',
+    'signed', 'salute', 'dateline', 'trailer', 'argument',
+}
+
+
+def trechos(texto, secoes):
+    """Lista os trechos do texto, na ordem, para o índice da busca.
+
+    Cada trecho é um dicionário com ancora, tipo, pagina, secao e texto. O trecho
+    sem xml:id recebe um id posicional (tr-1, tr-2...), que vai para o HTML.
+    Chamar antes de converter os <pb> e depois de sumario(), que dá id às <div>.
+    """
+    rotulos = {}
+
+    def guardar(nos):
+        for no in nos:
+            rotulos[no['id']] = no['rotulo']
+            guardar(no['filhos'])
+
+    guardar(secoes)
+
+    lista, pagina = [], ['']
+
+    def visitar(el, atual, secao):
+        n = nome(el)
+        if n == 'pb':
+            pagina[0] = el.get('n', '?')
+            # Página marcada no começo do trecho: o trecho é da página nova.
+            if atual is not None and not ''.join(atual['partes']).strip():
+                atual['pagina'] = pagina[0]
+        elif n == 'titlePage':
+            pagina[0] = 'folha de rosto'
+        elif n == 'div':
+            secao = el.get(XML_ID) or secao
+        if n in UNIDADES:
+            atual = {'el': el, 'tipo': n, 'pagina': pagina[0],
+                     'secao': rotulos.get(secao, ''), 'partes': []}
+            lista.append(atual)
+        if el.text and atual is not None:
+            atual['partes'].append(el.text)
+        for filho in el.iterchildren(etree.Element):
+            visitar(filho, atual, secao)
+            if filho.tail and atual is not None:
+                atual['partes'].append(filho.tail)
+
+    visitar(texto, None, None)
+
+    resultado = []
+    for item in lista:
+        conteudo = ' '.join(''.join(item.pop('partes')).split())
+        el = item.pop('el')
+        if not conteudo:
+            continue
+        if not el.get(XML_ID):
+            el.set(XML_ID, f'tr-{len(resultado) + 1}')
+        resultado.append({'ancora': el.get(XML_ID), 'texto': conteudo, **item})
+    return resultado
+
+
 def converter(caminho_xml, slugs_verbetes):
-    """Devolve o HTML da obra e o seu sumário (lista de seções aninhadas)."""
+    """Devolve o HTML da obra, o sumário (seções aninhadas) e os trechos da busca."""
     arvore = etree.parse(str(caminho_xml))
     etree.strip_tags(arvore, etree.Comment, etree.ProcessingInstruction)
     texto = arvore.find(f'.//{TEI}text')
     if texto is None:
-        return '<p>(Sem conteúdo na seção TEI text)</p>', []
+        return '<p>(Sem conteúdo na seção TEI text)</p>', [], []
 
     secoes = sumario(texto)
+    lista_trechos = trechos(texto, secoes)
 
     pags = [el for el in texto.iter(f'{TEI}pb', f'{TEI}titlePage')
             if nome(el) == 'pb' or el.get('facs')]
@@ -239,4 +304,4 @@ def converter(caminho_xml, slugs_verbetes):
     etree.cleanup_namespaces(texto)
     # Sem pretty_print, que poderia inserir espaços no texto.
     html = etree.tostring(texto, method='html', encoding='unicode', with_tail=False)
-    return html, secoes
+    return html, secoes, lista_trechos

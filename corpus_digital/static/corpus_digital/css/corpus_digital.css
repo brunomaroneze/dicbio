@@ -170,3 +170,11 @@ h5.tei-head, h6.tei-head { font-size: 1.05rem; }
 @media (min-width: 768px) {
     .sumario-obra { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 1rem; }
 }
+
+/* --- Busca --- */
+.busca-corpus { max-width: 960px; }
+.resultados-busca mark, .busca-ativa mark { padding: 0 0.1em; background-color: #fff3a3; }
+.resultado-link { color: #212529; text-decoration: none; display: block; }
+.resultado-link:hover .resultado-texto { text-decoration: underline; }
+.trecho-encontrado { background-color: #fffbe0; outline: 2px solid #f0d860; outline-offset: 2px; border-radius: 2px; }
+mark.ocorrencia-busca { padding: 0; background-color: #ffe066; }

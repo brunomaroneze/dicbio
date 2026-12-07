@@ -43,3 +43,25 @@ class Obra(models.Model):
                 num += 1
             self.slug = slug_candidato
         super().save(*args, **kwargs)
+
+class Trecho(models.Model):
+    """Trecho de uma obra (parágrafo, frase, nota, título...) no índice da busca.
+
+    Gerado por processar_obras_tei junto com o HTML: a âncora é o id do
+    elemento no HTML da obra.
+    """
+    obra = models.ForeignKey(Obra, on_delete=models.CASCADE, related_name='trechos')
+    ordem = models.PositiveIntegerField()
+    ancora = models.CharField(max_length=100)
+    tipo = models.CharField(max_length=30, help_text='Elemento TEI: p, s, note, head...')
+    pagina = models.CharField(max_length=50, blank=True)
+    secao = models.TextField(blank=True, help_text='Título da divisão em que o trecho está.')
+    texto = models.TextField()
+    texto_busca = models.TextField(
+        help_text='O texto em minúsculas e sem acentos, com o mesmo número de caracteres.')
+
+    class Meta:
+        ordering = ['obra', 'ordem']
+
+    def __str__(self):
+        return f'{self.obra.slug} {self.ancora}'

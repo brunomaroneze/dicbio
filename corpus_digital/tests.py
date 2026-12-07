@@ -60,3 +60,70 @@ class SumarioTests(SimpleTestCase):
         ids = [d.get('{http://www.w3.org/XML/1998/namespace}id')
                for d in texto.iter('{http://www.tei-c.org/ns/1.0}div')]
         self.assertEqual(ids[:3], ['sec-1', 'sec-1-1', 'sec-2'])
+
+
+class TrechosTests(SimpleTestCase):
+    def test_cada_texto_fica_no_trecho_mais_interno(self):
+        from lxml import etree
+        from corpus_digital.tei_html import sumario, trechos
+        texto = etree.fromstring(
+            '<text xmlns="http://www.tei-c.org/ns/1.0"><body>'
+            '<div type="chapter"><head>CAP. I</head>'
+            '<p xml:id="p_1"><s>Primeira <term>febre</term>.</s> <s>Segunda<note>Nota.</note> frase.</s></p>'
+            '<pb n="2"/><p>Outro <hi>paragrafo</hi>.</p>'
+            '<p><pb n="3"/>Começa na p. 3.</p>'
+            '</div></body></text>')
+        lista = trechos(texto, sumario(texto))
+        resumo = [(t['tipo'], t['texto'], t['pagina'], t['ancora']) for t in lista]
+        self.assertEqual(resumo, [
+            ('head', 'CAP. I', '', 'tr-1'),
+            ('s', 'Primeira febre.', '', 'tr-2'),
+            ('s', 'Segunda frase.', '', 'tr-3'),
+            ('note', 'Nota.', '', 'tr-4'),
+            ('p', 'Outro paragrafo.', '2', 'tr-5'),
+            ('p', 'Começa na p. 3.', '3', 'tr-6'),
+        ])
+        self.assertTrue(all(t['secao'] == 'CAP. I' for t in lista))
+        # O <p> só com frases não é trecho, e mantém o seu xml:id.
+        self.assertNotIn('p_1', [t['ancora'] for t in lista])
+
+
+class ExpressaoDeBuscaTests(SimpleTestCase):
+    def test_normalizar_mantem_o_comprimento(self):
+        from corpus_digital.busca import normalizar
+        for texto in ['Ação ÁGUA phýsica', 'İstanbul æ ß ª']:
+            self.assertEqual(len(normalizar(texto)), len(texto))
+        self.assertEqual(normalizar('Ação ÁGUA'), 'acao agua')
+
+    def test_expressoes(self):
+        import re
+        from corpus_digital.busca import ExpressaoInvalida, expressao, normalizar
+
+        def acha(consulta, texto):
+            return [m.group() for m in re.finditer(expressao(consulta), normalizar(texto))]
+
+        self.assertEqual(acha('Febre', 'a febre, febres e Fébre'), ['febre', 'febre'])
+        self.assertEqual(acha('febre amarella', 'da febre\n amarella; febre-amarella'),
+                         ['febre\n amarella', 'febre-amarella'])
+        self.assertEqual(acha('anatom*', 'anatomia anatomico anatom'), ['anatomia', 'anatomico', 'anatom'])
+        self.assertEqual(acha('*phis*', 'physica phisica metaphisica'), ['phisica', 'metaphisica'])
+        self.assertEqual(acha('hu?', 'hum hu huma'), ['hum'])
+        self.assertEqual(acha('a.c', 'abc a.c'), ['a.c'])  # pontuação é literal
+        for invalida in ['', '*', 'a', '"?*"']:
+            with self.assertRaises(ExpressaoInvalida):
+                expressao(invalida)
+
+
+class RecorteTests(SimpleTestCase):
+    def test_marca_e_escapa(self):
+        from corpus_digital.views import recorte
+        self.assertEqual(recorte('a <b> febre', [(6, 11)]), 'a &lt;b&gt; <mark>febre</mark>')
+
+    def test_trecho_longo_em_volta_da_ocorrencia(self):
+        from corpus_digital.views import LARGURA_DO_TRECHO, recorte
+        texto = 'palavra ' * 100 + 'febre ' + 'palavra ' * 100
+        inicio = texto.index('febre')
+        saida = recorte(texto, [(inicio, inicio + 5)])
+        self.assertTrue(saida.startswith('…palavra') and saida.endswith('…'))
+        self.assertIn('<mark>febre</mark>', saida)
+        self.assertLess(len(saida), LARGURA_DO_TRECHO + 40)

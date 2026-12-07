@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if consulta %}{{ consulta }} - {% endif %}Busca no córpus - {{ block.super }}{% endblock %}
+
+{% block extra_head_css %}
+<link rel="stylesheet" href="{% static 'css/_base.css' %}">
+<link rel="stylesheet" href="{% static 'css/_styles.css' %}">
+<link rel="stylesheet" href="{% static 'corpus_digital/css/corpus_digital.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="mt-4 busca-corpus">
+    <h2 class="h4">Busca no córpus</h2>
+
+    <form method="get" action="{% url 'corpus_digital:busca' %}" class="mb-4">
+        <input type="hidden" name="f" value="1">
+        <div class="input-group mb-2">
+            <input type="search" name="q" value="{{ consulta }}" class="form-control" required
+                placeholder="Palavra ou expressão" aria-label="Palavra ou expressão" autofocus>
+            <button class="btn btn-success" type="submit"><i class="bi bi-search"></i> Buscar</button>
+        </div>
+        <p class="small text-muted mb-2">
+            A busca não distingue maiúsculas nem acentos, e mantém a grafia original das obras
+            (<em>amarella</em>, não <em>amarela</em>).
+            Use <code>*</code> para qualquer sequência de letras e <code>?</code> para uma letra:
+            <code>anatom*</code>, <code>*phis*</code>, <code>hu?</code>. Várias palavras são buscadas como frase.
+        </p>
+        <fieldset>
+            <legend class="h6 mb-1">Obras
+                <button type="button" class="btn btn-link btn-sm p-0 ms-2" data-marcar="1">todas</button> ·
+                <button type="button" class="btn btn-link btn-sm p-0" data-marcar="0">nenhuma</button>
+            </legend>
+            <div class="row row-cols-1 row-cols-md-2 g-0">
+                {% for o in obras %}
+                <div class="col form-check">
+                    <input class="form-check-input" type="checkbox" name="obra" value="{{ o.slug }}"
+                        id="obra-{{ o.slug }}" {% if o.slug in selecionadas %}checked{% endif %}>
+                    <label class="form-check-label small" for="obra-{{ o.slug }}">
+                        {{ o.autor }} — <em>{{ o.titulo }}</em>{% if o.data_referencia %} ({{ o.data_referencia }}){% endif %}
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+        </fieldset>
+    </form>
+
+    {% if erro %}
+    <div class="alert alert-warning">{{ erro }}</div>
+    {% elif consulta %}
+        {% if total_trechos %}
+        <p class="mb-1"><strong>{{ total_ocorrencias }}</strong> ocorrência{{ total_ocorrencias|pluralize }}
+            em <strong>{{ total_trechos }}</strong> trecho{{ total_trechos|pluralize }}.</p>
+        <ul class="small text-muted list-unstyled mb-4">
+            {% for obra, trechos, ocorrencias in resumo %}
+            <li>{{ obra.autor }} — <em>{{ obra.titulo }}</em>: {{ ocorrencias }} ocorrência{{ ocorrencias|pluralize }}
+                em {{ trechos }} trecho{{ trechos|pluralize }}</li>
+            {% endfor %}
+        </ul>
+
+        <ol class="resultados-busca list-unstyled" start="{{ pagina.start_index }}">
+            {% for r in resultados %}
+            {% ifchanged r.obra.id %}
+            <li class="resultado-obra"><h3 class="h6 mt-4 mb-2 border-bottom pb-1">{{ r.obra.autor }} — <em>{{ r.obra.titulo }}</em></h3></li>
+            {% endifchanged %}
+            <li class="resultado mb-3">
+                <a href="{{ r.link }}" class="resultado-link">
+                    <span class="resultado-texto">{{ r.recorte }}</span>
+                </a>
+                <div class="small text-muted">
+                    {% if r.pagina %}{% if r.pagina == 'folha de rosto' %}folha de rosto{% else %}p. {{ r.pagina }}{% endif %}{% endif %}
+                    {% if r.secao %} · {{ r.secao|truncatechars:90 }}{% endif %}
+                    {% if r.tipo %} · {{ r.tipo }}{% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+
+        {% if pagina.has_other_pages %}
+        <nav aria-label="Páginas de resultados">
+            <ul class="pagination pagination-sm flex-wrap">
+                {% if pagina.has_previous %}
+                <li class="page-item"><a class="page-link" href="?{{ parametros }}&amp;pagina={{ pagina.previous_page_number }}">Anterior</a></li>
+                {% endif %}
+                {% for n in pagina.paginator.get_elided_page_range %}
+                {% if n == pagina.number %}
+                <li class="page-item active" aria-current="page"><span class="page-link">{{ n }}</span></li>
+                {% elif n == pagina.paginator.ELLIPSIS %}
+                <li class="page-item disabled"><span class="page-link">{{ n }}</span></li>
+                {% else %}
+                <li class="page-item"><a class="page-link" href="?{{ parametros }}&amp;pagina={{ n }}">{{ n }}</a></li>
+                {% endif %}
+                {% endfor %}
+                {% if pagina.has_next %}
+                <li class="page-item"><a class="page-link" href="?{{ parametros }}&amp;pagina={{ pagina.next_page_number }}">Próxima</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <p>Nenhum resultado para <strong>{{ consulta }}</strong> nas obras selecionadas.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'corpus_digital/js/corpus_busca.js' %}"></script>
+{% endblock %}

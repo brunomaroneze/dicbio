@@ -38,6 +38,15 @@
             <p><em>Nenhuma obra cadastrada.</em></p>
             {% endif %}
 
+            {% if consulta %}
+            <div class="busca-ativa small mb-3">
+                Busca: <mark>{{ consulta }}</mark><br>
+                <a id="voltar-busca" href="{% url 'corpus_digital:busca' %}?q={{ consulta|urlencode }}">← voltar aos resultados</a>
+            </div>
+            {% else %}
+            <p class="small mb-3"><a href="{% url 'corpus_digital:busca' %}"><i class="bi bi-search"></i> Buscar no córpus</a></p>
+            {% endif %}
+
             {% if secoes %}
             <h6 class="mb-1">Sumário</h6>
             <nav id="sumario-obra" class="sumario-obra" aria-label="Sumário da obra">
@@ -110,4 +119,8 @@
 {% block extra_scripts %}
 <script src="{% static 'corpus_digital/js/corpus_image_sync.js' %}"></script>
 <script src="{% static 'corpus_digital/js/corpus_sumario.js' %}"></script>
+{% if destaque %}
+{{ destaque|json_script:"expressao-busca" }}
+<script src="{% static 'corpus_digital/js/corpus_destaque.js' %}"></script>
+{% endif %}
 {% endblock %}

@@ -3,9 +3,10 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection
+from django.db import connection, transaction
 
-from corpus_digital.models import Obra
+from corpus_digital.busca import normalizar
+from corpus_digital.models import Obra, Trecho
 from corpus_digital.tei_html import converter
 from verbetes.models import Verbete
 
@@ -44,7 +45,7 @@ class Command(BaseCommand):
 
             # Também reprocessa as obras convertidas antes de haver o sumário.
             ja_processada = all((corpus_html_root / f'{obra.slug}{ext}').exists()
-                                for ext in ('.html', '.sumario.json'))
+                                for ext in ('.html', '.sumario.json')) and obra.trechos.exists()
 
             if ja_processada and not forcar:
                 self.stdout.write(self.style.NOTICE(f'  Ignorando {obra.titulo}.'))
@@ -62,13 +63,21 @@ class Command(BaseCommand):
                 continue
 
             try:
-                html_content, secoes = converter(caminho_xml, slugs_verbetes)
+                html_content, secoes, trechos = converter(caminho_xml, slugs_verbetes)
 
                 caminho_html = corpus_html_root / f'{obra.slug}.html'
                 caminho_html.write_text(html_content, encoding='utf-8')
                 # O sumário fica ao lado do HTML, pois os ids das seções são os dele.
                 (corpus_html_root / f'{obra.slug}.sumario.json').write_text(
                     json.dumps(secoes, ensure_ascii=False), encoding='utf-8')
+                # Índice da busca: as âncoras são os ids deste HTML.
+                with transaction.atomic():
+                    obra.trechos.all().delete()
+                    Trecho.objects.bulk_create(
+                        [Trecho(obra=obra, ordem=i, texto_busca=normalizar(t['texto']), **t)
+                         for i, t in enumerate(trechos)],
+                        batch_size=2000)
+                self.stdout.write(f'  {len(trechos)} trechos no índice da busca.')
 
                 self.stdout.write(self.style.SUCCESS(f'  Sucesso!'))
 
