@@ -53,3 +53,6 @@ revisao/_site.novo/
 
 # HTML das obras, gerado por processar_obras_tei
 corpus_digital/obras_html/
+
+# Léxico do VERO (LibreOffice), baixado por gerar_tabela_grafia
+data/grafia/vero/

@@ -49,7 +49,8 @@ for e in enderecos:
     r = c.get(e, secure=True)
     assert r.status_code == 200, f"{e}: {r.status_code}"
 for o in Obra.objects.all():
-    assert (settings.BASE_DIR / "corpus_digital/obras_html" / f"{o.slug}.html").exists(), o.slug
+    for ext in (".html", ".sumario.json"):
+        assert (settings.BASE_DIR / "corpus_digital/obras_html" / f"{o.slug}{ext}").exists(), o.slug + ext
 '
 
 ln -sfn "$VERSAO" "$BASE/atual.novo"
