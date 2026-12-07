@@ -103,12 +103,66 @@ def slug_do_termo(term):
     return slugify(term.get('lemma') or (term.text or '').strip())
 
 
+def texto_do_titulo(head):
+    """Texto do <head>, sem as notas e com os espaços normalizados."""
+    partes = []
+
+    def coletar(el):
+        if el.text:
+            partes.append(el.text)
+        for filho in el:
+            if nome(filho) != 'note':
+                coletar(filho)
+            if filho.tail:
+                partes.append(filho.tail)
+
+    coletar(head)
+    return ' '.join(''.join(partes).split())
+
+
+def rotulo_da_secao(div):
+    titulos = [t for t in (texto_do_titulo(h) for h in div.findall(f'{TEI}head')) if t]
+    if titulos:
+        return ' — '.join(titulos)
+    rotulo = (div.get('type') or 'seção').replace('_', ' ')
+    rotulo = rotulo[:1].upper() + rotulo[1:]
+    return f"{rotulo} {div.get('n')}" if div.get('n') else rotulo
+
+
+def sumario(texto):
+    """Árvore das <div> do texto, com o id de cada uma no HTML.
+
+    A <div> sem xml:id recebe um id posicional (sec-1, sec-1-2...), que só existe
+    no HTML: os XML não são alterados. Esse id muda se a estrutura do XML mudar.
+    """
+    def percorrer(el, nos, prefixo):
+        for filho in el.iterchildren(etree.Element):
+            if nome(filho) == 'div':
+                ident = filho.get(XML_ID)
+                numero = f'{prefixo}-{len(nos) + 1}'
+                if not ident:
+                    ident = 'sec' + numero
+                    filho.set(XML_ID, ident)
+                no = {'id': ident, 'rotulo': rotulo_da_secao(filho), 'filhos': []}
+                nos.append(no)
+                percorrer(filho, no['filhos'], numero)
+            elif nome(filho) not in ('note', 'head'):
+                percorrer(filho, nos, prefixo)
+
+    raiz = []
+    percorrer(texto, raiz, '')
+    return raiz
+
+
 def converter(caminho_xml, slugs_verbetes):
+    """Devolve o HTML da obra e o seu sumário (lista de seções aninhadas)."""
     arvore = etree.parse(str(caminho_xml))
     etree.strip_tags(arvore, etree.Comment, etree.ProcessingInstruction)
     texto = arvore.find(f'.//{TEI}text')
     if texto is None:
-        return '<p>(Sem conteúdo na seção TEI text)</p>'
+        return '<p>(Sem conteúdo na seção TEI text)</p>', []
+
+    secoes = sumario(texto)
 
     pags = [el for el in texto.iter(f'{TEI}pb', f'{TEI}titlePage')
             if nome(el) == 'pb' or el.get('facs')]
@@ -184,4 +238,5 @@ def converter(caminho_xml, slugs_verbetes):
             p.tag = 'div'
     etree.cleanup_namespaces(texto)
     # Sem pretty_print, que poderia inserir espaços no texto.
-    return etree.tostring(texto, method='html', encoding='unicode', with_tail=False)
+    html = etree.tostring(texto, method='html', encoding='unicode', with_tail=False)
+    return html, secoes

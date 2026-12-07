@@ -34,3 +34,29 @@ class ExtrairTermosTests(SimpleTestCase):
         self.assertEqual(linhas[0]['Headword'], 'icterice grave')
         self.assertIn('[[b]]icterice\n\tgrave[[/b]]', linhas[0]['sentence'])
         self.assertEqual(linhas[1]['Headword'], 'febre de Sião')
+
+
+class SumarioTests(SimpleTestCase):
+    def secoes(self, corpo):
+        from lxml import etree
+        from corpus_digital.tei_html import TEI, sumario
+        texto = etree.fromstring(f'<text xmlns="http://www.tei-c.org/ns/1.0"><body>{corpo}</body></text>')
+        return sumario(texto), texto
+
+    def test_arvore_rotulos_e_ids(self):
+        secoes, texto = self.secoes(
+            '<div type="chapter" n="1"><head>CAPITULO I.</head><head>Do clima<note>nota</note></head>'
+            '<p>texto</p><div type="sub"><pb n="2"/><head>§ 1</head></div></div>'
+            '<div type="carta_dedicatoria"><p>x</p><note><div><head>não entra</head></div></note></div>'
+            '<div xml:id="d_9" type="item" n="3"/>'
+        )
+        self.assertEqual(secoes, [
+            {'id': 'sec-1', 'rotulo': 'CAPITULO I. — Do clima', 'filhos': [
+                {'id': 'sec-1-1', 'rotulo': '§ 1', 'filhos': []}]},
+            {'id': 'sec-2', 'rotulo': 'Carta dedicatoria', 'filhos': []},
+            {'id': 'd_9', 'rotulo': 'Item 3', 'filhos': []},
+        ])
+        # O id gerado vai para o HTML junto com a <div>.
+        ids = [d.get('{http://www.w3.org/XML/1998/namespace}id')
+               for d in texto.iter('{http://www.tei-c.org/ns/1.0}div')]
+        self.assertEqual(ids[:3], ['sec-1', 'sec-1-1', 'sec-2'])

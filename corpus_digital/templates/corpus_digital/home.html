@@ -12,25 +12,37 @@
 
 {% endblock %}
 
+{% block main_class %}container corpus-main{% endblock %}
+
 {% block content %}
 <div class="container-fluid mt-4"> {# Use container-fluid para ocupar mais largura se desejar #}
-    <div class="row">
+    <div class="row corpus-layout">
         <!-- Coluna da Lista de Obras -->
         <aside class="col-lg-2 col-md-3 border-end vh-100 corpus-sidebar">
-            <h5>Obras</h5>
+            <label for="seletor-obra" class="form-label h6 mb-1">Obra</label>
             {% if obras %}
-            <ul class="list-unstyled">
+            <select id="seletor-obra" class="form-select form-select-sm mb-3">
+                {% if not obra_atual %}<option value="" selected disabled>Selecione uma obra…</option>{% endif %}
                 {% for o in obras %}
-                <li>
-                    <a href="{% url 'corpus_digital:obra_detalhe' o.slug %}"
-                        class="text-decoration-none {% if obra_atual and o.slug == obra_atual.slug %}fw-bold text-primary{% else %}text-dark{% endif %}">
-                        <small>{{ o.autor }} — {{ o.titulo }}</small>
-                    </a>
-                </li>
+                <option value="{% url 'corpus_digital:obra_detalhe' o.slug %}"{% if obra_atual and o.slug == obra_atual.slug %} selected{% endif %}>{{ o.autor }} — {{ o.titulo }}</option>
                 {% endfor %}
-            </ul>
+            </select>
+            <noscript>
+                <ul class="list-unstyled small">
+                    {% for o in obras %}
+                    <li><a href="{% url 'corpus_digital:obra_detalhe' o.slug %}">{{ o.autor }} — {{ o.titulo }}</a></li>
+                    {% endfor %}
+                </ul>
+            </noscript>
             {% else %}
             <p><em>Nenhuma obra cadastrada.</em></p>
+            {% endif %}
+
+            {% if secoes %}
+            <h6 class="mb-1">Sumário</h6>
+            <nav id="sumario-obra" class="sumario-obra" aria-label="Sumário da obra">
+                {% include 'corpus_digital/_sumario.html' with nos=secoes %}
+            </nav>
             {% endif %}
         </aside>
 
@@ -97,4 +109,5 @@
 
 {% block extra_scripts %}
 <script src="{% static 'corpus_digital/js/corpus_image_sync.js' %}"></script>
+<script src="{% static 'corpus_digital/js/corpus_sumario.js' %}"></script>
 {% endblock %}

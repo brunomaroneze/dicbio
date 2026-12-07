@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from django.conf import settings
@@ -41,8 +42,9 @@ class Command(BaseCommand):
             connection.close_if_unusable_or_obsolete()
             self.stdout.write(f'Processando: {obra.titulo}')
 
-            html_ja_em_arquivo = (corpus_html_root / f'{obra.slug}.html').exists()
-            ja_processada = html_ja_em_arquivo
+            # Também reprocessa as obras convertidas antes de haver o sumário.
+            ja_processada = all((corpus_html_root / f'{obra.slug}{ext}').exists()
+                                for ext in ('.html', '.sumario.json'))
 
             if ja_processada and not forcar:
                 self.stdout.write(self.style.NOTICE(f'  Ignorando {obra.titulo}.'))
@@ -60,10 +62,13 @@ class Command(BaseCommand):
                 continue
 
             try:
-                html_content = converter(caminho_xml, slugs_verbetes)
+                html_content, secoes = converter(caminho_xml, slugs_verbetes)
 
                 caminho_html = corpus_html_root / f'{obra.slug}.html'
                 caminho_html.write_text(html_content, encoding='utf-8')
+                # O sumário fica ao lado do HTML, pois os ids das seções são os dele.
+                (corpus_html_root / f'{obra.slug}.sumario.json').write_text(
+                    json.dumps(secoes, ensure_ascii=False), encoding='utf-8')
 
                 self.stdout.write(self.style.SUCCESS(f'  Sucesso!'))
 
