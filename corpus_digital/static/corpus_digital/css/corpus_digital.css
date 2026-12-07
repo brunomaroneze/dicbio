@@ -40,6 +40,11 @@
         height: 90vh; /* Ex: 90% da altura da viewport */
         overflow-y: auto;
         margin-bottom: 0; /* Remover a margem que adicionamos para mobile */
+        max-height: none; /* desfaz o limite de 40vh do celular */
+        /* A obra fica no alto; só o sumário rola. */
+        display: flex;
+        flex-direction: column;
+        overflow-y: hidden;
     }
 
     #imagem-pagina-container {
@@ -123,3 +128,69 @@ h5.tei-head, h6.tei-head { font-size: 1.05rem; }
 .tei-signed, .tei-closer { text-align: right; margin-bottom: 1rem; }
 .tei-trailer, .title-page-content { text-align: center; }
 .tei-byline, .tei-titlePart, .tei-docImprint, .tei-salute, .tei-trailer { margin-bottom: 0.75rem; }
+
+/* --- Sumário da obra (árvore das divisões) --- */
+.sumario-obra { font-size: 0.8rem; line-height: 1.3; }
+.sumario-obra ul { list-style: none; margin: 0; padding-left: 0; }
+.sumario-obra ul ul { padding-left: 0.6rem; border-left: 1px solid #dee2e6; margin-left: 0.35rem; }
+.sumario-obra li { margin: 0.15rem 0; }
+.sumario-obra summary { display: flex; list-style: none; cursor: pointer; }
+.sumario-obra summary::-webkit-details-marker { display: none; }
+.sumario-obra summary::before { content: '▸'; flex: 0 0 0.9rem; color: #6c757d; }
+.sumario-obra details[open] > summary::before { content: '▾'; }
+.sumario-obra li > a { margin-left: 0.9rem; }  /* alinhado com os que têm triângulo */
+.sumario-obra a {
+    flex: 1;
+    color: #212529;
+    text-decoration: none;
+    padding: 0 0.2rem;
+    border-radius: 3px;
+    /* Títulos longos: no máximo duas linhas; o texto inteiro aparece ao passar o mouse. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+.sumario-obra a:hover { text-decoration: underline; }
+.sumario-obra a.secao-ativa { background-color: #0d6efd; color: #fff; }
+
+/* --- Telas largas: a sobra vai para a barra lateral --- */
+/* O <main> do site tem no máximo 1320 px. Aqui ele pode chegar a 1520 px, e o texto
+   (648 px) e a imagem (432 px) mantêm as larguras que têm nos 1320 px. */
+@media (min-width: 1400px) {
+    main.corpus-main { max-width: 1520px; }
+    .row.corpus-layout {
+        display: grid;
+        grid-template-columns: minmax(216px, 1fr) 648px 432px;
+    }
+    .row.corpus-layout > * { width: auto; }
+}
+
+@media (min-width: 768px) {
+    .painel-lateral { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 1rem; }
+}
+
+/* --- Busca --- */
+.busca-corpus { max-width: 960px; }
+.resultados-busca mark { padding: 0 0.1em; background-color: #fff3a3; }
+.resultado-link { color: #212529; text-decoration: none; display: block; }
+.resultado-link:hover .resultado-texto { text-decoration: underline; }
+.trecho-encontrado { background-color: #fffbe0; outline: 2px solid #f0d860; outline-offset: 2px; border-radius: 2px; }
+mark.ocorrencia-busca { padding: 0; background-color: #ffe066; }
+
+/* --- Busca na obra (barra lateral) --- */
+.painel-lateral[hidden] { display: none !important; }
+.abas-laterais { display: flex; gap: 0.25rem; border-bottom: 1px solid #dee2e6; }
+.abas-laterais button {
+    border: 0; background: none; padding: 0.2rem 0.5rem; font-size: 0.9rem; font-weight: 500;
+    color: #6c757d; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.abas-laterais button[aria-selected="true"] { color: #212529; border-bottom-color: #198754; }
+.resultados-obra { font-size: 0.8rem; line-height: 1.35; padding-top: 0.4rem; }
+.resultados-obra li { margin-bottom: 0.35rem; }
+.resultados-obra li a { display: block; color: #212529; text-decoration: none; padding: 0.2rem 0.3rem; border-radius: 3px; }
+.resultados-obra li a:hover { background-color: #f1f3f5; }
+.resultados-obra li a.ativo { background-color: #fff3c4; }
+.resultados-obra mark { padding: 0; background-color: #ffe066; }
+.pagina-resultado { color: #6c757d; font-size: 0.75rem; white-space: nowrap; }
