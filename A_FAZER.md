@@ -10,3 +10,6 @@
 - [ ] Novaes: completar os 205 verbetes provisórios (ocultos).
 - [ ] Carvalho: conferir o relatório `carvalhoavisotranskribus/scripts/relatorios/hifen_palavras_raras.txt` (em `corpus_digital/obras`, fora do Git).
 - [ ] Brotero 2: conferir os 26 relatórios de `brotero2transkribus/revisao/` (em `corpus_digital/obras`, fora do Git).
+- [ ] Grafia: conferir `data/grafia/formas.csv` (preencher `conferida` nas linhas revistas, a começar pelas `regras: …` mais frequentes). A forma atual pode ter mais de uma palavra (aindaque → ainda que).
+- [ ] Línguas: conferir `relatorios/linguas_nao_marcadas.csv` (gerado por `scripts/listar_linguas_nao_marcadas.py`; as frases vêm primeiro). Frases e termos latinos isolados → `<foreign xml:lang="la">` (francês: `fr`; grego: `grc`); nomes científicos de plantas e animais → `<name type="taxon">`; o `<form xml:lang="la">` dos verbetes de Brotero e Vandelli fica como está.
+- [ ] Frases: conferir os `<s>` marcados automaticamente por `scripts/marcar_sentencas.py` (ainda sem `xml:id`) e depois numerá-los, continuando a numeração dos `<s>` que já existiam.

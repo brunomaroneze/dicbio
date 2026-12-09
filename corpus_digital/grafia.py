@@ -209,16 +209,30 @@ def gravar_tabela(linhas, caminho=None):
 
 @lru_cache(maxsize=1)
 def _formas_antigas(caminho, _versao):
-    antigas = {}
+    """({palavra atual: {formas antigas}}, {(palavras atuais,): {formas antigas}}):
+    a forma atual de várias palavras (aindaque > ainda que) vai para o segundo."""
+    simples, compostas = {}, {}
     for linha in ler_tabela(Path(caminho)):
-        atual = normalizar(linha['atual'].strip())
-        if atual and ' ' not in atual and atual != linha['forma']:
-            antigas.setdefault(atual, set()).add(linha['forma'])
-    return antigas
+        palavras = tuple(normalizar(linha['atual']).split())
+        if len(palavras) == 1 and palavras[0] != linha['forma']:
+            simples.setdefault(palavras[0], set()).add(linha['forma'])
+        elif len(palavras) > 1:
+            compostas.setdefault(palavras, set()).add(linha['forma'])
+    return simples, compostas
+
+
+def _tabela_lida():
+    caminho = caminho_da_tabela()
+    versao = caminho.stat().st_mtime_ns if caminho.exists() else 0
+    return _formas_antigas(str(caminho), versao)
 
 
 def formas_antigas():
     """{forma atual (sem acentos): {formas antigas}}; relida quando o arquivo muda."""
-    caminho = caminho_da_tabela()
-    versao = caminho.stat().st_mtime_ns if caminho.exists() else 0
-    return _formas_antigas(str(caminho), versao)
+    return _tabela_lida()[0]
+
+
+def formas_antigas_de_expressoes():
+    """{(palavras atuais, sem acentos): {formas antigas}}, para as formas antigas que
+    hoje se escrevem em mais de uma palavra (aindaque > ainda que)."""
+    return _tabela_lida()[1]

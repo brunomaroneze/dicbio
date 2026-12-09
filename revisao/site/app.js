@@ -189,10 +189,12 @@ $('img').ondragstart = () => false;
 window.addEventListener('pointermove', e => { if (arr) $('moldura').scrollTo(arr[2] + arr[0] - e.clientX, arr[3] + arr[1] - e.clientY); });
 window.addEventListener('pointerup', () => arr = null);
 window.addEventListener('resize', () => document.querySelectorAll('#texto textarea').forEach(altura));
-for (const c of 'ãõẽĩũâêôàèìòùáéíóúçñæœ&§†℞℥ʒ℈') {
+// Com Shift, as letras saem em maiúscula; Æ e Œ têm botão próprio, por serem frequentes.
+for (const c of 'ãõẽĩũâêôàèìòùáéíóúçñæÆœŒ&§†℞℥ʒ℈') {
   const b = document.createElement('button'); b.textContent = c;
+  if (c.toUpperCase() !== c) b.title = `Shift + clique: ${c.toUpperCase()}`;
   b.onmousedown = e => e.preventDefault();
-  b.onclick = () => { if (ultimo?.isConnected) { ultimo.focus(); ultimo.setRangeText(c, ultimo.selectionStart, ultimo.selectionEnd, 'end'); ultimo.dispatchEvent(new Event('input')); } };
+  b.onclick = e => { const t = e.shiftKey ? c.toUpperCase() : c; if (ultimo?.isConnected) { ultimo.focus(); ultimo.setRangeText(t, ultimo.selectionStart, ultimo.selectionEnd, 'end'); ultimo.dispatchEvent(new Event('input')); } };
   $('teclas').append(b);
 }
 (async () => {
