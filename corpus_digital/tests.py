@@ -202,6 +202,25 @@ class GrafiaTests(SimpleTestCase):
                 self.assertEqual(acha('febre amarela', True), ['febre amarella', 'febre amarela'])
                 self.assertEqual(acha('amarel?', True), ['amarella', 'amarela', 'amarello'])
 
+    def test_forma_atual_de_varias_palavras(self):
+        import re
+        from corpus_digital.busca import expressao, normalizar
+        from corpus_digital.grafia import formas_antigas, gravar_tabela
+        with TemporaryDirectory() as pasta:
+            tabela = Path(pasta) / 'formas.csv'
+            gravar_tabela([
+                {'forma': 'aindaque', 'atual': 'ainda que', 'frequencia': 3, 'metodo': 'manual', 'conferida': 'x'},
+                {'forma': 'huma', 'atual': 'uma', 'frequencia': 9, 'metodo': 'exceção', 'conferida': ''},
+            ], tabela)
+            texto = normalizar('Aindaque huma, ainda que uma; ainda assim, e que.')
+            with override_settings(GRAFIA_TABELA=tabela):
+                acha = lambda q, atual: re.findall(expressao(q, atual), texto)
+                self.assertNotIn('ainda', formas_antigas())
+                self.assertEqual(acha('ainda que', True), ['aindaque', 'ainda que'])
+                self.assertEqual(acha('ainda que uma', True), ['aindaque huma', 'ainda que uma'])
+                self.assertEqual(acha('ainda que', False), ['ainda que'])
+                self.assertEqual(acha('ainda', True), ['ainda', 'ainda'])
+
 
 class TabelaDeGrafiaTests(TestCase):
     def test_linhas_conferidas_sao_mantidas(self):
