@@ -177,8 +177,10 @@ document.addEventListener('DOMContentLoaded', function () {
             initialMarker = document.getElementById(targetId);
         }
         
-        // Se não achou marcador pela âncora, pega o primeiro marcador com imagem, ou apenas o primeiro marcador
-        if (!initialMarker || !marcadores.includes(initialMarker)) {
+        // A âncora pode ser de uma seção ou de um trecho da busca: aí a página
+        // ativa sai da rolagem até ela, e não se rola até um marcador.
+        const ancoraDePagina = !!initialMarker && marcadores.includes(initialMarker);
+        if (!ancoraDePagina) {
             initialMarker = marcadores.find(m => m.dataset.facs) || marcadores[0];
         }
 
@@ -186,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function () {
             updateActivePage(initialMarker);
             // Se a página foi carregada com âncora, o navegador já tenta rolar.
             // Vamos dar um empurrãozinho para garantir a posição correta.
-            if (initialHash) {
+            if (ancoraDePagina) {
                 setTimeout(() => scrollToMarker(initialMarker), 100);
             }
         } else {

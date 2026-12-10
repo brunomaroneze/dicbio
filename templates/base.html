@@ -109,7 +109,7 @@
     <!-- FIM DA SEÇÃO DE MENSAGENS -->
 
     <!-- Conteúdo principal -->
-    <main class="container mb-5">
+    <main class="{% block main_class %}container{% endblock %} mb-5">
         {% block content %}
         <!-- Conteúdo específico de cada página -->
         {% endblock %}

@@ -1,0 +1,15 @@
+{# Um nível do sumário; chama a si mesmo para as subdivisões. #}
+<ul>
+    {% for no in nos %}
+    <li>
+        {% if no.filhos %}
+        <details>
+            <summary><a href="#{{ no.id }}" title="{{ no.rotulo }}">{{ no.rotulo }}</a></summary>
+            {% include 'corpus_digital/_sumario.html' with nos=no.filhos %}
+        </details>
+        {% else %}
+        <a href="#{{ no.id }}" title="{{ no.rotulo }}">{{ no.rotulo }}</a>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>

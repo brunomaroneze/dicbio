@@ -12,25 +12,71 @@
 
 {% endblock %}
 
+{% block main_class %}container corpus-main{% endblock %}
+
 {% block content %}
 <div class="container-fluid mt-4"> {# Use container-fluid para ocupar mais largura se desejar #}
-    <div class="row">
+    <div class="row corpus-layout">
         <!-- Coluna da Lista de Obras -->
         <aside class="col-lg-2 col-md-3 border-end vh-100 corpus-sidebar">
-            <h5>Obras</h5>
+            <label for="seletor-obra" class="form-label h6 mb-1">Obra</label>
             {% if obras %}
-            <ul class="list-unstyled">
+            <select id="seletor-obra" class="form-select form-select-sm mb-3">
+                {% if not obra_atual %}<option value="" selected disabled>Selecione uma obra…</option>{% endif %}
                 {% for o in obras %}
-                <li>
-                    <a href="{% url 'corpus_digital:obra_detalhe' o.slug %}"
-                        class="text-decoration-none {% if obra_atual and o.slug == obra_atual.slug %}fw-bold text-primary{% else %}text-dark{% endif %}">
-                        <small>{{ o.autor }} — {{ o.titulo }}</small>
-                    </a>
-                </li>
+                <option value="{% url 'corpus_digital:obra_detalhe' o.slug %}"{% if obra_atual and o.slug == obra_atual.slug %} selected{% endif %}>{{ o.autor }} — {{ o.titulo }}</option>
                 {% endfor %}
-            </ul>
+            </select>
+            <noscript>
+                <ul class="list-unstyled small">
+                    {% for o in obras %}
+                    <li><a href="{% url 'corpus_digital:obra_detalhe' o.slug %}">{{ o.autor }} — {{ o.titulo }}</a></li>
+                    {% endfor %}
+                </ul>
+            </noscript>
             {% else %}
             <p><em>Nenhuma obra cadastrada.</em></p>
+            {% endif %}
+
+            {% if obra_atual %}
+            {# Sem JavaScript, o formulário leva à página de busca, só com esta obra. #}
+            <form id="form-busca-obra" class="mb-1" role="search" method="get"
+                action="{% url 'corpus_digital:busca' %}"
+                data-endereco="{% url 'corpus_digital:busca_obra' obra_atual.slug %}">
+                <input type="hidden" name="f" value="1">
+                <input type="hidden" name="obra" value="{{ obra_atual.slug }}">
+                <div class="input-group input-group-sm">
+                    <input type="search" name="q" value="{{ consulta }}" class="form-control"
+                        placeholder="Buscar nesta obra" aria-label="Buscar nesta obra" required>
+                    <button class="btn btn-outline-success" type="submit" aria-label="Buscar"><i class="bi bi-search"></i></button>
+                </div>
+                <div class="form-check small mt-1 mb-0">
+                    <input class="form-check-input" type="checkbox" name="atual" value="1" id="busca-obra-atual" {% if atual %}checked{% endif %}>
+                    <label class="form-check-label" for="busca-obra-atual"
+                        title="Digite na grafia atual: amarela acha também amarella">Incluir grafias antigas</label>
+                </div>
+            </form>
+            {% endif %}
+            <p class="small mb-3">
+                <a id="link-busca-corpus" href="{% url 'corpus_digital:busca' %}{% if consulta %}?q={{ consulta|urlencode }}{% if atual %}&amp;atual=1{% endif %}{% endif %}">Buscar em várias obras</a>
+            </p>
+
+            <div id="abas-laterais" class="abas-laterais mb-1" role="tablist" hidden>
+                <button type="button" role="tab" data-painel="sumario-obra" aria-selected="false">Sumário</button>
+                <button type="button" role="tab" data-painel="resultados-obra" aria-selected="true">Resultados</button>
+            </div>
+            {% if secoes %}
+            <h6 id="titulo-sumario" class="mb-1">Sumário</h6>
+            <nav id="sumario-obra" class="sumario-obra painel-lateral" aria-label="Sumário da obra">
+                {% include 'corpus_digital/_sumario.html' with nos=secoes %}
+            </nav>
+            {% endif %}
+            {% if obra_atual %}
+            <div id="resultados-obra" class="resultados-obra painel-lateral" aria-live="polite" hidden>
+                {% if consulta %}<p class="small mb-1"><a id="voltar-busca" href="{% url 'corpus_digital:busca' %}?q={{ consulta|urlencode }}{% if atual %}&amp;atual=1{% endif %}" hidden>← voltar aos resultados de todas as obras</a></p>{% endif %}
+                <p class="resumo-busca small text-muted mb-2"></p>
+                <ol class="list-unstyled mb-2"></ol>
+            </div>
             {% endif %}
         </aside>
 
@@ -97,4 +143,8 @@
 
 {% block extra_scripts %}
 <script src="{% static 'corpus_digital/js/corpus_image_sync.js' %}"></script>
+<script src="{% static 'corpus_digital/js/corpus_sumario.js' %}"></script>
+{{ destaque|json_script:"expressao-busca" }}
+<script src="{% static 'corpus_digital/js/corpus_destaque.js' %}"></script>
+<script src="{% static 'corpus_digital/js/corpus_busca_obra.js' %}"></script>
 {% endblock %}
