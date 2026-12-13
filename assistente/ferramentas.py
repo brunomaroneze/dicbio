@@ -6,6 +6,7 @@ resposta citar a fonte. Os verbetes provisórios (gerados automaticamente e aind
 não publicados) ficam de fora, mesmo que estejam no banco local.
 """
 import html
+import math
 import re
 from urllib.parse import urlencode
 
@@ -137,40 +138,92 @@ def _recorte(texto, inicio, fim):
     return ('…' if a else '') + ' '.join(texto[a:b].split()) + ('…' if b < len(texto) else '')
 
 
+# Palavras que não ajudam a achar trechos (e aparecem em quase todos).
+PALAVRAS_VAZIAS = set(normalizar("""a ao aos as à às com como da das de do dos e é em entre
+    era essa esse esta este eu foi há isso la lhe mais mas me na nas no nos o os ou para
+    pela pelas pelo pelos por qual quais que quando se sem ser seu sua são também um uma
+    uns umas he hum huma saõ naõ""").split())
+
+K1, B = 1.2, 0.75  # parâmetros usuais do BM25
+
+
+def _unidades(consulta):
+    """Expressões entre aspas e palavras soltas (sem as palavras vazias)."""
+    frases = re.findall(r'["“”]([^"“”]+)["“”]', consulta)
+    resto = re.sub(r'["“”][^"“”]+["“”]', ' ', consulta)
+    palavras = [p for p in re.findall(r'[\w*?]+', resto) if normalizar(p) not in PALAVRAS_VAZIAS]
+    return list(dict.fromkeys(frases + palavras))
+
+
 def buscar_no_corpus(consulta, obra=None, grafia_atual=True):
-    """Trechos do córpus com a expressão (as regras da busca do site: * e ?, frase
-    entre aspas). Com grafia_atual, acha também as grafias antigas da palavra."""
+    """Trechos do córpus com as palavras da consulta, os mais relevantes primeiro (BM25):
+    contam mais os trechos com mais palavras da consulta e com as palavras mais raras.
+    Expressão entre aspas vale como uma unidade; * e ? como na busca do site. Com
+    grafia_atual, cada palavra acha também as suas grafias antigas."""
+    unidades = _unidades(consulta)
+    if not unidades:
+        return {'erro': 'Dê ao menos uma palavra significativa.'}
     try:
-        padrao = re.compile(expressao(consulta, grafia_atual))
+        padroes = {u: re.compile(expressao(u, grafia_atual)) for u in unidades}
     except ExpressaoInvalida as erro:
         return {'erro': str(erro)}
-    trechos = Trecho.objects.select_related('obra').filter(texto_busca__regex=padrao.pattern)
+
+    trechos = Trecho.objects.all()
     if obra:
         trechos = trechos.filter(Q(obra__slug=obra) | Q(obra__autor__icontains=obra)
                                  | Q(obra__titulo__icontains=obra))
-    trechos = trechos.order_by('obra__ordem', 'obra__autor', 'obra__titulo', 'ordem')
-    total = trechos.count()
+    total_de_trechos = trechos.count()
+    filtro = Q()
+    for padrao in padroes.values():
+        filtro |= Q(texto_busca__regex=padrao.pattern)
+    linhas = list(trechos.filter(filtro).values_list('id', 'texto_busca'))
+    if not linhas:
+        return {'total_de_trechos': 0, 'trechos': [],
+                'aviso': 'Nada encontrado. Tente sinônimos, menos palavras ou um radical com * (ex.: febr*).'}
+
+    # Contagem de cada unidade em cada trecho; df = em quantos trechos ela aparece.
+    contagens = {ident: {u: len(p.findall(texto)) for u, p in padroes.items()}
+                 for ident, texto in linhas}
+    tamanhos = {ident: len(texto.split()) for ident, texto in linhas}
+    medio = sum(tamanhos.values()) / len(tamanhos)
+    df = {u: sum(1 for c in contagens.values() if c[u]) for u in unidades}
+    idf = {u: math.log(1 + (total_de_trechos - df[u] + .5) / (df[u] + .5)) for u in unidades}
+
+    def pontos(ident):
+        norma = K1 * (1 - B + B * tamanhos[ident] / medio)
+        return sum(idf[u] * tf * (K1 + 1) / (tf + norma)
+                   for u, tf in contagens[ident].items() if tf)
+
+    ordem = sorted(contagens, key=pontos, reverse=True)
+    detalhes = Trecho.objects.select_related('obra').in_bulk(ordem[:MAXIMO_DE_TRECHOS])
     por_obra = {}
+    for t in Trecho.objects.filter(id__in=contagens).values_list('obra__titulo', flat=True):
+        por_obra[t] = por_obra.get(t, 0) + 1
+
+    parametros = {'q': consulta, 'atual': '1'} if grafia_atual else {'q': consulta}
     resultados = []
-    for t in trechos:
-        por_obra[t.obra.titulo] = por_obra.get(t.obra.titulo, 0) + 1
-        if len(resultados) >= MAXIMO_DE_TRECHOS:
-            continue
-        achado = padrao.search(t.texto_busca)
-        parametros = {'q': consulta, 'atual': '1'} if grafia_atual else {'q': consulta}
+    for ident in ordem[:MAXIMO_DE_TRECHOS]:
+        t = detalhes[ident]
+        achados = [(u, p.search(t.texto_busca)) for u, p in padroes.items()]
+        achados = [(u, m) for u, m in achados if m]
+        primeiro = min((m for _, m in achados), key=lambda m: m.start())
         resultados.append({
             'obra': t.obra.titulo,
             'autor': t.obra.autor,
             'pagina': t.pagina,
             'secao': t.secao,
-            'forma_encontrada': t.texto[achado.start():achado.end()],
-            'texto': _recorte(t.texto, *achado.span()),
+            'palavras_encontradas': {u: t.texto[m.start():m.end()] for u, m in achados},
+            'texto': _recorte(t.texto, *primeiro.span()),
             'endereco': (reverse('corpus_digital:obra_detalhe', args=[t.obra.slug])
                          + f'?{urlencode(parametros)}#{t.ancora}'),
         })
-    return {'total_de_trechos': total, 'trechos_por_obra': por_obra, 'trechos': resultados,
-            'aviso': (f'Mostrando só os {MAXIMO_DE_TRECHOS} primeiros trechos; '
-                      'para ver outros, restrinja a uma obra.' if total > MAXIMO_DE_TRECHOS else '')}
+    return {'palavras_buscadas': unidades,
+            'trechos_por_palavra': df,
+            'total_de_trechos': len(linhas),
+            'trechos_por_obra': por_obra,
+            'trechos': resultados,
+            'aviso': (f'Mostrando os {MAXIMO_DE_TRECHOS} trechos mais relevantes de {len(linhas)}.'
+                      if len(linhas) > MAXIMO_DE_TRECHOS else '')}
 
 
 FERRAMENTAS = {
@@ -209,12 +262,15 @@ ESQUEMAS = [
         'parameters': {'type': 'object', 'properties': {}}}},
     {'type': 'function', 'function': {
         'name': 'buscar_no_corpus',
-        'description': ('Busca uma palavra ou expressão no texto das obras do córpus e devolve trechos '
-                        'com obra e página. Não distingue maiúsculas nem acentos; * vale qualquer '
-                        'sequência de letras (anatom*). Com grafia_atual (padrão), a busca por '
-                        '"fisiologia" acha também "physiologia".'),
+        'description': ('Busca palavras no texto das obras do córpus e devolve os trechos mais '
+                        'relevantes (com mais palavras da consulta e as mais raras), com obra e '
+                        'página. Para um tema, dê várias palavras-chave (ex.: tratamento febre '
+                        'amarela sangria); expressão exata vai entre aspas ("febre amarela"). '
+                        'Não distingue maiúsculas nem acentos; * vale qualquer sequência de '
+                        'letras (febr*). Com grafia_atual (padrão), "fisiologia" acha também '
+                        '"physiologia".'),
         'parameters': {'type': 'object', 'properties': {
-            'consulta': {'type': 'string', 'description': 'Palavra ou expressão; prefira poucas palavras.'},
+            'consulta': {'type': 'string', 'description': 'Palavras-chave e/ou expressões entre aspas.'},
             'obra': {'type': 'string', 'description': 'Opcional: identificador da obra, autor ou parte do título.'},
             'grafia_atual': {'type': 'boolean'},
         }, 'required': ['consulta']}}},

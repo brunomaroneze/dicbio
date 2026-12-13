@@ -9,6 +9,38 @@ import codecs
 from django.core.management.base import BaseCommand, CommandError
 from django.conf import settings
 
+
+def _pedacos(elemento, termo):
+    """Texto do elemento, com [[b]]...[[/b]] em volta do conteúdo do termo."""
+    if elemento is termo:
+        interno = ''.join(_pedacos_internos(elemento, termo))
+        miolo = interno.strip()
+        if not miolo:
+            return [interno]
+        inicio = interno.index(miolo)
+        return [interno[:inicio], '[[b]]', miolo, '[[/b]]', interno[inicio + len(miolo):]]
+    return _pedacos_internos(elemento, termo)
+
+
+def _pedacos_internos(elemento, termo):
+    pedacos = [elemento.text or '']
+    for filho in elemento:
+        if isinstance(filho.tag, str):  # comentários e instruções não entram
+            pedacos += _pedacos(filho, termo)
+        pedacos.append(filho.tail or '')
+    return pedacos
+
+
+def frase_com_destaque(pai, termo):
+    """A frase (o texto do elemento pai) com o termo marcado para o negrito.
+
+    A marca vai no próprio <term>, e não na primeira vez em que o texto dele
+    aparece na frase: o mesmo texto pode vir antes, sozinho ou dentro de outra
+    palavra (musculo em musculos).
+    """
+    return ''.join(_pedacos(pai, termo)).strip()
+
+
 class Command(BaseCommand):
     help = 'Extrai termos e metadados de arquivos XML TEI e gera termos_extraidos.csv.'
 
@@ -132,10 +164,7 @@ class Command(BaseCommand):
                                        or 'pagina_' + page_raw.replace(' ', '_'))
 
                         # Sentença com destaque do token usando marcação intermediária [[b]]
-                        sentence_text_raw = ''.join(parent.itertext(with_tail=True)).strip()
-                        highlighted_token = f"[[b]]{token}[[/b]]"
-                        # Substitui apenas a primeira ocorrência do token na sentença para destaque
-                        sentence_with_highlight = sentence_text_raw.replace(token, highlighted_token, 1)
+                        sentence_with_highlight = frase_com_destaque(parent, term)
                         # --- FIM DA LÓGICA DE GERAÇÃO DA SENTENÇA PARA O CSV ---
                         
                         # Autor
