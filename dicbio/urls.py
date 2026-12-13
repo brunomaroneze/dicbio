@@ -36,6 +36,9 @@ urlpatterns = [
 #    })
 #]
 
+if settings.ASSISTENTE_ATIVO:
+    urlpatterns.append(path('assistente/', include('assistente.urls', namespace='assistente')))
+
 if settings.DEBUG:
     # Serve arquivos de mídia (como o PDF gerado) durante o desenvolvimento
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

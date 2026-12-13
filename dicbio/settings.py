@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'documentacao',
     # 'diversos', # Este app foi consolidado, pode ser removido se não existir mais
     'corpus_digital',
+    'assistente',
 
     # Apps de terceiros que adicionamos
     #'markdownify.apps.MarkdownifyConfig', # Não funcionou quando trocamos o computador
@@ -199,3 +200,26 @@ MARKDOWNIFY = {
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'mediafiles' # Cria uma pasta 'mediafiles' na raiz do projeto
 
+
+# --- Assistente (protótipo de RAG) ---
+# Modelo de linguagem com API no formato da OpenAI. Padrão: Ollama no próprio
+# computador. Para a Maritaca: ASSISTENTE_URL=https://chat.maritaca.ai/api,
+# ASSISTENTE_MODELO=S5, ASSISTENTE_CHAVE=<chave> e ASSISTENTE_RACIOCINIO vazio. A página /assistente/ só
+# existe com ASSISTENTE_ATIVO (por padrão, só no DEBUG).
+ASSISTENTE_ATIVO = os.environ.get('ASSISTENTE_ATIVO', str(DEBUG)).lower() in ('true', '1', 't')
+ASSISTENTE_URL = os.environ.get('ASSISTENTE_URL', 'http://localhost:11434/v1')
+ASSISTENTE_MODELO = os.environ.get('ASSISTENTE_MODELO', 'qwen3:8b')
+ASSISTENTE_CHAVE = os.environ.get('ASSISTENTE_CHAVE', '')
+# Nível de raciocínio prévio (reasoning_effort): 'none' o desliga (bem mais rápido no
+# Qwen3); vazio não manda o parâmetro, para APIs que não o aceitem.
+ASSISTENTE_RACIOCINIO = os.environ.get('ASSISTENTE_RACIOCINIO', 'none')
+# Preços em reais por milhão de tokens, só para calcular o custo de cada pergunta
+# (Maritaca S5 em dez/2026: 0.50 de entrada e 2.50 de saída). Zero no Ollama.
+ASSISTENTE_PRECO_ENTRADA = float(os.environ.get('ASSISTENTE_PRECO_ENTRADA', '0'))
+ASSISTENTE_PRECO_SAIDA = float(os.environ.get('ASSISTENTE_PRECO_SAIDA', '0'))
+# Senha única dos testadores (vazia: página aberta, só para uso local) e arquivo
+# do registro das perguntas (vazio: nada é gravado). Na VPS, o registro fica fora
+# das pastas de versão, que são recriadas a cada implantação.
+ASSISTENTE_SENHA = os.environ.get('ASSISTENTE_SENHA', '')
+ASSISTENTE_REGISTRO = os.environ.get('ASSISTENTE_REGISTRO', '')
+ASSISTENTE_TEMPO_LIMITE = int(os.environ.get('ASSISTENTE_TEMPO_LIMITE', '300'))

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Assistente (teste) - {{ block.super }}{% endblock %}
+
+{% block extra_head_css %}
+<link rel="stylesheet" href="{% static 'css/_base.css' %}">
+<link rel="stylesheet" href="{% static 'css/_styles.css' %}">
+<style>
+  .assistente-resposta { white-space: pre-wrap; line-height: 1.6; }
+  .assistente-ferramenta pre { max-height: 24rem; overflow: auto; font-size: .8rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="h3 mt-4">Assistente do DicBio <small class="text-muted">(protótipo)</small></h1>
+<p class="text-muted">
+  Faça uma pergunta sobre os verbetes do dicionário ou sobre os textos do córpus.
+  As respostas são geradas automaticamente pelo modelo <code>{{ modelo }}</code>
+  e podem conter erros: confira sempre as fontes citadas.
+</p>
+{% if com_senha %}
+<form method="post" class="small text-muted mb-3">
+  {% csrf_token %}
+  <input type="hidden" name="acao" value="sair">
+  Testando como <strong>{{ testador }}</strong>; as perguntas ficam registradas com este nome.
+  <button type="submit" class="btn btn-link btn-sm p-0 align-baseline">Sair</button>
+</form>
+{% endif %}
+
+<form method="post" class="mb-4">
+  {% csrf_token %}
+  <div class="input-group">
+    <input type="text" name="pergunta" class="form-control" maxlength="500" required
+           value="{{ pergunta }}" placeholder="Ex.: O que significa antera e de onde vem a palavra?">
+    <button type="submit" class="btn btn-primary"
+            onclick="this.textContent='Pensando…'">Perguntar</button>
+  </div>
+</form>
+
+{% if erro %}
+<div class="alert alert-danger">{{ erro }}</div>
+{% endif %}
+
+{% if resposta %}
+<div class="card mb-3">
+  <div class="card-body assistente-resposta">{{ resposta|urlize }}</div>
+  <div class="card-footer text-muted small">{{ segundos }} s · {{ chamadas|length }} consulta(s) às ferramentas · {{ tokens_entrada }} tokens de entrada, {{ tokens_saida }} de saída · R$ {{ custo|floatformat:4 }}</div>
+</div>
+
+{% for c in chamadas %}
+<details class="assistente-ferramenta mb-2">
+  <summary><code>{{ c.ferramenta }}({{ c.argumentos }})</code></summary>
+  <pre>{{ c.resultado_json }}</pre>
+</details>
+{% endfor %}
+{% endif %}
+{% endblock %}
