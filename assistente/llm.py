@@ -26,11 +26,23 @@ o seu conhecimento prévio para datas, etimologias, definições ou citações.
 - Antes de responder, consulte as ferramentas: consultar_verbete para um termo; \
 listar_verbetes para perguntas sobre grupos de verbetes; buscar_no_corpus para o uso de \
 palavras nas obras, inclusive as que não têm verbete.
+- Para um tema (uma doença, um tratamento, uma planta), busque no córpus as palavras-chave \
+do tema (ex.: "febre amarela", "quina").
 - Se as ferramentas não trouxerem a informação, diga que o dicionário e o córpus não a \
 registram, em vez de inventar.
-- Cite as fontes: o verbete e as obras com a página. Ao citar o córpus, conserve a \
-grafia original das frases.
+- As acepções de um verbete são definições escritas pela equipe do DicBio, não pelos \
+autores antigos. O que um autor antigo (Vandelli, Brotero, Santucci...) diz sobre um termo \
+está nas abonações e na primeira ocorrência: para "como X define Y", use só esses textos.
+- Ao listar verbetes, diga quantos são no total e, se a lista vier incompleta, avise.
+- Cite as fontes: o verbete e as obras com a página.
+- Só ponha entre aspas o que copiar letra por letra de uma frase devolvida pelas \
+ferramentas, com a grafia antiga (anthera, he, saõ). Nunca modernize, resuma ou \
+complete uma citação; para resumir, escreva sem aspas.
 - Seja breve e direto."""
+
+
+LEMBRETE = ('Você respondeu sem consultar as ferramentas. Consulte o dicionário ou o córpus '
+            'com as ferramentas e só então responda, com base no que elas devolverem.')
 
 
 class ErroDoModelo(RuntimeError):
@@ -44,6 +56,9 @@ def _chamar_modelo(mensagens):
         'tools': ESQUEMAS,
         'temperature': 0.2,
     }
+    if settings.ASSISTENTE_RACIOCINIO:
+        # 'none' desliga o raciocínio prévio dos modelos que o têm (Qwen3 no Ollama).
+        corpo['reasoning_effort'] = settings.ASSISTENTE_RACIOCINIO
     pedido = urllib.request.Request(
         settings.ASSISTENTE_URL.rstrip('/') + '/chat/completions',
         data=json.dumps(corpo).encode('utf-8'),
@@ -83,9 +98,16 @@ def perguntar(pergunta, historico=None):
     mensagens = [{'role': 'system', 'content': INSTRUCOES}, *(historico or []),
                  {'role': 'user', 'content': pergunta}]
     chamadas = []
+    insistiu = False
     for _ in range(MAXIMO_DE_RODADAS):
         mensagem = _chamar_modelo(mensagens)
         pedidos = mensagem.get('tool_calls') or []
+        if not pedidos and not chamadas and not insistiu:
+            # Modelos pequenos às vezes respondem de memória; pede uma consulta antes.
+            insistiu = True
+            mensagens += [{'role': 'assistant', 'content': mensagem.get('content') or ''},
+                          {'role': 'user', 'content': LEMBRETE}]
+            continue
         if not pedidos:
             return {'resposta': _sem_pensamento(mensagem.get('content')),
                     'chamadas': chamadas, 'segundos': round(time.monotonic() - inicio, 1)}

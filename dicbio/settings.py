@@ -210,4 +210,7 @@ ASSISTENTE_ATIVO = os.environ.get('ASSISTENTE_ATIVO', str(DEBUG)).lower() in ('t
 ASSISTENTE_URL = os.environ.get('ASSISTENTE_URL', 'http://localhost:11434/v1')
 ASSISTENTE_MODELO = os.environ.get('ASSISTENTE_MODELO', 'qwen3:8b')
 ASSISTENTE_CHAVE = os.environ.get('ASSISTENTE_CHAVE', '')
+# Nível de raciocínio prévio (reasoning_effort): 'none' o desliga (bem mais rápido no
+# Qwen3); vazio não manda o parâmetro, para APIs que não o aceitem.
+ASSISTENTE_RACIOCINIO = os.environ.get('ASSISTENTE_RACIOCINIO', 'none')
 ASSISTENTE_TEMPO_LIMITE = int(os.environ.get('ASSISTENTE_TEMPO_LIMITE', '300'))

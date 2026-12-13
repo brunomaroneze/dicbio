@@ -29,6 +29,11 @@ def texto_simples(valor):
     return html.unescape(re.sub(r'<[^>]+>', '', valor)).strip()
 
 
+def frase_limpa(frase):
+    """A frase da abonação sem as marcas [[b]]...[[/b]] e sem as quebras de linha do XML."""
+    return ' '.join(re.sub(r'\[\[/?\w+\]\]', '', frase or '').split())
+
+
 def verbetes_publicados():
     provisorios = (Definition.objects.filter(definition__icontains=MARCA_PROVISORIA)
                    .values('verbete_id'))
@@ -68,7 +73,7 @@ def consultar_verbete(termo):
         abonacoes.append({
             'forma': o.token,
             'acepcao': o.definicao.sensenumber if o.definicao else None,
-            'frase': o.frase,
+            'frase': frase_limpa(o.frase),
             'autor': o.autor,
             'obra': o.titulo_obra,
             'data': o.data,
