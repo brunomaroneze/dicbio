@@ -1,0 +1,11 @@
+# Perguntas para comparar modelos (python manage.py perguntar, sem argumentos).
+# Linhas com # são ignoradas.
+O que significa antera e de onde vem a palavra?
+Qual é a primeira ocorrência datada de bífido?
+Quais verbetes vêm do grego?
+Quais termos têm primeira ocorrência antes de 1750?
+Como Vandelli define a palavra pistilo?
+Em que obras do córpus aparece a palavra fisiologia, e com que grafias?
+O que o córpus diz sobre o tratamento da febre amarela?
+Quais adjetivos o dicionário registra?
+O que significa a palavra computador?

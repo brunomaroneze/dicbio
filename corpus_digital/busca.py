@@ -71,8 +71,29 @@ def _montar(palavras, letra, nao_letra, atual):
                          for c in p)
         antigas = grafias_antigas(p) if atual else []
         return f"(?:{'|'.join([modelo] + [_escapar_palavra(a) for a in antigas])})" if antigas else modelo
-    corpo = f'{nao_letra}+'.join(palavra(p) for p in palavras)
-    return f'(?<!{letra}){corpo}(?!{letra})'
+
+    if atual:
+        from .grafia import formas_antigas_de_expressoes
+        compostas = formas_antigas_de_expressoes()
+    else:
+        compostas = {}
+    separador = f'{nao_letra}+'
+    total = len(palavras)
+
+    @lru_cache(maxsize=None)
+    def a_partir_de(i):
+        """As palavras de i em diante; uma sequência delas que seja a forma atual de
+        uma forma antiga junta (ainda que: aindaque) vale também por esta."""
+        caminhos = [(palavra(palavras[i]), i + 1)]
+        for fim in range(i + 2, total + 1):
+            antigas = compostas.get(tuple(palavras[i:fim]))
+            if antigas:
+                caminhos.append((f"(?:{'|'.join(_escapar_palavra(a) for a in sorted(antigas))})", fim))
+        partes = [inicio + (separador + a_partir_de(fim) if fim < total else '')
+                  for inicio, fim in caminhos]
+        return partes[0] if len(partes) == 1 else f"(?:{'|'.join(partes)})"
+
+    return f'(?<!{letra}){a_partir_de(0)}(?!{letra})'
 
 
 def expressao(consulta, atual=False):

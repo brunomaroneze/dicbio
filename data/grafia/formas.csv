@@ -1,201 +1,201 @@
 forma,atual,frequencia,metodo,conferida
-huma,uma,6173,exceção,
-hum,um,5986,exceção,
-fig,,1116,sem correspondência,
-vej,,997,sem correspondência,
-corolla,corola,880,regras: dobradas,
-elle,ele,871,regras: dobradas,
-elles,eles,867,regras: dobradas,
-quaes,quais,842,regras: aes>ais,
-quasi,quase,793,regras: i>e final,
-dous,dois,753,exceção,
-ella,ela,641,regras: dobradas,
-linneo,líneo,600,regras: dobradas,
-agoa,água,598,regras: oa>ua,
-vegetaes,vegetais,563,regras: aes>ais,
-meyo,meio,515,regras: y>i,
-taobem,também,485,exceção,
-ellas,elas,467,regras: dobradas,
-nam,não,430,regras: am>ao,
-humas,umas,430,exceção,
-methodo,método,422,regras: th>t,
-annos,anos,400,regras: dobradas,
+huma,uma,6173,exceção,x
+hum,um,5986,exceção,x
+fig,,1116,sem correspondência,x
+vej,,997,sem correspondência,x
+corolla,corola,880,regras: dobradas,x
+elle,ele,871,regras: dobradas,x
+elles,eles,867,regras: dobradas,x
+quaes,quais,842,regras: aes>ais,x
+quasi,quase,793,regras: i>e final,x
+dous,dois,753,exceção,x
+ella,ela,641,regras: dobradas,x
+linneo,lineu,600,regras: dobradas,x
+agoa,água,598,regras: oa>ua,x
+vegetaes,vegetais,563,regras: aes>ais,x
+meyo,meio,515,regras: y>i,x
+taobem,também,485,exceção,x
+ellas,elas,467,regras: dobradas,x
+nam,não,430,regras: am>ao,x
+humas,umas,430,exceção,x
+methodo,método,422,regras: th>t,x
+annos,anos,400,regras: dobradas,x
 calys,calis,391,regras: y>i,
-cousa,coisa,389,exceção,
-differentes,diferentes,383,regras: dobradas,
-taes,tais,382,regras: aes>ais,
+cousa,coisa,389,exceção,x
+differentes,diferentes,383,regras: dobradas,x
+taes,tais,382,regras: aes>ais,x
 athe,ate,364,regras: th>t,
-symptomas,sintomas,335,"regras: y>i, p mudo, m>n",
-achao,acham,325,regras: ao>am,
-huns,uns,321,exceção,
-chamao,chamam,317,regras: ao>am,
+symptomas,sintomas,335,"regras: y>i, p mudo, m>n",x
+achao,acham,325,regras: ao>am,x
+huns,uns,321,exceção,x
+chamao,chamam,317,regras: ao>am,x
 it,,316,sem correspondência,
-veas,veias,316,regras: ea>eia,
-pag,,314,sem correspondência,
-foy,foi,307,regras: y>i,
-dellas,delas,300,regras: dobradas,
-antheras,anteras,297,regras: th>t,
-effeito,efeito,296,regras: dobradas,
-mayor,maior,294,regras: y>i,
-fructo,fruto,287,regras: ct>t,
+veas,veias,316,regras: ea>eia,x
+pag,,314,sem correspondência,x
+foy,foi,307,regras: y>i,x
+dellas,delas,300,regras: dobradas,x
+antheras,anteras,297,regras: th>t,x
+effeito,efeito,296,regras: dobradas,x
+mayor,maior,294,regras: y>i,x
+fructo,fruto,287,regras: ct>t,x
 della,dela,285,regras: dobradas,
-folium,,279,sem correspondência,
-delle,dele,276,regras: dobradas,
-delles,deles,273,regras: dobradas,
-commum,comum,270,regras: dobradas,
-pelle,pele,269,regras: dobradas,
-est,,259,sem correspondência,
-vea,veia,255,regras: ea>eia,
-animaes,animais,253,regras: aes>ais,
-meya,meia,253,regras: y>i,
-systema,sistema,251,regras: y>i,
-precizo,preciso,247,regras: z>s,
-fol,sol,242,regras: f>s (ſ),
-forao,foram,226,regras: ao>am,
-erao,eram,223,regras: ao>am,
-sejao,sejam,222,regras: ao>am,
-fructificacao,frutificação,220,regras: ct>t,
-inflammacao,inflamação,211,regras: dobradas,
-aquelles,aqueles,205,regras: dobradas,
-naturaes,naturais,199,regras: aes>ais,
-costumao,costumam,193,regras: ao>am,
-succede,sucede,192,regras: dobradas,
-cap,,188,sem correspondência,
-pistillo,pistilo,178,regras: dobradas,
-anno,ano,177,regras: dobradas,
-fructos,frutos,176,regras: ct>t,
-effeitos,efeitos,171,regras: dobradas,
-accao,ação,169,regras: dobradas,
+folium,,279,sem correspondência,x
+delle,dele,276,regras: dobradas,x
+delles,deles,273,regras: dobradas,x
+commum,comum,270,regras: dobradas,x
+pelle,pele,269,regras: dobradas,x
+est,,259,sem correspondência,x
+vea,veia,255,regras: ea>eia,x
+animaes,animais,253,regras: aes>ais,x
+meya,meia,253,regras: y>i,x
+systema,sistema,251,regras: y>i,x
+precizo,preciso,247,regras: z>s,x
+fol,sol,242,regras: f>s (ſ),x
+forao,foram,226,regras: ao>am,x
+erao,eram,223,regras: ao>am,x
+sejao,sejam,222,regras: ao>am,x
+fructificacao,frutificação,220,regras: ct>t,x
+inflammacao,inflamação,211,regras: dobradas,x
+aquelles,aqueles,205,regras: dobradas,x
+naturaes,naturais,199,regras: aes>ais,x
+costumao,costumam,193,regras: ao>am,x
+succede,sucede,192,regras: dobradas,x
+cap,,188,sem correspondência,x
+pistillo,pistilo,178,regras: dobradas,x
+anno,ano,177,regras: dobradas,x
+fructos,frutos,176,regras: ct>t,x
+effeitos,efeitos,171,regras: dobradas,x
+accao,ação,169,regras: dobradas,x
 flos,,169,sem correspondência,
-applicar,aplicar,168,regras: dobradas,
-immediatamente,imediatamente,163,regras: dobradas,
-aquella,aquela,163,regras: dobradas,
-sahem,saem,156,regras: h medial,
-estylete,estilete,154,regras: y>i,
-aquelle,aquele,149,regras: dobradas,
-sam,são,147,regras: am>ao,
-deos,deus,145,regras: eo>eu,
-estructura,estrutura,145,regras: ct>t,
-paizes,países,144,regras: z>s,
-caulis,,142,sem correspondência,
-hermaphroditas,hermafroditas,141,regras: ph>f,
-iguaes,iguais,141,regras: aes>ais,
-vay,vai,140,regras: y>i,
-cousas,coisas,140,exceção,
-applicacao,aplicação,137,regras: dobradas,
-nelle,nele,136,regras: dobradas,
-vol,,135,sem correspondência,
-nella,nela,134,regras: dobradas,
-sahe,sai,133,"regras: aes>ais, h medial",
-plantæ,,133,sem correspondência,
-anthera,antera,131,regras: th>t,
-aindaque,,121,sem correspondência,
-dicto,dito,121,regras: ct>t,
-bocca,boca,121,regras: dobradas,
-herva,erva,120,regras: h inicial,
-succos,sucos,120,regras: dobradas,
-cotyledones,cotilédones,116,regras: y>i,
-passao,passam,114,regras: ao>am,
-thorax,tórax,114,regras: th>t,
-ideas,ideias,113,regras: ea>eia,
-tenhao,tenham,112,regras: ao>am,
-tournefort,,111,sem correspondência,
-aquellas,aquelas,111,regras: dobradas,
-comprehende,compreende,110,regras: h medial,
-authores,autores,110,regras: th>t,
-corollas,corolas,109,regras: dobradas,
-methodos,métodos,108,regras: th>t,
-nelles,neles,108,regras: dobradas,
-ahi,ai,106,regras: h medial,
-observ,,105,sem correspondência,
-deo,deu,104,regras: eo>eu,
-reyno,reino,103,regras: y>i,
-fementes,sementes,102,regras: f>s (ſ),
-observacam,observação,100,regras: am>ao,
-debaxo,debaixo,100,regras: ax>aix,
-differente,diferente,100,regras: dobradas,
-amarella,amarela,100,regras: dobradas,
-teem,tem,100,regras: ee>e,
-organos,,99,sem correspondência,
-medulla,medula,99,regras: dobradas,
+applicar,aplicar,168,regras: dobradas,x
+immediatamente,imediatamente,163,regras: dobradas,x
+aquella,aquela,163,regras: dobradas,x
+sahem,saem,156,regras: h medial,x
+estylete,estilete,154,regras: y>i,x
+aquelle,aquele,149,regras: dobradas,x
+sam,são,147,regras: am>ao,x
+deos,deus,145,regras: eo>eu,x
+estructura,estrutura,145,regras: ct>t,x
+paizes,países,144,regras: z>s,x
+caulis,,142,sem correspondência,x
+hermaphroditas,hermafroditas,141,regras: ph>f,x
+iguaes,iguais,141,regras: aes>ais,x
+vay,vai,140,regras: y>i,x
+cousas,coisas,140,exceção,x
+applicacao,aplicação,137,regras: dobradas,x
+nelle,nele,136,regras: dobradas,x
+vol,,135,sem correspondência,x
+nella,nela,134,regras: dobradas,x
+sahe,sai,133,"regras: aes>ais, h medial",x
+plantæ,,133,sem correspondência,x
+anthera,antera,131,regras: th>t,x
+aindaque,ainda que,121,sem correspondência,x
+dicto,dito,121,regras: ct>t,x
+bocca,boca,121,regras: dobradas,x
+herva,erva,120,regras: h inicial,x
+succos,sucos,120,regras: dobradas,x
+cotyledones,cotilédones,116,regras: y>i,x
+passao,passam,114,regras: ao>am,x
+thorax,tórax,114,regras: th>t,x
+ideas,ideias,113,regras: ea>eia,x
+tenhao,tenham,112,regras: ao>am,x
+tournefort,,111,sem correspondência,x
+aquellas,aquelas,111,regras: dobradas,x
+comprehende,compreende,110,regras: h medial,x
+authores,autores,110,regras: th>t,x
+corollas,corolas,109,regras: dobradas,x
+methodos,métodos,108,regras: th>t,x
+nelles,neles,108,regras: dobradas,x
+ahi,aí,106,regras: h medial,x
+observ,,105,sem correspondência,x
+deo,deu,104,regras: eo>eu,x
+reyno,reino,103,regras: y>i,x
+fementes,sementes,102,regras: f>s (ſ),x
+observacam,observação,100,regras: am>ao,x
+debaxo,debaixo,100,regras: ax>aix,x
+differente,diferente,100,regras: dobradas,x
+amarella,amarela,100,regras: dobradas,x
+teem,tem,100,regras: ee>e,x
+organos,órgãos,99,sem correspondência,x
+medulla,medula,99,regras: dobradas,x
 calyz,calis,99,"regras: y>i, z>s",
-cellulas,células,98,regras: dobradas,
-humidade,umidade,98,regras: h inicial,
-seccas,secas,97,regras: dobradas,
-sahir,sair,97,regras: h medial,
-sanguisugas,,97,sem correspondência,
-sahida,saída,96,regras: h medial,
-lin,,95,sem correspondência,
-plantarum,,95,sem correspondência,
-costellas,costelas,94,regras: dobradas,
-fer,ser,93,regras: f>s (ſ),
-principaes,principais,92,regras: aes>ais,
-nellas,nelas,92,regras: dobradas,
-pistillos,pistilos,92,regras: dobradas,
-cheya,cheia,92,regras: y>i,
-mr,,91,sem correspondência,
-geraes,gerais,90,regras: aes>ais,
-deixao,deixam,90,regras: ao>am,
-cazo,caso,89,regras: z>s,
-ejusdem,,89,sem correspondência,
-successo,sucesso,89,regras: dobradas,
-efpecie,especie,88,regras: f>s (ſ),
-mayores,maiores,88,regras: y>i,
-fizerao,fizeram,87,regras: ao>am,
-lateraes,laterais,85,regras: aes>ais,
-commua,comua,85,regras: dobradas,
-secca,seca,85,regras: dobradas,
-quiz,quis,85,regras: z>s,
-chylo,chilo,85,regras: y>i,
-gotta,gota,84,regras: dobradas,
-lond,,84,sem correspondência,
+cellulas,células,98,regras: dobradas,x
+humidade,umidade,98,regras: h inicial,x
+seccas,secas,97,regras: dobradas,x
+sahir,sair,97,regras: h medial,x
+sanguisugas,sanguessugas,97,sem correspondência,x
+sahida,saída,96,regras: h medial,x
+lin,,95,sem correspondência,x
+plantarum,,95,sem correspondência,x
+costellas,costelas,94,regras: dobradas,x
+fer,ser,93,regras: f>s (ſ),x
+principaes,principais,92,regras: aes>ais,x
+nellas,nelas,92,regras: dobradas,x
+pistillos,pistilos,92,regras: dobradas,x
+cheya,cheia,92,regras: y>i,x
+mr,,91,sem correspondência,x
+geraes,gerais,90,regras: aes>ais,x
+deixao,deixam,90,regras: ao>am,x
+cazo,caso,89,regras: z>s,x
+ejusdem,,89,sem correspondência,x
+successo,sucesso,89,regras: dobradas,x
+efpecie,especie,88,regras: f>s (ſ),x
+mayores,maiores,88,regras: y>i,x
+fizerao,fizeram,87,regras: ao>am,x
+lateraes,laterais,85,regras: aes>ais,x
+commua,comum,85,regras: dobradas,x
+secca,seca,85,regras: dobradas,x
+quiz,quis,85,regras: z>s,x
+chylo,quilo,85,regras: y>i,x
+gotta,gota,84,regras: dobradas,x
+lond,,84,sem correspondência,x
 muy,mui,84,regras: y>i,
-porisso,,83,sem correspondência,
-descripcao,descrição,83,regras: p mudo,
-diaphragma,diafragma,83,regras: ph>f,
-dictas,ditas,82,regras: ct>t,
-fem,sem,82,regras: f>s (ſ),
-hu,,81,sem correspondência,
+porisso,por isso,83,sem correspondência,
+descripcao,descrição,83,regras: p mudo,x
+diaphragma,diafragma,83,regras: ph>f,x
+dictas,ditas,82,regras: ct>t,x
+fem,sem,82,regras: f>s (ſ),x
+hu,um,81,sem correspondência,x
 perianthio,periântio,80,regras: th>t,
 occasiao,ocasião,80,regras: dobradas,
-acabao,acabam,80,regras: ao>am,
-destinguir,,79,sem correspondência,
-paiz,pais,78,regras: z>s,
-circumstancias,circunstancias,78,regras: m>n,
-panno,pano,78,regras: dobradas,
-observao,observam,77,regras: ao>am,
-constao,constam,77,regras: ao>am,
-polygamia,poligamia,77,regras: y>i,
-possao,possam,77,regras: ao>am,
-hippocrates,hipócrates,75,regras: dobradas,
-cylindrico,cilíndrico,75,regras: y>i,
-fam,fão,75,regras: am>ao,
-efpecies,especies,75,regras: f>s (ſ),
-emollientes,emolientes,74,regras: dobradas,
-commumente,comumente,73,regras: dobradas,
-chegao,chegam,73,regras: ao>am,
-oppostas,opostas,73,regras: dobradas,
+acabao,acabam,80,regras: ao>am,x
+destinguir,distinguir,79,sem correspondência,x
+paiz,país,78,regras: z>s,x
+circumstancias,circunstancias,78,regras: m>n,x
+panno,pano,78,regras: dobradas,x
+observao,observam,77,regras: ao>am,x
+constao,constam,77,regras: ao>am,x
+polygamia,poligamia,77,regras: y>i,x
+possao,possam,77,regras: ao>am,x
+hippocrates,hipócrates,75,regras: dobradas,x
+cylindrico,cilíndrico,75,regras: y>i,x
+fam,são,75,regras: am>ao,x
+efpecies,especies,75,regras: f>s (ſ),x
+emollientes,emolientes,74,regras: dobradas,x
+commumente,comumente,73,regras: dobradas,x
+chegao,chegam,73,regras: ao>am,x
+oppostas,opostas,73,regras: dobradas,x
 pleuriz,pleuris,73,regras: z>s,
-constitue,constitui,72,regras: ue>ui,
-circumstancia,circunstancia,72,regras: m>n,
+constitue,constitui,72,regras: ue>ui,x
+circumstancia,circunstância,72,regras: m>n,x
 umbrella,umbrela,72,regras: dobradas,
-comtudo,contudo,72,regras: m>n,
-dictos,ditos,71,regras: ct>t,
-et,,70,sem correspondência,
-applicado,aplicado,70,regras: dobradas,
-dicta,dita,70,regras: ct>t,
-direccao,direção,70,regras: dobradas,
-accesso,acesso,70,regras: dobradas,
-daquelles,daqueles,69,regras: dobradas,
-differenca,diferença,69,regras: dobradas,
+comtudo,contudo,72,regras: m>n,x
+dictos,ditos,71,regras: ct>t,x
+et,,70,sem correspondência,x
+applicado,aplicado,70,regras: dobradas,x
+dicta,dita,70,regras: ct>t,x
+direccao,direção,70,regras: dobradas,x
+accesso,acesso,70,regras: dobradas,x
+daquelles,daqueles,69,regras: dobradas,x
+differenca,diferença,69,regras: dobradas,x
 calyx,cálix,69,regras: y>i,
 caliz,calis,69,regras: z>s,
-pellos,pelos,69,regras: dobradas,
-efficazes,eficazes,68,regras: dobradas,
-cahem,caem,68,regras: h medial,
-gallico,galico,68,regras: dobradas,
-systemas,sistemas,67,regras: y>i,
-difficil,difícil,67,regras: dobradas,
+pellos,pelos,69,regras: dobradas,x
+efficazes,eficazes,68,regras: dobradas,x
+cahem,caem,68,regras: h medial,x
+gallico,gálico,68,regras: dobradas,x
+systemas,sistemas,67,regras: y>i,x
+difficil,difícil,67,regras: dobradas,x
 columella,columela,67,regras: dobradas,
 benedicta,benedita,67,regras: ct>t,
 plantae,plantai,66,regras: aes>ais,
