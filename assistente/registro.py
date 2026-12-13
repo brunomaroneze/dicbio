@@ -6,6 +6,7 @@ a cada implantação: por isso não se usa o banco do site. Sem ASSISTENTE_REGIS
 nada é gravado.
 """
 import json
+import logging
 from datetime import datetime
 from pathlib import Path
 
@@ -15,6 +16,8 @@ try:  # Linux (VPS): trava o arquivo, porque o gunicorn roda mais de um processo
     import fcntl
 except ImportError:  # Windows
     fcntl = None
+
+logger = logging.getLogger(__name__)
 
 
 def arquivo_de_registro():
@@ -46,10 +49,14 @@ def registrar(testador, pergunta, resultado=None, erro=None):
         })
     if erro:
         linha['erro'] = erro
-    with open(caminho, 'a', encoding='utf-8') as arquivo:
-        if fcntl:
-            fcntl.flock(arquivo, fcntl.LOCK_EX)
-        arquivo.write(json.dumps(linha, ensure_ascii=False) + '\n')
+    try:
+        with open(caminho, 'a', encoding='utf-8') as arquivo:
+            if fcntl:
+                fcntl.flock(arquivo, fcntl.LOCK_EX)
+            arquivo.write(json.dumps(linha, ensure_ascii=False) + '\n')
+    except OSError:
+        # Uma falha no registro não deve impedir o testador de ver a resposta.
+        logger.exception('Não foi possível gravar o registro em %s', caminho)
 
 
 def ler_registro(caminho=None):
