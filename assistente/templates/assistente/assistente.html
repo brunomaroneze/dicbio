@@ -19,6 +19,14 @@
   As respostas são geradas automaticamente pelo modelo <code>{{ modelo }}</code>
   e podem conter erros: confira sempre as fontes citadas.
 </p>
+{% if com_senha %}
+<form method="post" class="small text-muted mb-3">
+  {% csrf_token %}
+  <input type="hidden" name="acao" value="sair">
+  Testando como <strong>{{ testador }}</strong>; as perguntas ficam registradas com este nome.
+  <button type="submit" class="btn btn-link btn-sm p-0 align-baseline">Sair</button>
+</form>
+{% endif %}
 
 <form method="post" class="mb-4">
   {% csrf_token %}

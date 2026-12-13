@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Assistente (teste) - {{ block.super }}{% endblock %}
+
+{% block extra_head_css %}
+<link rel="stylesheet" href="{% static 'css/_base.css' %}">
+<link rel="stylesheet" href="{% static 'css/_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1 class="h3 mt-4">Assistente do DicBio <small class="text-muted">(protótipo)</small></h1>
+<p class="text-muted">
+  O assistente está em teste e aberto só à equipe do projeto.
+  As perguntas e respostas ficam registradas, com o nome de quem perguntou, para a avaliação do teste.
+</p>
+
+{% if erro %}
+<div class="alert alert-danger">{{ erro }}</div>
+{% endif %}
+
+<form method="post" class="mb-4" style="max-width: 24rem;">
+  {% csrf_token %}
+  <input type="hidden" name="acao" value="entrar">
+  <div class="mb-3">
+    <label for="nome" class="form-label">Seu nome</label>
+    <input type="text" id="nome" name="nome" class="form-control" maxlength="80" required value="{{ nome }}">
+  </div>
+  <div class="mb-3">
+    <label for="senha" class="form-label">Senha do teste</label>
+    <input type="password" id="senha" name="senha" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Entrar</button>
+</form>
+{% endblock %}

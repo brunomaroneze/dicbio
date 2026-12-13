@@ -217,4 +217,9 @@ ASSISTENTE_RACIOCINIO = os.environ.get('ASSISTENTE_RACIOCINIO', 'none')
 # (Maritaca S5 em dez/2026: 0.50 de entrada e 2.50 de saída). Zero no Ollama.
 ASSISTENTE_PRECO_ENTRADA = float(os.environ.get('ASSISTENTE_PRECO_ENTRADA', '0'))
 ASSISTENTE_PRECO_SAIDA = float(os.environ.get('ASSISTENTE_PRECO_SAIDA', '0'))
+# Senha única dos testadores (vazia: página aberta, só para uso local) e arquivo
+# do registro das perguntas (vazio: nada é gravado). Na VPS, o registro fica fora
+# das pastas de versão, que são recriadas a cada implantação.
+ASSISTENTE_SENHA = os.environ.get('ASSISTENTE_SENHA', '')
+ASSISTENTE_REGISTRO = os.environ.get('ASSISTENTE_REGISTRO', '')
 ASSISTENTE_TEMPO_LIMITE = int(os.environ.get('ASSISTENTE_TEMPO_LIMITE', '300'))

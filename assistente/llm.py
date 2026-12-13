@@ -46,7 +46,22 @@ LEMBRETE = ('Você respondeu sem consultar as ferramentas. Consulte o dicionári
 
 
 class ErroDoModelo(RuntimeError):
-    pass
+    def __init__(self, mensagem, creditos_esgotados=False):
+        super().__init__(mensagem)
+        self.creditos_esgotados = creditos_esgotados
+
+
+# Palavras que indicam falta de saldo na resposta de erro da API.
+SINAIS_DE_SEM_CREDITO = ('credit', 'crédito', 'credito', 'saldo', 'balance', 'insufficient',
+                         'insuficiente', 'quota', 'billing', 'payment')
+
+
+def _sem_creditos(codigo, corpo):
+    """402 (Payment Required) é o código usual; outras APIs usam 401, 403 ou 429
+    com uma mensagem sobre saldo."""
+    texto = corpo.lower()
+    return codigo == 402 or (codigo in (401, 403, 429)
+                             and any(sinal in texto for sinal in SINAIS_DE_SEM_CREDITO))
 
 
 def _chamar_modelo(mensagens):
@@ -69,8 +84,9 @@ def _chamar_modelo(mensagens):
             dados = json.load(resposta)
             return dados['choices'][0]['message'], dados.get('usage') or {}
     except urllib.error.HTTPError as erro:
-        raise ErroDoModelo(f'O modelo respondeu com erro {erro.code}: '
-                           f'{erro.read().decode("utf-8", "replace")[:500]}') from erro
+        corpo_do_erro = erro.read().decode('utf-8', 'replace')[:500]
+        raise ErroDoModelo(f'O modelo respondeu com erro {erro.code}: {corpo_do_erro}',
+                           creditos_esgotados=_sem_creditos(erro.code, corpo_do_erro)) from erro
     except (urllib.error.URLError, TimeoutError) as erro:
         raise ErroDoModelo(f'Não foi possível falar com o modelo em {settings.ASSISTENTE_URL}: '
                            f'{erro}') from erro
