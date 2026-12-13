@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'documentacao',
     # 'diversos', # Este app foi consolidado, pode ser removido se não existir mais
     'corpus_digital',
+    'assistente',
 
     # Apps de terceiros que adicionamos
     #'markdownify.apps.MarkdownifyConfig', # Não funcionou quando trocamos o computador
@@ -199,3 +200,14 @@ MARKDOWNIFY = {
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'mediafiles' # Cria uma pasta 'mediafiles' na raiz do projeto
 
+
+# --- Assistente (protótipo de RAG) ---
+# Modelo de linguagem com API no formato da OpenAI. Padrão: Ollama no próprio
+# computador. Para a Maritaca (Sabiá): ASSISTENTE_URL=https://chat.maritaca.ai/api,
+# ASSISTENTE_MODELO=sabia-3 e ASSISTENTE_CHAVE=<chave>. A página /assistente/ só
+# existe com ASSISTENTE_ATIVO (por padrão, só no DEBUG).
+ASSISTENTE_ATIVO = os.environ.get('ASSISTENTE_ATIVO', str(DEBUG)).lower() in ('true', '1', 't')
+ASSISTENTE_URL = os.environ.get('ASSISTENTE_URL', 'http://localhost:11434/v1')
+ASSISTENTE_MODELO = os.environ.get('ASSISTENTE_MODELO', 'qwen3:8b')
+ASSISTENTE_CHAVE = os.environ.get('ASSISTENTE_CHAVE', '')
+ASSISTENTE_TEMPO_LIMITE = int(os.environ.get('ASSISTENTE_TEMPO_LIMITE', '300'))

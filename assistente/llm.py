@@ -1,0 +1,104 @@
+"""Conversa com o modelo de linguagem, que chama as ferramentas até poder responder.
+
+Usa a API de "chat completions" no formato da OpenAI, que o Ollama (local) e a
+Maritaca (Sabiá) também oferecem: trocar de modelo é só mudar ASSISTENTE_URL,
+ASSISTENTE_MODELO e ASSISTENTE_CHAVE no .env.
+"""
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+
+from django.conf import settings
+
+from .ferramentas import ESQUEMAS, FERRAMENTAS
+
+MAXIMO_DE_RODADAS = 6
+
+INSTRUCOES = """Você é o assistente do Dicionário Histórico de Termos da Biologia (DicBio), \
+que registra termos da Biologia e da Medicina com a sua história em textos em português \
+dos séculos XVIII e XIX (o córpus).
+
+Regras:
+- Responda em português do Brasil, só com base no que as ferramentas devolverem. Não use \
+o seu conhecimento prévio para datas, etimologias, definições ou citações.
+- Antes de responder, consulte as ferramentas: consultar_verbete para um termo; \
+listar_verbetes para perguntas sobre grupos de verbetes; buscar_no_corpus para o uso de \
+palavras nas obras, inclusive as que não têm verbete.
+- Se as ferramentas não trouxerem a informação, diga que o dicionário e o córpus não a \
+registram, em vez de inventar.
+- Cite as fontes: o verbete e as obras com a página. Ao citar o córpus, conserve a \
+grafia original das frases.
+- Seja breve e direto."""
+
+
+class ErroDoModelo(RuntimeError):
+    pass
+
+
+def _chamar_modelo(mensagens):
+    corpo = {
+        'model': settings.ASSISTENTE_MODELO,
+        'messages': mensagens,
+        'tools': ESQUEMAS,
+        'temperature': 0.2,
+    }
+    pedido = urllib.request.Request(
+        settings.ASSISTENTE_URL.rstrip('/') + '/chat/completions',
+        data=json.dumps(corpo).encode('utf-8'),
+        headers={'Content-Type': 'application/json',
+                 'Authorization': f'Bearer {settings.ASSISTENTE_CHAVE or "sem-chave"}'})
+    try:
+        with urllib.request.urlopen(pedido, timeout=settings.ASSISTENTE_TEMPO_LIMITE) as resposta:
+            return json.load(resposta)['choices'][0]['message']
+    except urllib.error.HTTPError as erro:
+        raise ErroDoModelo(f'O modelo respondeu com erro {erro.code}: '
+                           f'{erro.read().decode("utf-8", "replace")[:500]}') from erro
+    except (urllib.error.URLError, TimeoutError) as erro:
+        raise ErroDoModelo(f'Não foi possível falar com o modelo em {settings.ASSISTENTE_URL}: '
+                           f'{erro}') from erro
+
+
+def _executar(nome, argumentos):
+    funcao = FERRAMENTAS.get(nome)
+    if not funcao:
+        return {'erro': f'Ferramenta desconhecida: {nome}'}
+    try:
+        argumentos = json.loads(argumentos) if isinstance(argumentos, str) else (argumentos or {})
+        return funcao(**argumentos)
+    except (TypeError, ValueError) as erro:
+        return {'erro': f'Argumentos inválidos para {nome}: {erro}'}
+
+
+def _sem_pensamento(texto):
+    """Alguns modelos (Qwen3, DeepSeek) mandam o raciocínio entre <think> e </think>."""
+    return re.sub(r'<think>.*?</think>', '', texto or '', flags=re.S).strip()
+
+
+def perguntar(pergunta, historico=None):
+    """Responde à pergunta. Devolve a resposta, as chamadas de ferramentas feitas
+    (nome, argumentos, resultado) e o tempo gasto."""
+    inicio = time.monotonic()
+    mensagens = [{'role': 'system', 'content': INSTRUCOES}, *(historico or []),
+                 {'role': 'user', 'content': pergunta}]
+    chamadas = []
+    for _ in range(MAXIMO_DE_RODADAS):
+        mensagem = _chamar_modelo(mensagens)
+        pedidos = mensagem.get('tool_calls') or []
+        if not pedidos:
+            return {'resposta': _sem_pensamento(mensagem.get('content')),
+                    'chamadas': chamadas, 'segundos': round(time.monotonic() - inicio, 1)}
+        mensagens.append({'role': 'assistant', 'content': mensagem.get('content') or '',
+                          'tool_calls': pedidos})
+        for pedido in pedidos:
+            nome = pedido['function']['name']
+            argumentos = pedido['function'].get('arguments')
+            resultado = _executar(nome, argumentos)
+            chamadas.append({'ferramenta': nome, 'argumentos': argumentos, 'resultado': resultado})
+            mensagens.append({'role': 'tool', 'tool_call_id': pedido.get('id', nome),
+                              'name': nome,
+                              'content': json.dumps(resultado, ensure_ascii=False)})
+    return {'resposta': 'Não consegui chegar a uma resposta: o modelo consultou as ferramentas '
+                        'vezes demais sem concluir.',
+            'chamadas': chamadas, 'segundos': round(time.monotonic() - inicio, 1)}
