@@ -223,3 +223,19 @@ ASSISTENTE_PRECO_SAIDA = float(os.environ.get('ASSISTENTE_PRECO_SAIDA', '0'))
 ASSISTENTE_SENHA = os.environ.get('ASSISTENTE_SENHA', '')
 ASSISTENTE_REGISTRO = os.environ.get('ASSISTENTE_REGISTRO', '')
 ASSISTENTE_TEMPO_LIMITE = int(os.environ.get('ASSISTENTE_TEMPO_LIMITE', '300'))
+
+# Na VPS o site roda com o sistema de arquivos só para leitura (ProtectSystem=strict),
+# inclusive o db.sqlite3: a sessão (nome do testador) fica num cookie assinado.
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+
+# Erros vão para a saída padrão, que o systemd guarda no journal
+# (journalctl -u dicbio-site).
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'loggers': {
+        'django.request': {'handlers': ['console'], 'level': 'ERROR', 'propagate': False},
+        'assistente': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+    },
+}
