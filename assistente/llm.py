@@ -66,7 +66,8 @@ def _chamar_modelo(mensagens):
                  'Authorization': f'Bearer {settings.ASSISTENTE_CHAVE or "sem-chave"}'})
     try:
         with urllib.request.urlopen(pedido, timeout=settings.ASSISTENTE_TEMPO_LIMITE) as resposta:
-            return json.load(resposta)['choices'][0]['message']
+            dados = json.load(resposta)
+            return dados['choices'][0]['message'], dados.get('usage') or {}
     except urllib.error.HTTPError as erro:
         raise ErroDoModelo(f'O modelo respondeu com erro {erro.code}: '
                            f'{erro.read().decode("utf-8", "replace")[:500]}') from erro
@@ -91,16 +92,33 @@ def _sem_pensamento(texto):
     return re.sub(r'<think>.*?</think>', '', texto or '', flags=re.S).strip()
 
 
+def custo(tokens_entrada, tokens_saida):
+    """Custo em reais, pelos preços por milhão de tokens do .env (zero no Ollama)."""
+    return (tokens_entrada * settings.ASSISTENTE_PRECO_ENTRADA
+            + tokens_saida * settings.ASSISTENTE_PRECO_SAIDA) / 1_000_000
+
+
 def perguntar(pergunta, historico=None):
     """Responde à pergunta. Devolve a resposta, as chamadas de ferramentas feitas
-    (nome, argumentos, resultado) e o tempo gasto."""
+    (nome, argumentos, resultado), o tempo gasto, os tokens somados de todas as
+    rodadas e o custo em reais."""
     inicio = time.monotonic()
+    gasto = {'entrada': 0, 'saida': 0}
+
+    def fim(resposta):
+        return {'resposta': resposta, 'chamadas': chamadas,
+                'segundos': round(time.monotonic() - inicio, 1),
+                'tokens_entrada': gasto['entrada'], 'tokens_saida': gasto['saida'],
+                'custo': custo(gasto['entrada'], gasto['saida'])}
+
     mensagens = [{'role': 'system', 'content': INSTRUCOES}, *(historico or []),
                  {'role': 'user', 'content': pergunta}]
     chamadas = []
     insistiu = False
     for _ in range(MAXIMO_DE_RODADAS):
-        mensagem = _chamar_modelo(mensagens)
+        mensagem, uso = _chamar_modelo(mensagens)
+        gasto['entrada'] += uso.get('prompt_tokens') or 0
+        gasto['saida'] += uso.get('completion_tokens') or 0
         pedidos = mensagem.get('tool_calls') or []
         if not pedidos and not chamadas and not insistiu:
             # Modelos pequenos às vezes respondem de memória; pede uma consulta antes.
@@ -109,8 +127,7 @@ def perguntar(pergunta, historico=None):
                           {'role': 'user', 'content': LEMBRETE}]
             continue
         if not pedidos:
-            return {'resposta': _sem_pensamento(mensagem.get('content')),
-                    'chamadas': chamadas, 'segundos': round(time.monotonic() - inicio, 1)}
+            return fim(_sem_pensamento(mensagem.get('content')))
         mensagens.append({'role': 'assistant', 'content': mensagem.get('content') or '',
                           'tool_calls': pedidos})
         for pedido in pedidos:
@@ -121,6 +138,5 @@ def perguntar(pergunta, historico=None):
             mensagens.append({'role': 'tool', 'tool_call_id': pedido.get('id', nome),
                               'name': nome,
                               'content': json.dumps(resultado, ensure_ascii=False)})
-    return {'resposta': 'Não consegui chegar a uma resposta: o modelo consultou as ferramentas '
-                        'vezes demais sem concluir.',
-            'chamadas': chamadas, 'segundos': round(time.monotonic() - inicio, 1)}
+    return fim('Não consegui chegar a uma resposta: o modelo consultou as ferramentas '
+               'vezes demais sem concluir.')

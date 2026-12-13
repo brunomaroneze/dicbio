@@ -37,7 +37,7 @@
 {% if resposta %}
 <div class="card mb-3">
   <div class="card-body assistente-resposta">{{ resposta|urlize }}</div>
-  <div class="card-footer text-muted small">{{ segundos }} s · {{ chamadas|length }} consulta(s) às ferramentas</div>
+  <div class="card-footer text-muted small">{{ segundos }} s · {{ chamadas|length }} consulta(s) às ferramentas · {{ tokens_entrada }} tokens de entrada, {{ tokens_saida }} de saída · R$ {{ custo|floatformat:4 }}</div>
 </div>
 
 {% for c in chamadas %}
