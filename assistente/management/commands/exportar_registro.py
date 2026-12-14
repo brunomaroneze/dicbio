@@ -4,16 +4,17 @@ import sys
 
 from django.core.management.base import BaseCommand, CommandError
 
-from assistente.registro import arquivo_de_registro, ler_registro
+from assistente.registro import arquivo_de_registro, juntar_avaliacoes, ler_registro
 
-COLUNAS = ['data_hora', 'testador', 'modelo', 'pergunta', 'resposta', 'ferramentas',
+COLUNAS = ['id', 'data_hora', 'testador', 'modelo', 'pergunta', 'resposta', 'ferramentas',
            'segundos', 'tokens_entrada', 'tokens_saida', 'custo', 'erro',
-           'avaliacao', 'observacoes']
+           'avaliacao_testador', 'comentario_testador', 'avaliacao', 'observacoes']
 
 
 class Command(BaseCommand):
     help = ('Exporta o registro das perguntas do assistente para uma planilha CSV, com as '
-            'colunas da ficha de avaliação (avaliacao e observacoes vêm em branco).')
+            'colunas da ficha de avaliação (avaliacao e observacoes vêm em branco; '
+            'avaliacao_testador e comentario_testador trazem o que o testador marcou na página).')
 
     def add_arguments(self, parser):
         parser.add_argument('--registro', help='Arquivo do registro (padrão: ASSISTENTE_REGISTRO).')
@@ -26,7 +27,7 @@ class Command(BaseCommand):
         if not caminho:
             raise CommandError('Indique o arquivo com --registro ou defina ASSISTENTE_REGISTRO.')
         try:
-            linhas = ler_registro(caminho)
+            linhas = juntar_avaliacoes(ler_registro(caminho))
         except FileNotFoundError:
             raise CommandError(f'Registro não encontrado: {caminho}')
 
@@ -38,7 +39,6 @@ class Command(BaseCommand):
                                       delimiter=';')
             escritor.writeheader()
             for linha in linhas:
-                linha = dict(linha)
                 if anonimo:
                     nome = linha.get('testador', '')
                     linha['testador'] = codigos.setdefault(nome, f'T{len(codigos) + 1}')
