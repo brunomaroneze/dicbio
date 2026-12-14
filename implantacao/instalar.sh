@@ -9,6 +9,8 @@ RAMO=${2:-main}
 REPO=https://github.com/brunomaroneze/dicbio.git
 BASE=/srv/dicbio/site
 IMAGENS=/srv/dicbio/imagens
+# Registro das perguntas do assistente: fora das versões e gravável pelo site.
+ASSISTENTE=/srv/dicbio/assistente
 PORTA=8378
 if ! [[ $DOMINIO =~ ^[a-z0-9.-]+$ && $RAMO =~ ^[A-Za-z0-9._/-]+$ ]]; then
   echo "Argumento inválido"; exit 1
@@ -27,6 +29,7 @@ id dicbio &>/dev/null || useradd --system --user-group --home-dir /srv/dicbio --
 install -d -m 755 /srv/dicbio
 [ -d "$IMAGENS" ] || install -d -m 755 "$IMAGENS"
 install -d -m 755 -o dicbio -g dicbio "$BASE" "$BASE/repo" "$BASE/venv"
+install -d -m 750 -o dicbio -g dicbio "$ASSISTENTE"
 echo "$RAMO" > "$BASE/ramo.txt"
 : > "$BASE/publicado.txt"
 chown dicbio: "$BASE/publicado.txt"
@@ -63,6 +66,7 @@ ExecStart=$BASE/venv/bin/gunicorn --bind 127.0.0.1:$PORTA --workers 2 --timeout 
 Restart=on-failure
 NoNewPrivileges=yes
 ProtectSystem=strict
+ReadWritePaths=$ASSISTENTE
 ProtectHome=yes
 PrivateTmp=yes
 [Install]
