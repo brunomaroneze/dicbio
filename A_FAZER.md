@@ -15,6 +15,7 @@
 - [ ] Línguas: conferir `relatorios/linguas_nao_marcadas.csv` (gerado por `scripts/listar_linguas_nao_marcadas.py`; as frases vêm primeiro). Frases e termos latinos isolados → `<foreign xml:lang="la">` (francês: `fr`; grego: `grc`); nomes científicos de plantas e animais → `<name type="taxon">`; o `<form xml:lang="la">` dos verbetes de Brotero e Vandelli fica como está.
 - [ ] Frases: conferir os `<s>` marcados automaticamente por `scripts/marcar_sentencas.py` (ainda sem `xml:id`) e depois numerá-los, continuando a numeração dos `<s>` que já existiam.
 - [ ] Testes: os 2 testes de `verbetes/tests.py` (`ImportarOcorrenciasTests`) falham porque `import_dictionary_data` lê `data/DadosDoDicionario.csv` para ocultar os provisórios, e o teste não cria esse arquivo na pasta temporária. Corrigir o teste ou o comando, sem mudar a implantação.
+- [ ] Assistente: a avaliação na página é só Boa/Ruim + comentário. Depois de ver os comentários dos testes, considerar categorias como as da ficha do relatório (Correta, Parcial, Errada, Inventou informação, Não consultou) ou uma escala, gravadas no mesmo registro (`assistente/registro.py`, linhas `tipo: avaliacao`).
 
 
 ## RDF, ontologia e dados abertos
