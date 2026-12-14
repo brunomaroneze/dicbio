@@ -57,6 +57,38 @@ class PaginaDoAssistenteTests(TestCase):
         self.assertEqual(linha['tokens_entrada'], 2130)
         self.assertEqual(linha['ferramentas'],
                          [{'ferramenta': 'consultar_verbete', 'argumentos': '{"termo": "antera"}'}])
+        self.assertEqual(len(linha['id']), 12)
+        self.assertContains(resposta, f'value="{linha["id"]}"')
+
+    def perguntar(self):
+        self.entrar()
+        with mock.patch('assistente.views.perguntar', return_value=json.loads(json.dumps(RESULTADO))):
+            self.client.post('/assistente/', {'pergunta': 'O que é antera?'})
+        return self.linhas_do_registro()[0]['id']
+
+    def test_avaliacao_fica_registrada_e_pode_ser_refeita(self):
+        id_pergunta = self.perguntar()
+        r = self.client.post('/assistente/avaliar/', {'id_pergunta': id_pergunta, 'avaliacao': 'ruim'})
+        self.assertEqual(r.json(), {'ok': True})
+        self.client.post('/assistente/avaliar/', {'id_pergunta': id_pergunta, 'avaliacao': 'boa',
+                                                  'comentario': '  Faltou a etimologia. '})
+        pergunta, primeira, segunda = self.linhas_do_registro()
+        self.assertEqual(primeira['tipo'], 'avaliacao')
+        self.assertEqual(primeira['avaliacao'], 'ruim')
+        self.assertEqual(segunda['id_pergunta'], id_pergunta)
+        self.assertEqual(segunda['testador'], 'Ana Souza')
+        self.assertEqual(segunda['comentario'], 'Faltou a etimologia.')
+
+    def test_avaliacao_recusa_pergunta_de_outra_sessao_e_valor_invalido(self):
+        id_pergunta = self.perguntar()
+        r = self.client.post('/assistente/avaliar/', {'id_pergunta': 'outro', 'avaliacao': 'boa'})
+        self.assertEqual(r.status_code, 400)
+        r = self.client.post('/assistente/avaliar/', {'id_pergunta': id_pergunta, 'avaliacao': 'ótima'})
+        self.assertEqual(r.status_code, 400)
+        self.client.post('/assistente/', {'acao': 'sair'})
+        r = self.client.post('/assistente/avaliar/', {'id_pergunta': id_pergunta, 'avaliacao': 'boa'})
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(len(self.linhas_do_registro()), 1)
 
     def test_creditos_esgotados_mostram_aviso_e_registram_o_erro(self):
         self.entrar()
@@ -86,11 +118,15 @@ class ExportarRegistroTests(TestCase):
         with TemporaryDirectory() as pasta:
             registro = Path(pasta) / 'registro.jsonl'
             registro.write_text('\n'.join(json.dumps(l, ensure_ascii=False) for l in [
-                {'data_hora': '2026-12-14T10:00:00-03:00', 'testador': 'Ana', 'modelo': 'S5',
+                {'id': 'a1', 'data_hora': '2026-12-14T10:00:00-03:00', 'testador': 'Ana', 'modelo': 'S5',
                  'pergunta': 'p1', 'resposta': 'r1', 'segundos': 1.6, 'custo': 0.003,
                  'ferramentas': [{'ferramenta': 'consultar_verbete', 'argumentos': '{"termo": "antera"}'}]},
                 {'data_hora': '2026-12-14T10:05:00-03:00', 'testador': 'Beto', 'modelo': 'S5',
                  'pergunta': 'p2', 'erro': 'falhou'},
+                {'tipo': 'avaliacao', 'id_pergunta': 'a1', 'data_hora': '2026-12-14T10:01:00-03:00',
+                 'testador': 'Ana', 'avaliacao': 'ruim', 'comentario': ''},
+                {'tipo': 'avaliacao', 'id_pergunta': 'a1', 'data_hora': '2026-12-14T10:02:00-03:00',
+                 'testador': 'Ana', 'avaliacao': 'boa', 'comentario': 'Faltou a data.'},
                 {'data_hora': '2026-12-14T10:09:00-03:00', 'testador': 'Ana', 'modelo': 'S5',
                  'pergunta': 'p3', 'resposta': 'r3'},
             ]) + '\n', encoding='utf-8')
@@ -103,3 +139,6 @@ class ExportarRegistroTests(TestCase):
         self.assertEqual(linhas[0]['segundos'], '1,6')
         self.assertEqual(linhas[1]['erro'], 'falhou')
         self.assertEqual(linhas[0]['avaliacao'], '')
+        self.assertEqual(linhas[0]['avaliacao_testador'], 'Boa')
+        self.assertEqual(linhas[0]['comentario_testador'], 'Faltou a data.')
+        self.assertEqual(linhas[2]['avaliacao_testador'], '')
