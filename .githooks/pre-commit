@@ -1,0 +1,28 @@
+#!/bin/sh
+# Os XML do córpus (corpus_digital/obras/*.xml) só podem ser alterados na branch corr-XML,
+# para evitar conflitos entre branches. Merges passam (trazem alterações já feitas em outra branch).
+# Ativar uma vez em cada clone: git config core.hooksPath .githooks
+
+BRANCH_XML="corr-XML"
+
+# Merge em andamento: deixa passar.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+branch=$(git symbolic-ref --short -q HEAD)
+[ "$branch" = "$BRANCH_XML" ] && exit 0
+
+arquivos=$(git diff --cached --name-only -- 'corpus_digital/obras/*.xml')
+[ -z "$arquivos" ] && exit 0
+
+echo "Commit recusado: os XML do córpus só podem ser alterados na branch $BRANCH_XML." >&2
+echo "Você está na branch ${branch:-(HEAD destacado)}, e o commit inclui:" >&2
+echo "$arquivos" | sed 's/^/  /' >&2
+echo "" >&2
+echo "Para levar as alterações (ainda não commitadas) para a $BRANCH_XML:" >&2
+echo "  git restore --staged corpus_digital/obras/" >&2
+echo "  git stash push -- corpus_digital/obras/" >&2
+echo "  git switch $BRANCH_XML" >&2
+echo "  git stash pop" >&2
+exit 1
