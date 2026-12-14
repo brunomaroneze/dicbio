@@ -237,6 +237,12 @@ As perguntas novas devem cobrir os tipos abaixo, de preferência sobre termos e 
 - Comparações entre autores ou obras.
 - Armadilhas: termos modernos, autores que não estão no córpus, perguntas com premissa falsa (ex.: "Por que Brotero condena a sangria?", sem saber se condena).
 
+### Avaliação na página
+
+Abaixo de cada resposta, a página do assistente pergunta se a resposta foi boa (👍 Boa / 👎 Ruim) e oferece um campo opcional de comentário; o botão "Enviar avaliação" grava a escolha no registro do teste, com o nome de quem avaliou e a pergunta a que se refere. Se mudar de ideia, basta escolher de novo e reenviar: vale a última avaliação. Use o comentário para dizer o que estava certo, errado ou faltando.
+
+Essa avaliação registra a impressão de quem testou, no momento da resposta, e não substitui a ficha abaixo: na exportação do registro, ela aparece em colunas próprias (`avaliacao_testador` e `comentario_testador`), separadas da avaliação detalhada (Correta, Parcial etc.), o que permite comparar as duas.
+
 ### Ficha de registro
 
 Copie a resposta inteira, e não só a avaliação: o mesmo modelo pode responder de forma diferente a cada vez. Na coluna Modelo, anote o nome que a página do assistente mostra. "Inventou informação" vale para qualquer dado ou citação que não esteja no banco, mesmo que a resposta esteja certa no geral.
