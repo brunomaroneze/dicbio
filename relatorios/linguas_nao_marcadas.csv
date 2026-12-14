@@ -1,6 +1,4 @@
 ﻿obra,pagina,bloco,lingua,categoria,palavras,fortes,trecho,contexto
-anatomiasantucci,6,p_santucci_0603,latim,frase,2,2,sunt quæ,Galeno as define assim Similares partes [[sunt quæ]] omnes sibi mutuo tum toti similes
-anatomiasantucci,244,,latim,frase,2,1,ossibus quae,como diz Cicero Quid dicam de [[ossibus quae]] subjecta corpori mirabiles commissuras habent ad
 compendio1brotero,x,n_brotero1_0004,latim,frase,4,1,agerent neque scirent etiam,Fast L Cum hontines pastoriciam vitam [[agerent neque scirent etiam]] arare terram ut ex arboribus ac
 compendio1brotero,x,n_brotero1_0004,latim,frase,5,1,ut ex arboribus ac virguliis,agerent neque scirent etiam arare terram [[ut ex arboribus ac virguliis]] decerpendo glandem arbutum mora pomaque colligerent
 compendio1brotero,xiii,n_brotero1_0009,latim,frase,3,2,etiam arare primus,foy Cain Cain fuit agricola terrem [[etiam arare primus]] excogitavit Os Egypicos que se jactavaõ
@@ -265,9 +263,7 @@ anatomiasantucci,222,,latim,termo/nome,1,1,artus,partes do Abdomen e atè os [[a
 anatomiasantucci,225,,latim,termo/nome,1,1,artus,dizphragma Os nervos que vaõ aos [[artus]] superiores Est
 anatomiasantucci,228,,latim,termo/nome,1,1,artus,outras partes visinhas Os nervos dos [[artus]] inferiores
 anatomiasantucci,228,,latim,termo/nome,1,1,artus,que se distribuem pelos membros ou [[artus]] inferiores
-anatomiasantucci,244,,latim,termo/nome,1,1,habent,ossibus quae subjecta corpori mirabiles commissuras [[habent]] ad stabilitatem apias ad artus firmandos
-anatomiasantucci,244,,latim,termo/nome,1,1,artus,commissuras habent ad stabilitatem apias ad [[artus]] firmandos accommodatas ad motum omnem corporis
-anatomiasantucci,244,,latim,termo/nome,1,1,omnem,ad artus firmandos accommodatas ad motum [[omnem]] corporis actionem As suas palavras traduzidas
+anatomiasantucci,244,,latim,termo/nome,1,1,ossibus,nat Deor pag Gal lib de [[ossibus]] pag
 anatomiasantucci,245,,latim,termo/nome,3,2,pars omnium totius,que ha no corpo Os es [[pars omnium totius]] corporis durissima ficcissima maximé terrestris
 anatomiasantucci,252,,latim,termo/nome,1,1,occiput,parte e outra do osso chamado [[occiput]] ou toutiço e obliquamente vay subindo
 anatomiasantucci,253,,latim,termo/nome,1,1,Processus,das prominencias Prominencia ou Apophisis ou [[Processus]] ou Productio
@@ -3524,6 +3520,7 @@ observSemmedo,64,p_semmedo_0112,latim,termo/nome,1,1,sapor,mandei ajuntar huma o
 observSemmedo,113,p_semmedo_0241,latim,termo/nome,1,1,genera,lib I de comp medicam per [[genera]] c fol ibi Non est aurem
 observSemmedo,113,p_semmedo_0242,latim,termo/nome,1,1,quod,est iranseundum ad aliud stante eo [[quod]] a principio visum est
 observSemmedo,113,p_semmedo_0243,latim,termo/nome,1,1,quod,ibi In acutu morbis citò mutetur [[quod]] nibil prodest in longis non statim
+observSemmedo,113,p_semmedo_0243,latim,termo/nome,1,1,quid,in longis non statim condemnetur si [[quid]] non statim profuit Idem Author loc
 observSemmedo,113,p_semmedo_0244,latim,termo/nome,1,1,sunt,meth cap I mihi fol ibi [[sunt]] quidam morbosi apparatus aut morbi quidam
 observSemmedo,113,p_semmedo_0244,latim,termo/nome,3,2,apparatus aut morbi,mihi fol ibi sunt quidam morbosi [[apparatus aut morbi]] quidam fed longi pro quorum curatione
 observSemmedo,113,p_semmedo_0244,latim,termo/nome,1,1,licet,quidam fed longi pro quorum curatione [[licet]] tibi eligere non horas dies solùm
