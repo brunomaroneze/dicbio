@@ -10,6 +10,7 @@
     {"id": "compendio1brotero", "titulo": "Compendio de Botanica, tomo 1 (Brotero)", "ativa": true},
     {"id": "compendio2brotero", "titulo": "Compendio de Botanica, tomo 2 (Brotero)", "ativa": true},
     {"id": "fazendeiroimbert", "titulo": "Manual do Fazendeiro (Imbert)", "ativa": true},
-    {"id": "novaesfebreamarela", "titulo": "Febre amarela (Novais)", "ativa": true}
+    {"id": "novaesfebreamarela", "titulo": "Febre amarela (Novais)", "ativa": true},
+    {"id": "bluteau01", "titulo": "Vocabulario Portuguez e Latino, vol. 1 (Bluteau)", "ativa": true}
   ]
 }

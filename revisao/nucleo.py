@@ -14,6 +14,7 @@ EM_LINHA = {
     "term", "s", "foreign", "w", "rs", "name", "title", "g", "sic", "corr",
     "hi", "ref", "pubPlace", "docDate", "docAuthor", "date", "gap", "lb",
     "emph", "persName", "placeName", "abbr", "expan", "choice", "c", "pc",
+    "usg", "xr", "etym",
 }
 TOKEN = re.compile(r"<!--.*?-->|<\?.*?\?>|<!\[CDATA\[.*?\]\]>|<[^>]+>|[^<]+", re.S)
 CARACTERE = re.compile(r"&[^;\s]+;|\s+|.", re.S)
