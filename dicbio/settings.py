@@ -170,6 +170,9 @@ OBRAS_COM_IMAGENS = {
     'observSemmedo': (
         'Biblioteca Nacional Central de Roma / Google, via Internet Archive',
         'https://archive.org/details/bub_gb_qCVH54Hs2i0C', 'domínio público'),
+    'bluteau01': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-01-completo', 'domínio público'),
 }
 
 # --- Configuração de Cache ---

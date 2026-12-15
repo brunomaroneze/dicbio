@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-11-25T00:54:50Z. . 
+Schema generated from ODD source 2026-12-15T00:04:58Z. . 
 TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
 TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
   
@@ -2735,6 +2735,9 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
          <ref name="tei_dhtbdictScrap"/>
          <ref name="tei_dhtbform"/>
          <ref name="tei_dhtbdef"/>
+         <ref name="tei_dhtbetym"/>
+         <ref name="tei_dhtbusg"/>
+         <ref name="tei_dhtbxr"/>
       </choice>
    </define>
    <define name="tei_dhtbmodel.entryPart.top">
@@ -2746,6 +2749,9 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
          <ref name="tei_dhtbdictScrap"/>
          <ref name="tei_dhtbform"/>
          <ref name="tei_dhtbdef"/>
+         <ref name="tei_dhtbetym"/>
+         <ref name="tei_dhtbusg"/>
+         <ref name="tei_dhtbxr"/>
       </choice>
    </define>
    <define name="tei_dhtbmodel.global.edit">
@@ -6394,6 +6400,75 @@ Suggested values include: 1] simple; 2] lemma; 3] variant; 4] compound; 5] deriv
          <ref name="tei_dhtbmacro.paraContent"/>
          <ref name="tei_dhtbatt.global.attributes"/>
          <ref name="tei_dhtbatt.lexicographic.attributes"/>
+         <empty/>
+      </element>
+   </define>
+   <define name="tei_dhtbetym">
+      <element name="etym">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(etymology) encloses the etymological information in a dictionary entry. [10.3.4. Etymological Information]</a:documentation>
+         <zeroOrMore>
+            <choice>
+               <text/>
+               <ref name="tei_dhtbmodel.gLike"/>
+               <ref name="tei_dhtbmodel.global"/>
+               <ref name="tei_dhtbmodel.inter"/>
+               <ref name="tei_dhtbmodel.phrase"/>
+               <ref name="tei_dhtbdef"/>
+               <ref name="tei_dhtbetym"/>
+               <ref name="tei_dhtbusg"/>
+               <ref name="tei_dhtbxr"/>
+            </choice>
+         </zeroOrMore>
+         <ref name="tei_dhtbatt.global.attributes"/>
+         <ref name="tei_dhtbatt.lexicographic.attributes"/>
+         <ref name="tei_dhtbatt.typed.attributes"/>
+         <empty/>
+      </element>
+   </define>
+   <define name="tei_dhtbusg">
+      <element name="usg">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(usage) contains usage information in a dictionary entry. [10.3.5.2. Usage Information and Other Labels]</a:documentation>
+         <ref name="tei_dhtbmacro.paraContent"/>
+         <ref name="tei_dhtbatt.global.attributes"/>
+         <ref name="tei_dhtbatt.lexicographic.attributes"/>
+         <ref name="tei_dhtbatt.typed.attribute.subtype"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">classifies the usage information using any convenient typology.
+Sample values include: 1] geo (geographic); 2] time; 3] dom (domain); 4] register (register); 5] style; 6] plev (preference level); 7] lang (language); 8] gram (grammatical); 9] syn (synonym); 10] hyper (hypernym); 11] colloc (collocation); 12] comp (complement); 13] obj (object); 14] subj (subject); 15] verb; 16] hint</a:documentation>
+               <data type="token">
+                  <param name="pattern">[^\p{C}\p{Z}]+</param>
+               </data>
+            </attribute>
+         </optional>
+         <empty/>
+      </element>
+   </define>
+   <define name="tei_dhtbxr">
+      <element name="xr">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(cross-reference phrase) contains a phrase, sentence, or icon referring the reader to some other location in this or another text. [10.3.5.3. Cross-References to Other Entries]</a:documentation>
+         <zeroOrMore>
+            <choice>
+               <text/>
+               <ref name="tei_dhtbmodel.gLike"/>
+               <ref name="tei_dhtbmodel.phrase"/>
+               <ref name="tei_dhtbmodel.inter"/>
+               <ref name="tei_dhtbusg"/>
+               <ref name="tei_dhtbmodel.global"/>
+            </choice>
+         </zeroOrMore>
+         <ref name="tei_dhtbatt.global.attributes"/>
+         <ref name="tei_dhtbatt.lexicographic.attributes"/>
+         <ref name="tei_dhtbatt.typed.attribute.subtype"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indicates the type of cross reference, using any convenient typology.
+Sample values include: 1] syn (synonym); 2] etym (etymological); 3] cf (compare or consult); 4] illus (illustration)</a:documentation>
+               <data type="token">
+                  <param name="pattern">[^\p{C}\p{Z}]+</param>
+               </data>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>

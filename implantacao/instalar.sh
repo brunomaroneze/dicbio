@@ -127,7 +127,7 @@ server {
         alias $BASE/atual/mediafiles/;
     }
     # Só as obras com imagens liberadas (OBRAS_COM_IMAGENS, em dicbio/settings.py).
-    location ~ ^/imagens/((?:carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
+    location ~ ^/imagens/((?:bluteau01|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
         alias $IMAGENS/\$1;
         add_header Cache-Control "public, max-age=604800";
     }
