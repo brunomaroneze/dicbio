@@ -33,11 +33,19 @@ TOKEN = re.compile(r'<!--.*?-->|<\?.*?\?>|<!\[CDATA\[.*?\]\]>|<[^>]+>|[^<]+', re
 NOME = re.compile(r'</?\s*([\w:.-]+)')
 CARACTERE = re.compile(r'&[^;\s]+;|.', re.S)
 
-BLOCOS = {'p', 'note', 'sense'}
+BLOCOS = {'p', 'note', 'sense', 'quote'}
+# Filhos que dividem o bloco em trechos segmentados à parte (como os <s> já existentes):
+# o TEI não aceita <cit>, <xr> nem <usg> dentro de <s> (abonações, remissões "Vid. X" e
+# rótulos "Termo de Medico" do Bluteau); as frases os contornam e eles ficam fora delas.
+DIVISORES = {'cit', 'xr', 'usg'}
 # Filhos que impedem a segmentação do próprio bloco (os blocos internos são tratados à parte).
 ESTRUTURAIS = {'p', 'list', 'sense', 'table', 'lg', 'div', 'figure', 'floatingText', 'quote',
                'cit', 'sp', 'entry', 'form', 'def', 'ab', 'head'}
 MARCOS = {'pb', 'lb', 'cb', 'milestone', 'anchor', 'fw'}
+# Abreviaturas próprias de uma obra (não entram na lista geral).
+ABREVIATURAS_OBRA = {
+    'bluteau01': {'Vid', 'vid'},  # incluir os demais volumes do Bluteau
+}
 
 ABREVIATURAS = set('''
 Sr Srs Snr Snrs Sra Dr Drs D Dª V VV Exc Exa Exm Excia Ill Illm Illmo Rev Revm S SS Sto Sta
@@ -164,6 +172,11 @@ class Segmentador:
             inicio = 0
             while v[inicio] == ' ':
                 inicio += 1
+        # Pontuação que fecha o que veio antes do divisor ("(<usg>…</usg>) He, quando…") fica fora.
+        while inicio < len(v) and (v[inicio] in FECHO + '.,;:' or v[inicio] == ' '):
+            inicio += 1
+        if inicio >= len(v.rstrip()):
+            return
         cortes = [inicio]
         for fim_frase, ini_prox in self.limites(v):
             if ini_prox <= inicio:
@@ -180,8 +193,11 @@ class Segmentador:
             while v[ult] == ' ':
                 ult -= 1
             # Remissão solta (Est. 4., V. 2., (3.), Gryllus.) fica na frase anterior.
+            # Também referência feita só de abreviaturas e números (Mart. lib. 9. cap. 15.).
             if frases and not re.search(r'[a-zà-ÿ]{3}', v[a:ult + 1].replace('Est', '').replace('Fig', '')) \
-                    or frases and re.fullmatch(r'[A-Z][^\W\d_]+\.', v[a:ult + 1]):
+                    or frases and re.fullmatch(r'[A-Z][^\W\d_]+\.', v[a:ult + 1]) \
+                    or frases and re.fullmatch(r'(?:[^\W\d_]{1,8}\.|\d+[.,]?)(?:\s+(?:[^\W\d_]{1,8}\.|\d+[.,]?))*',
+                                               v[a:ult + 1]):
                 frases[-1] = (frases[-1][0], ult)
                 self.estatistica['remissões juntadas à frase anterior'] += 1
                 continue
@@ -217,13 +233,13 @@ class Segmentador:
 
     def bloco(self, no, insercoes):
         filhos_el = [f for f in no.filhos if isinstance(f, No)]
-        if any(f.nome in ESTRUTURAIS for f in filhos_el):
+        if any(f.nome in ESTRUTURAIS and f.nome not in DIVISORES for f in filhos_el):
             self.estatistica[f'{no.nome} com filhos estruturais (só os internos)'] += 1
             return
         # Divide o conteúdo pelos <s> já existentes.
         trecho = []
         for f in no.filhos + [None]:
-            if f is None or (isinstance(f, No) and f.nome == 's'):
+            if f is None or (isinstance(f, No) and (f.nome == 's' or f.nome in DIVISORES)):
                 self.segmentar(trecho, insercoes)
                 trecho = []
             else:
@@ -257,12 +273,15 @@ def main():
     for stem, xml in textos.items():
         if args.obra and stem not in args.obra:
             continue
-        seg = Segmentador(abrev)
+        seg = Segmentador(abrev | ABREVIATURAS_OBRA.get(stem, set()))
         insercoes = []
         percorrer(arvore(xml), seg, insercoes)
-        novo = xml
-        for pos, tag in sorted(insercoes, key=lambda x: (x[0], x[1] == '<s>'), reverse=True):
-            novo = novo[:pos] + tag + novo[pos:]
+        # Monta o resultado de uma vez (inserir uma a uma é lento em arquivos grandes).
+        partes, cursor = [], 0
+        for pos, tag in sorted(insercoes, key=lambda x: (x[0], x[1] == '<s>')):
+            partes += [xml[cursor:pos], tag]
+            cursor = pos
+        novo = ''.join(partes) + xml[cursor:]
         assert texto_visivel(novo) == texto_visivel(xml), stem
         e = seg.estatistica
         print(f"{stem}: {e['frases']} frases novas | p {e['p']}, note {e['note']}, sense {e['sense']} | "

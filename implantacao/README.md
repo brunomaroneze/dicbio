@@ -16,7 +16,7 @@ A cada 10 minutos, a VPS verifica se o `main` mudou. Se mudou, prepara uma vers�
 
 ## Imagens
 
-O site usa `/srv/dicbio/imagens`, a mesma pasta da conferência, mas **sem senha** e só para as obras liberadas (Carvalho, Imbert, Semedo e Vandelli). Nas demais aparece "Imagem indisponível" e, se houver, o link para o `facs` original. Para copiar as imagens de uma obra, ver `revisao/README.md`. Depois de copiar, refazer o site:
+O site usa `/srv/dicbio/imagens`, a mesma pasta da conferência, mas **sem senha** e só para as obras liberadas (Bluteau, Carvalho, Imbert, Semedo e Vandelli). Nas demais aparece "Imagem indisponível" e, se houver, o link para o `facs` original. Para copiar as imagens de uma obra, ver `revisao/README.md`. Depois de copiar, refazer o site:
 
     sudo truncate -s 0 /srv/dicbio/site/publicado.txt
     sudo systemctl start dicbio-site-atualizar.service
