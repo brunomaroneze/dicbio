@@ -118,7 +118,7 @@ amarella,amarela,100,regras: dobradas,x
 teem,tem,100,regras: ee>e,x
 organos,órgãos,99,sem correspondência,x
 medulla,medula,99,regras: dobradas,x
-calyz,calis,99,"regras: y>i, z>s",
+calyz,cálice,99,norma do termo,
 cellulas,células,98,regras: dobradas,x
 humidade,umidade,98,regras: h inicial,x
 seccas,secas,97,regras: dobradas,x
@@ -142,6 +142,7 @@ successo,sucesso,89,regras: dobradas,x
 efpecie,especie,88,regras: f>s (ſ),x
 mayores,maiores,88,regras: y>i,x
 fizerao,fizeram,87,regras: ao>am,x
+recto,reto,87,lema do termo,
 lateraes,laterais,85,regras: aes>ais,x
 commua,comum,85,regras: dobradas,x
 secca,seca,85,regras: dobradas,x
@@ -181,6 +182,7 @@ circumstancia,circunstância,72,regras: m>n,x
 umbrella,umbrela,72,regras: dobradas,
 comtudo,contudo,72,regras: m>n,x
 dictos,ditos,71,regras: ct>t,x
+insectos,insetos,71,norma do termo,
 et,,70,sem correspondência,x
 applicado,aplicado,70,regras: dobradas,x
 dicta,dita,70,regras: ct>t,x
@@ -189,7 +191,7 @@ accesso,acesso,70,regras: dobradas,x
 daquelles,daqueles,69,regras: dobradas,x
 differenca,diferença,69,regras: dobradas,x
 calyx,cálix,69,regras: y>i,
-caliz,calis,69,regras: z>s,
+caliz,cálice,69,norma do termo,
 pellos,pelos,69,regras: dobradas,x
 efficazes,eficazes,68,regras: dobradas,x
 cahem,caem,68,regras: h medial,x
@@ -479,7 +481,7 @@ infallivel,infalível,31,regras: dobradas,
 emolliente,emoliente,31,regras: dobradas,
 artus,,31,sem correspondência,
 naquelle,naquele,31,regras: dobradas,
-isophago,isófago,31,regras: ph>f,
+isophago,esôfago,31,norma do termo,
 trociscos,,31,sem correspondência,
 opercula,,31,sem correspondência,
 sahido,saído,30,regras: h medial,
@@ -504,6 +506,7 @@ canosinhos,,30,sem correspondência,
 tympano,tímpano,30,regras: y>i,
 avendo,,30,sem correspondência,
 mayormente,maiormente,30,regras: y>i,
+insecto,inseto,30,norma do termo,
 relacoens,relações,29,regras: oens>oes,
 stirpium,,29,sem correspondência,
 descanco,,29,sem correspondência,
@@ -677,7 +680,7 @@ truncata,,23,sem correspondência,
 sedum,,23,sem correspondência,
 applicarao,aplicarão,23,regras: dobradas,
 cylindricos,cilíndricos,23,regras: y>i,
-althea,alteá,23,regras: th>t,
+althea,alteia,23,lema do termo,
 augmentao,aumentam,23,"regras: ao>am, gm>m",
 pay,pai,23,regras: y>i,
 algus,,23,sem correspondência,
@@ -799,7 +802,7 @@ hypericum,,20,sem correspondência,
 cellula,célula,20,regras: dobradas,
 occultas,ocultas,20,regras: dobradas,
 levao,levam,20,regras: ao>am,
-hermaphroditos,hermafroditos,20,regras: ph>f,
+hermaphroditos,hermafroditas,20,norma do termo,
 obstruccao,obstrução,20,regras: dobradas,
 voyage,,20,sem correspondência,
 conheceo,conheceu,20,regras: eo>eu,
@@ -1201,9 +1204,9 @@ connexao,conexão,14,regras: dobradas,
 catarrho,catarro,14,regras: rh>r,
 succedidos,sucedidos,14,regras: dobradas,
 sagittal,sagital,14,regras: dobradas,
-villos,,14,sem correspondência,
+villos,vilos,14,norma do termo,
 aproveitao,aproveitam,14,regras: ao>am,
-mammaes,mamães,14,regras: dobradas,
+mammaes,mamais,14,norma do termo,
 serratum,,14,sem correspondência,
 branchiae,,14,sem correspondência,
 bombyx,bômbix,14,regras: y>i,
@@ -2311,6 +2314,7 @@ sipunculus,,8,sem correspondência,
 periancio,,8,sem correspondência,
 nymphae,,8,sem correspondência,
 perianth,,8,sem correspondência,
+pericarpio,pericarpo,8,norma do termo,
 illustres,ilustres,7,regras: dobradas,
 naturæ,,7,sem correspondência,
 physiologia,fisiologia,7,"regras: ph>f, y>i",
@@ -5064,6 +5068,7 @@ duplicate,,4,sem correspondência,
 bigeminum,,4,sem correspondência,
 umbellas,umbelas,4,regras: dobradas,
 valvis,,4,sem correspondência,
+rezina,resina,4,lema do termo,
 escriptores,escritores,3,regras: p mudo,
 avellar,avelar,3,regras: dobradas,
 brotero,,3,sem correspondência,
@@ -26458,7 +26463,7 @@ explicatione,,1,sem correspondência,
 pertinen,,1,sem correspondência,
 inferios,,1,sem correspondência,
 attenuados,atenuados,1,regras: dobradas,
-jalatinosa,,1,sem correspondência,
+jalatinosa,gelatinosa,1,norma do termo,
 encontrandose,,1,sem correspondência,
 triturao,trituram,1,regras: ao>am,
 dissolverse,,1,sem correspondência,
@@ -31507,8 +31512,8 @@ affinitas,,1,sem correspondência,
 clandestinæ,,1,sem correspondência,
 tryginia,triginia,1,regras: y>i,
 poligynia,poliginia,1,regras: y>i,
-hermophroditas,,1,sem correspondência,
-calizes,,1,sem correspondência,
+hermophroditas,hermafroditas,1,norma do termo,
+calizes,cálices,1,norma do termo,
 crypripedium,,1,sem correspondência,
 calceolus,,1,sem correspondência,
 algæ,,1,sem correspondência,
