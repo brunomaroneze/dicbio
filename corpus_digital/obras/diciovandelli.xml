@@ -5736,7 +5736,8 @@
       <pb xml:id="pb_vandelli_0080" n="74"
         facs="https://ia800403.us.archive.org/BookReader/BookReaderImages.php?zip=/14/items/diccionariodost00vand/diccionariodost00vand_jp2.zip&amp;file=diccionariodost00vand_jp2/diccionariodost00vand_0088.jp2&amp;id=diccionariodost00vand"/>
       <div type="parte">
-        <head xml:id="h_vandelli_0068">CLASSE V. INSECTOS.</head>
+        <head xml:id="h_vandelli_0068">CLASSE V. <term lemma="inseto" norm="INSETOS" msd="plural"
+            >INSECTOS</term>.</head>
         <div type="letra">
           <head xml:id="h_vandelli_0069">A.</head>
           <entry>
@@ -8180,7 +8181,7 @@
                   norm="insetos" msd="plural" xml:id="t_vandelli_0163">insectos</term> logo que
                 sahem do Ovo, a que podemos clamar estado da infancia no <term lemma="inseto"
                   xml:id="t_vandelli_0164">insecto</term>, de cujo estado passa o <term
-                  lemma="inseto" xml:id="t_vandelli_0165"> insecto</term> ao de pupa.</s></sense>
+                  lemma="inseto" xml:id="t_vandelli_0165">insecto</term> ao de pupa.</s></sense>
           </entry>
           <entry>
             <form xml:lang="la">LINGUA Spiralis.</form>
@@ -18674,8 +18675,8 @@
             <p xml:id="p_vandelli_0690"><s>Utriculi.</s>
               <s>Saõ os folliculos, ou pequenos vasos chêos do humor nutritivo das plantas.</s></p>
             <p xml:id="p_vandelli_0691"><s>Glandulae foliaceae. fig. 118. c. <term lemma="glândula"
-                  norm="Glândulas" msd="plural" xml:id="t_vandelli_0972"> Glandulas</term> postas nas
-                  <term lemma="folha" msd="plural" xml:id="t_vandelli_0973">folhas</term>: nas
+                  norm="Glândulas" msd="plural" xml:id="t_vandelli_0972"> Glandulas</term> postas
+                nas <term lemma="folha" msd="plural" xml:id="t_vandelli_0973">folhas</term>: nas
                 incisoens Salix, na base Amygdalus communis, na superficie superior da <term
                   xml:id="t_vandelli_0974"> folha</term>, Tamarix, na superficie inferior,
                 Pinguicula.</s></p>
