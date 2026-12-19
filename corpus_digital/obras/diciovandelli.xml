@@ -798,15 +798,15 @@
             <entry>
               <form xml:lang="la">— Denticulato-ciliata.</form>
               <sense xml:id="sn_vandelli_0102"><s>Que tem na borda excavaçoes, e prominencias
-                  agudas, e alem disso <term lemma="papila" norm="papilas" senseNumber="3"
-                    ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
+                  agudas, e alem disso <term lemma="papila" norm="papilas" msd="plural"
+                    senseNumber="3" ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                     xml:id="t_vandelli_0020">papillas</term>, ou fibras carnosas a modo de
                   cilias.</s></sense>
             </entry>
             <entry>
               <form xml:lang="la">— Supra aculeata.</form>
               <sense xml:id="sn_vandelli_0103"><s>Com aculeos, ou <term lemma="papila"
-                    norm="papilas" senseNumber="3"
+                    norm="papilas" msd="plural" senseNumber="3"
                     ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                     xml:id="t_vandelli_0021">papillas</term> rijas, e agudas na parte superior, como
                   no Gato.</s></sense>
@@ -1829,8 +1829,8 @@
           <entry>
             <form xml:lang="la">MYSTAX.</form>
             <sense xml:id="sn_vandelli_0287"><s>He a barba ou pelos rijos ou <term lemma="vibrissa"
-                  xml:id="t_vandelli_0045">vibrissas</term> reviradas para a parte da face, ou
-                genas.</s>
+                  msd="plural" xml:id="t_vandelli_0045">vibrissas</term> reviradas para a parte da
+                face, ou genas.</s>
               <s>Tab.III.fig.4.b.</s></sense>
           </entry>
         </div>
@@ -4573,8 +4573,9 @@
             </entry>
             <entry>
               <form xml:lang="la">— Squamosa.</form>
-              <sense xml:id="sn_vandelli_0759"><s><term lemma="escamoso" xml:id="t_vandelli_0091"
-                    >Escamosos</term>, cubertos de escamas em lugar de pélle.</s>
+              <sense xml:id="sn_vandelli_0759"><s><term lemma="escamoso" msd="masculino plural"
+                    xml:id="t_vandelli_0091">Escamosos</term>, cubertos de escamas em lugar de
+                  pélle.</s>
                 <s>Labrus, Sciæna, Sparus.</s></sense>
             </entry>
           </entry>
@@ -4829,7 +4830,7 @@
             <entry>
               <form xml:lang="la">— Papillosum.</form>
               <sense xml:id="sn_vandelli_0799">
-                <s>Com <term lemma="papila" norm="papilas" senseNumber="3"
+                <s>Com <term lemma="papila" norm="papilas" msd="plural" senseNumber="3"
                     ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                     xml:id="t_vandelli_0096">papillas</term>; Nos Nantes, Squalus,
                 Pristis.</s></sense>
@@ -6032,7 +6033,7 @@
             <entry>
               <form xml:lang="la">— Papillosum.</form>
               <sense xml:id="sn_vandelli_0999">
-                <s>Com <term lemma="papila" norm="papilas" senseNumber="3"
+                <s>Com <term lemma="papila" norm="papilas" msd="plural" senseNumber="3"
                     ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                     xml:id="t_vandelli_0115">papillas</term> prominentes para teçer.
                 Aranea.</s></sense>
@@ -14479,7 +14480,7 @@
               <sense xml:id="sn_vandelli_2616">
                 <s>Coroada de <term lemma="tubérculo" norm="tubérculos" msd="plural"
                     xml:id="t_vandelli_0295">tuberculos</term> redondos, e elevados, como <term
-                    lemma="papila" norm="papilas" senseNumber="3"
+                    lemma="papila" norm="papilas" msd="plural" senseNumber="3"
                     ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                     xml:id="t_vandelli_0296">papillas</term>.</s>
                 <s>Buccinum auricularia.</s>
@@ -14599,8 +14600,8 @@
             <entry>
               <form xml:lang="la">— Fornicato-squamosa.</form>
               <sense xml:id="sn_vandelli_2638">
-                <s>Arqueada, e <term lemma="escamoso" xml:id="t_vandelli_0298">escamosa</term>, ou
-                  com escamas.</s></sense>
+                <s>Arqueada, e <term lemma="escamoso" msd="feminino singular"
+                    xml:id="t_vandelli_0298">escamosa</term>, ou com escamas.</s></sense>
             </entry>
             <entry>
               <form xml:lang="la">— Fragilis.</form>
@@ -15868,8 +15869,8 @@
               <s>A abertura, e a fauce, ou a embocadura aberta, e larga.</s></p>
             <p xml:id="p_vandelli_0041"><s>Fig. 20.</s>
               <s xml:id="s_vandelli_0024">Trochus maculatus. Concha conica; a. base com pequenos
-                inchaços, a maneira de <term lemma="papila" norm="papilas" senseNumber="3"
-                  ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
+                inchaços, a maneira de <term lemma="papila" norm="papilas" msd="plural"
+                  senseNumber="3" ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                   xml:id="t_vandelli_0326">papillas</term>, b. b. giros cubertos com <term
                   lemma="tubérculo" norm="tubérculos" msd="plural" xml:id="t_vandelli_0327"
                   >tuberculos</term> miudos, dispostos como as telhas, o ventre inferiormente quasi
@@ -16419,8 +16420,8 @@
           </div>
           <div type="item" n="6">
             <p xml:id="p_vandelli_0132">6. <s>d.) — Squamosa.</s>
-              <s>Chama-se <term lemma="escamoso" xml:id="t_vandelli_0422">escamosa</term> sendo
-                cuberta de escamas. Lilium.</s></p>
+              <s>Chama-se <term lemma="escamoso" msd="feminino singular" xml:id="t_vandelli_0422"
+                  >escamosa</term> sendo cuberta de escamas. Lilium.</s></p>
             <p xml:id="p_vandelli_0133"><s>— Duplicata.</s>
               <s>Sendo duplicada. Fritilaria.</s></p>
             <p xml:id="p_vandelli_0134"><s>— Solida.</s>
@@ -16434,8 +16435,8 @@
                   >bulbosa</term> he de huma substancia mais molle, <term lemma="sucoso"
                   norm="sucosa" msd="feminino singular" xml:id="t_vandelli_0428">succosa</term>; ou
                 esta he tunicata.</s>
-              <s>Allium sativum, ou <term lemma="escamoso" xml:id="t_vandelli_0429"
-                >escamosa</term>.</s>
+              <s>Allium sativum, ou <term lemma="escamoso" msd="feminino singular"
+                  xml:id="t_vandelli_0429">escamosa</term>.</s>
               <s>Lilium. <pb xml:id="pb_vandelli_0202" n="196"
                   facs="https://ia800403.us.archive.org/BookReader/BookReaderImages.php?zip=/14/items/diccionariodost00vand/diccionariodost00vand_jp2.zip&amp;file=diccionariodost00vand_jp2/diccionariodost00vand_0210.jp2&amp;id=diccionariodost00vand"
                 />dobrada.</s>
@@ -16710,8 +16711,8 @@
               <s>Diz-se daquelle <term xml:id="t_vandelli_0499">caule</term>, cujos ramos, que tem
                   <term lemma="gomo" msd="plural" xml:id="t_vandelli_0500">gomos</term>, ou <term
                   lemma="gema" msd="plural" xml:id="t_vandelli_0501"> gemas</term>, descendo até á
-                terra lançaõ nella novas <term lemma="raiz" xml:id="t_vandelli_0502">raizes</term>,
-                e destas nascem novas hastes.</s>
+                terra lançaõ nella novas <term lemma="raiz" msd="plural" xml:id="t_vandelli_0502"
+                  >raizes</term>, e destas nascem novas hastes.</s>
               <s>Ajuga reptans, Viola odorata.</s></p>
             <p xml:id="p_vandelli_0212"><s>— Stolones.</s>
               <s><term lemma="pimpolho" msd="plural" xml:id="t_vandelli_0503">Pimpolhos</term>, que
@@ -16733,8 +16734,8 @@
               <s>Hedera helix.</s></p>
             <p xml:id="p_vandelli_0215"><s>— Repens.</s>
               <s><term lemma="caule" xml:id="t_vandelli_0509">Caule</term>, que lança varias <term
-                  lemma="raiz" xml:id="t_vandelli_0510">raizes</term> extendendo-se horizontalmente
-                sobre a terra.</s>
+                  lemma="raiz" msd="plural" xml:id="t_vandelli_0510">raizes</term> extendendo-se
+                horizontalmente sobre a terra.</s>
               <s>Potentilla anserina.</s>
               <s>Lysimachia nummularia.</s></p>
           </div>
@@ -17109,8 +17110,8 @@
           <head xml:id="h_vandelli_0114">FOLIA</head>
           <div type="item" n="28">
             <p xml:id="p_vandelli_0315">28. <s>FOLIA.</s>
-              <s>As <term lemma="folha" xml:id="t_vandelli_0566">folhas</term> saõ os orgaõs do
-                movimento da planta.</s></p>
+              <s>As <term lemma="folha" msd="plural" xml:id="t_vandelli_0566">folhas</term> saõ os
+                orgaõs do movimento da planta.</s></p>
           </div>
           <div type="item" n="29">
             <p xml:id="p_vandelli_0316">29. <s>Em quanto á terminaçaõ.</s>
@@ -17140,10 +17141,10 @@
                 que differem das <term lemma="bráctea" norm="brácteas" msd="plural"
                   xml:id="t_vandelli_0576">bracteas</term>, que cahem. Salvia.</s></p>
             <p xml:id="p_vandelli_0324">— 6.) <s>Seminalia. fig. 88.</s>
-              <s>As primeiras <term lemma="folha" xml:id="t_vandelli_0577">folhas</term>, que sahem
-                da <term xml:id="t_vandelli_0578">semente</term>, que dantes foraõ os <term
-                  lemma="cotilédone" norm="cotilédones" msd="plural" xml:id="t_vandelli_0579"
-                  >cotyledones</term>, e estas cahem.</s>
+              <s>As primeiras <term lemma="folha" msd="plural" xml:id="t_vandelli_0577"
+                  >folhas</term>, que sahem da <term xml:id="t_vandelli_0578">semente</term>, que
+                dantes foraõ os <term lemma="cotilédone" norm="cotilédones" msd="plural"
+                  xml:id="t_vandelli_0579">cotyledones</term>, e estas cahem.</s>
               <s>Brassica rapa.</s></p>
           </div>
           <div type="item" n="30">
@@ -18658,7 +18659,7 @@
           </div>
           <div type="item" n="82">
             <p xml:id="p_vandelli_0686">82. <s>d.) Glandulae. fig. 118. c. 119.</s>
-              <s>Saõ humas <term lemma="papila" norm="papilas" senseNumber="3"
+              <s>Saõ humas <term lemma="papila" norm="papilas" msd="plural" senseNumber="3"
                   ref="http://dicbio.fflch.usp.br/recurso/entry_papila_sense3"
                   xml:id="t_vandelli_0968">papillas</term>, ou pequenas eminencias redondas, que
                 separaõ hum humor nas incisuras das <term lemma="folha" msd="plural"
@@ -20194,8 +20195,8 @@
                   lemma="antera" norm="anteras" msd="plural" xml:id="t_vandelli_1268"
                   >antheras</term>, e consta de germe, stilo, e <term xml:id="t_vandelli_1269">
                   estigma</term>.</s></p>
-            <p xml:id="p_vandelli_1157"><s>Os <term lemma="pistilo" xml:id="t_vandelli_1270"
-                  >pistilos</term> saõ differentes.</s></p>
+            <p xml:id="p_vandelli_1157"><s>Os <term lemma="pistilo" msd="plural"
+                  xml:id="t_vandelli_1270">pistilos</term> saõ differentes.</s></p>
             <p xml:id="p_vandelli_1158"><s>Em quanto ao numero, ás <term lemma="lacínia"
                   norm="lacínias" msd="plural" xml:id="t_vandelli_1271">lacinias</term>, á figura,
                 comprimento, grossura, e situaçaõ.</s></p>
@@ -20718,8 +20719,8 @@
                 hilo.</s>
               <s>O Corculo no principio da vegetaçaõ, extende as suas duas partes.</s></p>
             <p xml:id="p_vandelli_1340"><s>Plumula.</s>
-              <s>He a parte <term lemma="escamoso" xml:id="t_vandelli_1360">escamosa</term> do
-                corculo ascendente.</s></p>
+              <s>He a parte <term lemma="escamoso" msd="feminino singular" xml:id="t_vandelli_1360"
+                  >escamosa</term> do corculo ascendente.</s></p>
             <pb xml:id="pb_vandelli_0284" n="278"
               facs="https://ia800403.us.archive.org/BookReader/BookReaderImages.php?zip=/14/items/diccionariodost00vand/diccionariodost00vand_jp2.zip&amp;file=diccionariodost00vand_jp2/diccionariodost00vand_0292.jp2&amp;id=diccionariodost00vand"/>
             <p xml:id="p_vandelli_1341"><s>Rostellum.</s>
