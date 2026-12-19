@@ -518,8 +518,9 @@
 				<p xml:id="p_brotero1_0023">
 					<s xml:id="s_brotero1_0051">A historia nam nos assegura de que as tradiçoens
 						sobre os usos tanto economicos como medicinaes das <term lemma="planta"
-							xml:id="t_brotero1_0011"> plantas</term> passassem a ser escriptos nos
-						primeiros seculos depois da horrivel catastrophe do diluvio.</s>
+							msd="plural" xml:id="t_brotero1_0011">plantas</term> passassem a ser
+						escriptos nos primeiros seculos depois da horrivel catastrophe do
+						diluvio.</s>
 					<s xml:id="s_brotero1_0052">Parece contudo que a Botanica medicinal traditiva
 						nam tardou muitos seculos depois da dispersam das gentes em ser escripta
 						entre as naçoens civilizadas, principalmente no Egypto.</s>
@@ -633,12 +634,12 @@
 					facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-15/UCFCTBt-B-78-1-15_item1/UCFCTBt-B-78-1-15_JPG/UCFCTBt-B-78-1-15_JPG_24-C-R0120/UCFCTBt-B-78-1-15_0021_XVII_t24-C-R0120.jpg"/>
 				<p xml:id="p_brotero1_0026">
 					<s xml:id="s_brotero1_0076">Lemos na historia destes obscuros, e supersticiosos
-						tempos que hum certo numero de <term lemma="planta" xml:id="t_brotero1_0013"
-							>plantas</term> fora entam consagrado aos Deoses por motivos religiosos
-							<note xml:id="n_brotero1_0014"><s>Como foraõ por ex. a artemisia,
-								consagrada a Artemis ou Diana (porque naõ derivou o nome de
-								Artemisia mulher de Mausolo, rey de Caria, como Plinio e outros
-								disseraõ); a hera a Osiris e a Bacho; o pinheiro a Neptuno; o
+						tempos que hum certo numero de <term lemma="planta" msd="plural"
+							xml:id="t_brotero1_0013">plantas</term> fora entam consagrado aos Deoses
+						por motivos religiosos <note xml:id="n_brotero1_0014"><s>Como foraõ por ex.
+								a artemisia, consagrada a Artemis ou Diana (porque naõ derivou o
+								nome de Artemisia mulher de Mausolo, rey de Caria, como Plinio e
+								outros disseraõ); a hera a Osiris e a Bacho; o pinheiro a Neptuno; o
 								loireiro a Apollo, a sua baga a Bacho, donde lhe veyo o nome de
 								bacca; a videira ao mesmo deos Bacho; a oliveira e matricaria a
 								Pallas; o trigo a Ceres, &amp;c.</s></note>, e que ainda mesmo
@@ -660,10 +661,10 @@
 						raro foy odia, em que nam empregou algumas horas em fazer observaçoens nos
 						da sua quinta de Hetta, chegou a estender os seus conhecimentos botanicos
 						desde o humilde hyssopo athe aos cedros do Libano, e compoz alguns livros
-						sobre as virtudes das <term lemma="planta" xml:id="t_brotero1_0014">
-							plantas</term>; mas diz-se que Ezechias os achara tam cheyos de
-						superstiçoens adoptadas dos Egypcios, que se vio obrigado a supprimilos.
-					</s>
+						sobre as virtudes das <term lemma="planta" msd="plural"
+							xml:id="t_brotero1_0014">plantas</term>; mas diz-se que Ezechias os
+						achara tam cheyos de superstiçoens adoptadas dos Egypcios, que se vio
+						obrigado a supprimilos. </s>
 				</p>
 				<p xml:id="p_brotero1_0028">
 					<s xml:id="s_brotero1_0078">Portanto a botanica supersticiosa, cuja origem pode
@@ -677,12 +678,13 @@
 								vime fendido as creanças com enfermidades herniaes [ou quebradas,
 								segundo a expressaõ vulgar] de ligar depois o dicto vime com as
 								tiras da sua camizinha a fim de as curar; como taõbem o uso de
-								colher <term lemma="planta" xml:id="t_brotero1_0015">plantas</term>
-								medicinaes, em certas noytes de Junho, noytes famosas na antiguidade
-								antechristaã pelas fogueiras que nellas se faziaõ a Ceres, deosa das
-								searas, com palha de faveiras, ervilhas, &amp;c, e pelo costume de
-								saltar por cima das dictas fogueiras para assim expiar os peccados
-								sobre o fogo, como diz expressamente Plutarcho.</s>
+								colher <term lemma="planta" msd="plural" xml:id="t_brotero1_0015"
+									>plantas</term> medicinaes, em certas noytes de Junho, noytes
+								famosas na antiguidade antechristaã pelas fogueiras que nellas se
+								faziaõ a Ceres, deosa das searas, com palha de faveiras, ervilhas,
+								&amp;c, e pelo costume de saltar por cima das dictas fogueiras para
+								assim expiar os peccados sobre o fogo, como diz expressamente
+								Plutarcho.</s>
 						</note>.</s>
 					<s xml:id="s_brotero1_0080">Nos seculos denominados heroicos e fabulosos esta
 						sorte de botanica parece ter sido summamente exercida por pessoas de hum e
@@ -1607,7 +1609,7 @@
 						isso;</s>
 					<s xml:id="s_brotero1_0158">2°. que se estas partes fossem julgadas
 						insufficientes, se devia recorrer a outros menos essensiaes, como por ex. às
-						raízes, tronco, casca, folhas, e outras partes do habito externo, e ainda
+						raizes, tronco, casca, folhas, e outras partes do habito externo, e ainda
 						mesmo às qualidades,sensiveis <note xml:id="n_brotero1_0053">
 							<s xml:id="s_brotero1_0159">Gouan, Adanson, Jussieu, e outros modernos
 								adoptaraõ esta doutrina.</s>
@@ -3238,10 +3240,11 @@
 						microscopio.</s>
 					<s xml:id="s_brotero1_0283">Os rayos medullares, muitas <term lemma="raiz"
 							msd="plural" xml:id="t_brotero1_0056">raizes</term>, frutos, e algumas
-							<term lemma="planta" xml:id="t_brotero1_0057">plantas</term> marinhas
-						parecem ser quasi inteiramente <term lemma="utrículo" norm="utrículos"
-							msd="plural" xml:id="t_brotero1_0058">utriculos</term>, segundo as
-						observaçoẽs repetidas vezes feitas por muitos sabios physiologistas.</s>
+							<term lemma="planta" msd="plural" xml:id="t_brotero1_0057"
+							>plantas</term> marinhas parecem ser quasi inteiramente <term
+							lemma="utrículo" norm="utrículos" msd="plural" xml:id="t_brotero1_0058"
+							>utriculos</term>, segundo as observaçoẽs repetidas vezes feitas por
+						muitos sabios physiologistas.</s>
 					<s>Alem destes vazos ha taõbem nos vegetaes muitos outros <pb
 							xml:id="pb_brotero1_0080" n="6"
 							facs="https://digitalis-dsp.uc.pt/botanica/UCFCTBt-B-78-1-15_2/UCFCTBt-B-78-1-15_2_item1/UCFCTBt-B-78-1-15/UCFCTBt-B-78-1-15_item1/UCFCTBt-B-78-1-15_JPG/UCFCTBt-B-78-1-15_JPG_24-C-R0120/UCFCTBt-B-78-1-15_0086_6_t24-C-R0120.jpg"
@@ -3268,19 +3271,20 @@
 							<term xml:id="t_brotero1_0065"> raiz</term>; alem disto os ramos tiraõ
 						taobem a sua nutriçaõ pelas <term lemma="folha" msd="plural"
 							xml:id="t_brotero1_0066">folhas</term>, e as <term lemma="raiz"
-							msd="plural" xml:id="t_brotero1_0067"> raizes</term> pelas radiculas
+							msd="plural" xml:id="t_brotero1_0067">raizes</term> pelas radiculas
 						fibrosas ou capillares.</s>
 					<s xml:id="s_brotero1_0287">As <term lemma="folha" msd="plural"
 							xml:id="t_brotero1_0068">folhas</term> absorbem como a pelle dos
-						animaes, e em muitas <term lemma="planta" xml:id="t_brotero1_0069"
-							>plantas</term> a maior parte da substancia nutritiva lhes entra pelas
-							<term lemma="folha" msd="plural" xml:id="t_brotero1_0070">folhas</term>;
-						segundo alguns physiologistas os vegetaes em geral nutremse de dia pela via
-						das <term lemma="folha" msd="plural" xml:id="t_brotero1_0071">folhas</term>
-						e de noyte pelas <term lemma="raiz" msd="plural" xml:id="t_brotero1_0072"
-							>raizes</term>, e no inverno aquellas <term lemma="planta"
-							xml:id="t_brotero1_0073"> plantas</term> que nelle perdem inteiramente
-						as suas <term lemma="folha" msd="plural" xml:id="t_brotero1_0074">
+						animaes, e em muitas <term lemma="planta" msd="plural"
+							xml:id="t_brotero1_0069">plantas</term> a maior parte da substancia
+						nutritiva lhes entra pelas <term lemma="folha" msd="plural"
+							xml:id="t_brotero1_0070">folhas</term>; segundo alguns physiologistas os
+						vegetaes em geral nutremse de dia pela via das <term lemma="folha"
+							msd="plural" xml:id="t_brotero1_0071">folhas</term> e de noyte pelas
+							<term lemma="raiz" msd="plural" xml:id="t_brotero1_0072">raizes</term>,
+						e no inverno aquellas <term lemma="planta" msd="plural"
+							xml:id="t_brotero1_0073">plantas</term> que nelle perdem inteiramente as
+						suas <term lemma="folha" msd="plural" xml:id="t_brotero1_0074">
 							folhas</term> so se nutrem pela <term xml:id="t_brotero1_0075"
 							>raiz</term>.</s>
 					<s xml:id="s_brotero1_0288">O movimento da seiva e dos succos proprios tem lugar
@@ -3657,7 +3661,7 @@
 									pontudas dos <term lemma="caule" msd="plural"
 										xml:id="t_brotero1_0118">caules</term> senaõ chamaõ dentes,
 									do mesmo modo devem ser as das <term lemma="raiz" msd="plural"
-										xml:id="t_brotero1_0119"> raizes</term>, e este he o meyo de
+										xml:id="t_brotero1_0119">raizes</term>, e este he o meyo de
 									evitar termos desnecessarios.</s>
 							</note>.</s>
 					</p>
@@ -3673,9 +3677,9 @@
 					</p>
 					<p xml:id="p_brotero1_0121">
 						<s xml:id="s_brotero1_0326">Entre as <term lemma="raiz" msd="plural"
-								xml:id="t_brotero1_0121"> raizes</term> herbaceas ordinariamente
-							mais grossas do que o tronco ha humas a que se deo o nome de tuberosas,
-							e a outras o de bolbosas.</s>
+								xml:id="t_brotero1_0121">raizes</term> herbaceas ordinariamente mais
+							grossas do que o tronco ha humas a que se deo o nome de tuberosas, e a
+							outras o de bolbosas.</s>
 						<s xml:id="s_brotero1_0327">A <term xml:id="t_brotero1_0122">raiz</term>
 							tuberosa (tuberosa) he a que consta de huma ou mais tuberas (tubera); as
 							tuberas saõ corpos carnudos, farinhosos, de varia figura <note
@@ -3686,7 +3690,7 @@
 							capazes de continuar a sua especie, como saõ as batatas e tuberas da
 							terra.</s>
 						<s xml:id="s_brotero1_0329">Nestas <term lemma="raiz" msd="plural"
-								xml:id="t_brotero1_0123"> raizes</term> naõ ha tunicas, nem cascos,
+								xml:id="t_brotero1_0123">raizes</term> naõ ha tunicas, nem cascos,
 							nem gomo algum interno nelles envolto, nem ainda mesmo se observa na
 							parte superior hum ponto agudo germinativo, como se vê nos bolbos
 							compactos das Orchideas.</s>
@@ -13277,8 +13281,8 @@
 								plantas (odores), de que faço aqui mençaõ saõ relativos naõ sò as
 								flores e fructos, mas taõbem às <term lemma="folha" msd="plural"
 									xml:id="t_brotero1_0895">folhas</term>, ramos, troncos, <term
-									lemma="raiz" xml:id="t_brotero1_0896"> raízes</term> e a
-								quaesquer partes vegetaes.</s>
+									lemma="raiz" msd="plural" xml:id="t_brotero1_0896">raizes</term>
+								e a quaesquer partes vegetaes.</s>
 							<s xml:id="s_brotero1_1049">Todas as plantas rigorosamente fallando tem
 								hum cheiro particular <note xml:id="n_brotero1_0390">
 									<s xml:id="s_brotero1_1050">Todos os corpos tem hum cheiro
