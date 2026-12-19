@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.urls import reverse
 
 from verbetes.models import Definition, OcorrenciaCorpus, Verbete
 
@@ -69,3 +70,21 @@ class ImportarOcorrenciasTests(TestCase):
         self.assertIn('Verbete não encontrado', erros)
         self.assertIn('FEBRE', erros)
         self.assertIn('inexistente', erros)
+
+
+class RotuloGramaticalTests(TestCase):
+    def test_sem_msd_nao_exibe_rotulo(self):
+        verbete = Verbete.objects.create(termo='tubérculo')
+        definicao = Definition.objects.create(verbete=verbete, sensenumber=1, definition='Exemplo')
+        for token, gram in (('Tuberculo', ''), ('Tuberculos', 'plural')):
+            OcorrenciaCorpus.objects.create(
+                verbete=verbete, definicao=definicao, token=token, gram=gram,
+                frase=f'Frase com {token}.', autor='VANDELLI',
+            )
+
+        resposta = self.client.get(reverse('verbetes:detalhe', args=[verbete.slug]))
+
+        self.assertContains(resposta, '<strong>Tuberculo</strong>')
+        self.assertContains(resposta, '(plural)')
+        self.assertNotContains(resposta, 'N/A')
+        self.assertRegex(resposta.content.decode(), r'<strong>Tuberculo</strong>\s*</p>')
