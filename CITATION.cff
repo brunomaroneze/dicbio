@@ -1,21 +1,25 @@
 cff-version: 1.2.0
-message: "If you use this project in your research, please cite it as follows."
+message: "Se usar este projeto em sua pesquisa, cite-o conforme os dados abaixo. / If you use this project in your research, please cite it as below."
 title: "Dicionário Histórico de Termos da Biologia"
-type: software
+type: dataset
 
 authors:
   - family-names: "Maroneze"
     given-names: "Bruno Oliveira"
     affiliation: "Universidade Federal da Grande Dourados"
+    orcid: "https://orcid.org/0000-0002-2821-9448"
 
+# Atualizar a cada release, antes de criar a tag.
 version: "0.9.0"
+# date-released: "AAAA-MM-DD"
 
-date-released: "2026-08-04"
+# Depois da primeira release, incluir aqui o DOI geral (todas as versões) do Zenodo.
+# doi: 10.5281/zenodo.XXXXXXX
 
-license: "MIT"
+# Licença dos dados e conteúdos (ver LICENSE-DATA.md). O código-fonte é MIT (ver LICENSE.md).
+license: CC-BY-4.0
 
 repository-code: "https://github.com/brunomaroneze/dicbio"
-
 url: "https://dicbio.org"
 
 keywords:
@@ -28,11 +32,8 @@ keywords:
   - "RDF"
   - "history of science"
 
-abstract: >
+abstract: >-
   An open digital dictionary devoted to the historical study of
   Portuguese biological terminology, integrating a TEI-XML corpus,
   a Django web application and lexical data represented according
   to the OntoLex-Lemon model.
-
-preferred-citation:
-  type: website

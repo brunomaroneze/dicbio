@@ -11,6 +11,8 @@ autores: Bruno Maroneze
 - **Vitória Fernandes Pereira** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2024
 - **Sammara Valim Luz dos Santos** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2024
 - **Ana Cristina Gouvêa Lopes** (estudante de pós-graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2024
+- **Maria José Bocorny Finatto** (Professora Titular, Universidade Federal do Rio Grande do Sul) - preparação do córpus - desde 2025
+- **Beyonce Jeannot** - transcrição, preparação e conferência do córpus - desde 2026
 
 ## Colaboradores eventuais
 - **Geovanna Salvino de Lima** (estudante de pós-graduação, Universidade Federal da Grande Dourados) - elaboração de verbetes
