@@ -1,0 +1,192 @@
+{
+  "title": "Dicionário Histórico de Termos da Biologia",
+  "upload_type": "dataset",
+  "description": "<p>O <em>Dicionário Histórico de Termos da Biologia</em> é um projeto de Humanidades Digitais dedicado ao estudo histórico do léxico científico em língua portuguesa. Este registro reúne os verbetes do dicionário, o <em>corpus</em> digital de obras históricas anotado em TEI-XML, a representação lexical em RDF (modelo OntoLex-Lemon) e o código-fonte do site (Python e Django). O dicionário pode ser consultado em <a href=\"https://dicbio.org\">https://dicbio.org</a>.</p><p>A ontologia e os dados em RDF ainda estão em desenvolvimento, e seus URIs são provisórios.</p><p><strong>English:</strong> An open digital dictionary devoted to the historical study of Portuguese biological terminology. This record includes the dictionary entries, a TEI-XML corpus of historical works, lexical data in RDF (OntoLex-Lemon) and the source code of the website (Python and Django). The ontology and the RDF data are still under development, and their URIs are provisional.</p>",
+  "creators": [
+    {
+      "name": "Maroneze, Bruno Oliveira",
+      "affiliation": "Universidade Federal da Grande Dourados",
+      "orcid": "0000-0002-2821-9448"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Almeida Neto, Ernany de",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Pereira, Vitória Fernandes",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Santos, Sammara Valim Luz dos",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Lopes, Ana Cristina Gouvêa",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Finatto, Maria José Bocorny",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal do Rio Grande do Sul",
+      "orcid": "0000-0002-6022-8408"
+    },
+    {
+      "name": "Jeannot, Beyonce",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal do Rio Grande do Sul"
+    },
+    {
+      "name": "Lima, Geovanna Salvino de",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados",
+      "orcid": "0009-0000-3764-9477"
+    },
+    {
+      "name": "Nunes, Vinícius Matheus",
+      "type": "ProjectMember"
+    },
+    {
+      "name": "Vieira, Guilherme Ferreira Mendes",
+      "type": "ProjectMember",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Lopes, Ana Luísa Rodrigues",
+      "type": "DataCurator"
+    },
+    {
+      "name": "Barros, Marimeire Almeida",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Aguero, Rodrigo Daniel Castiglioni",
+      "type": "ProjectMember",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Urquieta, Fabio Gustavo Mercado",
+      "type": "ProjectMember",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Casarin, Matheus Stein",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Rocha, Ana Carolina Menegassi",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Borges, Luana da Silva",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal de Mato Grosso do Sul"
+    },
+    {
+      "name": "Barbosa, Kamila da Silva",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal de Mato Grosso do Sul",
+      "orcid": "0000-0003-2632-0734"
+    },
+    {
+      "name": "Gonçalves, Fabiani de Amorim",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Silva, Dannielly Victória Rodrigues da",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Queiroz, Adriane Maria de Oliveira",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados",
+      "orcid": "0009-0003-3281-5247"
+    },
+    {
+      "name": "Buss, Raissa Silveira",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Domingos, Rafaela Lima",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Silva, Letícia Tranquile da",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Sales, Fabiana Ferreira de Melo da Silva",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Gilbert, Bruno Leonardo Campanholi",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Nascimento, Daniela Martim do",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Tragueta, Cinddy Daniela Lima",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Oliveira, Amarildo Braga de",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Reis Neto, Florival Dourado dos",
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    },
+    {
+      "name": "Tarifa, Marilizi Arruda",
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "lexicografia histórica",
+    "etimologia",
+    "terminologia",
+    "humanidades digitais",
+    "história da ciência",
+    "língua portuguesa",
+    "historical lexicography",
+    "etymology",
+    "terminology",
+    "digital humanities",
+    "history of science",
+    "Portuguese language",
+    "TEI-XML",
+    "OntoLex-Lemon",
+    "RDF"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://dicbio.org",
+      "relation": "isSourceOf"
+    }
+  ],
+  "notes": "<p><strong>Licenças:</strong> a licença CC BY 4.0 aplica-se aos dados, à documentação e aos demais conteúdos produzidos pelo projeto. O código-fonte está sob a licença MIT (arquivo LICENSE.md). As exceções e os materiais de terceiros, entre eles a transcrição do <em>Vocabulario Portuguez e Latino</em>, de Bluteau, proveniente do Corpus Lexicográfico do Português, estão descritos no arquivo LICENSE-DATA.md.</p><p><strong>Financiamento:</strong> CNPq (Edital Pró-Humanidades, Chamada CNPq/MCTI/FNDCT n. 40/2022), 2023-2024; FUNDECT (bolsa PQ), 2025-2028.</p><p><strong>Parceria:</strong> projeto <a href=\"https://sites.google.com/view/projeto38597\">Lexicometria para uma Epidemiologia Histórica luso-brasileira: doenças, tratamentos e entidades nomeadas em textos impressos dos séculos XVIII e XIX</a>, coordenado por Maria José Bocorny Finatto (UFRGS), que cedeu a transcrição das <em>Observaçoens medicas doutrinaes</em> (1707), de João Curvo Semedo.</p>"
+}

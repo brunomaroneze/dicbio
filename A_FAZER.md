@@ -3,7 +3,12 @@
 - [ ] Semedo: definir os lemas e criar os verbetes dos termos marcados (139 formas sem verbete, em `relatorios/lemas_sem_verbete.csv`); até lá, ficam sem verbete e sem link.
 - [ ] RDF: trocar os URIs `dicbio.fflch.usp.br` pelo URI permanente.
 - [ ] RDF: rodar `scripts/numerar_tags.py` quando o grafo for finalizado (incluir antes o Carvalho e o Imbert no `MAPA_OBRAS`).
-- [ ] Equipe: atualizar os membros em `documentacao/textos/tecnicos/equipe.md` (incluir os da FFLCH e da UFRGS).
+- [ ] Equipe: atualizar os membros em `documentacao/textos/tecnicos/equipe.md` (incluir os da FFLCH).
+- [ ] Córpus: incluir os demais textos já transcritos pelo projeto da Profa. Finatto, UFRGS (https://sites.google.com/view/projeto38597). Para cada texto: confirmar com ela a versão a usar e os créditos, converter para TEI-XML, localizar as imagens e incluir a obra na conferência e no site.
+  - [ ] Semedo, *Atalaya da vida contra as hostilidades da morte* (1720 ou 1721: conferir na folha de rosto); a transcrição no site é parcial.
+  - [ ] Diogo de Santiago, *Postilla religiosa, e arte de enfermeiros* (1741); no site, só o Tratado II.
+  - [ ] *Aviso à gente do mar* (1794): já está no córpus, em transcrição própria; comparar com os capítulos transcritos por eles.
+  - [ ] Ver se há outros textos na página dos manuais médicos do século XIX.
 - [ ] UFRGS: logotipo (o texto já está no prefácio).
 - [ ] Imagens: verificar as licenças de Santucci (Duke), Novaes (National Library of Medicine) e Brotero (autorização da Universidade de Coimbra ou Google Books). Até lá, "Imagem indisponível".
 - [ ] Brotero 2: decidir o que fazer com as pp. 138 e 302, em branco.

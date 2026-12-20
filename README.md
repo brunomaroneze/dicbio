@@ -87,9 +87,16 @@ O projeto contou com financiamento do CNPq (2023-2024) e atualmente conta com o 
 
 ## Como citar
 
+MARONEZE, Bruno Oliveira. **Dicionário Histórico de Termos da Biologia**. Versão 1.0.0. Dourados: Universidade Federal da Grande Dourados, 2026. Disponível em: https://dicbio.org.
+
+Os dados para citação também estão no arquivo [CITATION.cff](CITATION.cff). Para citar um verbete específico, use a referência indicada ao final do verbete, no site.
+
+<!-- Depois da primeira release, incluir o DOI geral do Zenodo na referência acima. -->
 
 ## Licença
 
-- **Código-fonte:** licenciado sob a licença MIT (ver o arquivo ```LICENSE```).
+- **Código-fonte:** licenciado sob a licença MIT (ver o arquivo [LICENSE.md](LICENSE.md)).
 
-- **Dados, documentação e demais conteúdos:** disponibilizados sob a Licença [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- **Dados, documentação e demais conteúdos:** disponibilizados sob a Licença [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (ver o arquivo [LICENSE-DATA.md](LICENSE-DATA.md)).
+
+- **Materiais de terceiros:** o texto do *Vocabulario Portuguez e Latino*, de Bluteau, provém do [Corpus Lexicográfico do Português](http://clp.dlc.ua.pt/). Este e outros casos estão descritos em [LICENSE-DATA.md](LICENSE-DATA.md).
