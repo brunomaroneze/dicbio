@@ -6,7 +6,7 @@ autores: Bruno Maroneze
 
 O **Dicionário Histórico de Termos da Biologia** é um dicionário eletrônico que visa reunir informações histórico-etimológicas sobre os termos da Biologia em língua portuguesa.
 
-O projeto é coordenado pelo Prof. Dr. Bruno Oliveira Maroneze e conta com a participação de estudantes de graduação e pós-graduação da Universidade Federal da Grande Dourados (UFGD) e da Universidade Federal de Mato Grosso do Sul (UFMS).
+O projeto é coordenado pelo Prof. Dr. Bruno Oliveira Maroneze e conta com a participação de estudantes de graduação e pós-graduação da Universidade Federal da Grande Dourados (UFGD), da Universidade Federal de Mato Grosso do Sul (UFMS) e da Universidade Federal do Rio Grande do Sul (UFRGS).
 
 ## Objetivos
 O objetivo geral deste projeto é compilar uma obra de referência, para consulta *online*, que descreva o léxico científico da língua portuguesa, na área das ciências biológicas, através da história.
@@ -49,7 +49,12 @@ No período de 2023 a 2024, o projeto contou com o financiamento do Conselho Nac
 O projeto é filiado ao [**Núcleo de Apoio à Pesquisa em Etimologia e História da Língua Portuguesa**](https://nehilp.prp.usp.br/), coordenado pela Prof.ª Dr.ª Vanessa Martins do Monte.
 
 ## Parcerias
-O projeto mantém parceria com a **Faculdade de Filosofia, Letras e Ciências Humanas da Universidade de São Paulo (FFLCH-USP)** e com a **Universidade Federal do Rio Grande do Sul (UFRGS)**. Ambas as parcerias envolvem a participação de membros na equipe e o compartilhamento de materiais de pesquisa.
+O projeto mantém parcerias com a **Universidade Federal do Rio Grande do Sul (UFRGS)** e com a **Faculdade de Filosofia, Letras e Ciências Humanas da Universidade de São Paulo (FFLCH-USP)**. Ambas envolvem a participação de membros na equipe e o compartilhamento de materiais de pesquisa.
+
+### Universidade Federal do Rio Grande do Sul (UFRGS)
+O **Dicionário Histórico de Termos da Biologia** mantém parceria com o projeto [***Lexicometria para uma Epidemiologia Histórica luso-brasileira: doenças, tratamentos e entidades nomeadas em textos impressos dos séculos XVIII e XIX***](https://sites.google.com/view/projeto38597), coordenado pela Profa. Dra. **Maria José Bocorny Finatto**, do Instituto de Letras da UFRGS. Esse projeto estuda a linguagem e a terminologia da Medicina em obras impressas em língua portuguesa e disponibiliza transcrições dessas obras para pesquisa. Conta com o apoio do CNPq (bolsa PQ, Processo 306273/2023-3), do Programa de Pós-Graduação em Letras da UFRGS e do PIBIC-CNPq-UFRGS.
+
+Os dois projetos têm interesses em comum: o vocabulário da Medicina e o da Biologia, em especial o da Anatomia e o da Botânica, compartilham muitos termos e fontes nesse período. Por meio da parceria, os textos transcritos pela equipe da UFRGS são incorporados ao córpus deste dicionário, onde recebem anotação em TEI-XML e *links* para os verbetes. O primeiro deles foi o das *Observaçoens medicas doutrinaes* (1707), de João Curvo Semedo; os demais textos já transcritos por aquele projeto serão incluídos progressivamente.
 
 ## Financiamento
 O projeto contou com o valiosíssimo financiamento do CNPq por meio do Edital Pró-Humanidades 2022, sob a forma de bolsas de Iniciação Científica e de Apoio Técnico, no período de 2023-2024.
@@ -61,7 +66,7 @@ A compilação do córpus foi (e ainda é) possível graças à colaboração de
 
 A redação dos primeiros verbetes e a criação da parte computacional do dicionário foram possíveis graças ao estágio de pós-doutoramento desenvolvido pelo coordenador do projeto junto à Universidade de Coimbra (Portugal), sob a supervisão da Profa. Dra. **Graça Rio-Torto**.
 
-A parceria com o projeto [**Corpus Histórico da Linguagem da Medicina em Português (Século XVIII)**](https://sites.google.com/view/projeto38597/p%C3%A1gina-inicial), coordenado pela Profa. Dra. **Maria José Bocorny Finatto**, tem possibilitado uma importante troca de materiais de pesquisa, em especial o texto das "Observações Médicas" de Semedo.
+Agradecemos à Profa. Dra. **Maria José Bocorny Finatto** e à sua equipe na UFRGS a cessão dos textos transcritos em seu projeto (cf. "Parcerias").
 
 O dicionário esteve inicialmente hospedado no servidor da FFLCH-USP, graças à importante parceria com o **NEHiLP** e ao valioso auxílio dos técnicos **Thiago Gomes Veríssimo** e **Ricardo Fontoura**.
 

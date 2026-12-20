@@ -38,7 +38,8 @@
     },
     {
       "name": "Jeannot, Beyonce",
-      "type": "DataCurator"
+      "type": "DataCurator",
+      "affiliation": "Universidade Federal do Rio Grande do Sul"
     },
     {
       "name": "Lima, Geovanna Salvino de",
@@ -158,7 +159,8 @@
     },
     {
       "name": "Tarifa, Marilizi Arruda",
-      "type": "Researcher"
+      "type": "Researcher",
+      "affiliation": "Universidade Federal da Grande Dourados"
     }
   ],
   "access_right": "open",
@@ -186,5 +188,5 @@
       "relation": "isSourceOf"
     }
   ],
-  "notes": "<p><strong>Licenças:</strong> a licença CC BY 4.0 aplica-se aos dados, à documentação e aos demais conteúdos produzidos pelo projeto. O código-fonte está sob a licença MIT (arquivo LICENSE.md). As exceções e os materiais de terceiros, entre eles a transcrição do <em>Vocabulario Portuguez e Latino</em>, de Bluteau, proveniente do Corpus Lexicográfico do Português, estão descritos no arquivo LICENSE-DATA.md.</p><p><strong>Financiamento:</strong> CNPq (Edital Pró-Humanidades, Chamada CNPq/MCTI/FNDCT n. 40/2022), 2023-2024; FUNDECT (bolsa PQ), 2025-2028.</p>"
+  "notes": "<p><strong>Licenças:</strong> a licença CC BY 4.0 aplica-se aos dados, à documentação e aos demais conteúdos produzidos pelo projeto. O código-fonte está sob a licença MIT (arquivo LICENSE.md). As exceções e os materiais de terceiros, entre eles a transcrição do <em>Vocabulario Portuguez e Latino</em>, de Bluteau, proveniente do Corpus Lexicográfico do Português, estão descritos no arquivo LICENSE-DATA.md.</p><p><strong>Financiamento:</strong> CNPq (Edital Pró-Humanidades, Chamada CNPq/MCTI/FNDCT n. 40/2022), 2023-2024; FUNDECT (bolsa PQ), 2025-2028.</p><p><strong>Parceria:</strong> projeto <a href=\"https://sites.google.com/view/projeto38597\">Lexicometria para uma Epidemiologia Histórica luso-brasileira: doenças, tratamentos e entidades nomeadas em textos impressos dos séculos XVIII e XIX</a>, coordenado por Maria José Bocorny Finatto (UFRGS), que cedeu a transcrição das <em>Observaçoens medicas doutrinaes</em> (1707), de João Curvo Semedo.</p>"
 }
