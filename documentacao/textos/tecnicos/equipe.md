@@ -7,17 +7,18 @@ autores: Bruno Maroneze
 
 ## Atual
 - **Bruno Oliveira Maroneze** (Professor Associado, Universidade Federal da Grande Dourados) - coordenação do projeto - desde 2017
-- **Ernany de Almeida Neto** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2025
 - **Vitória Fernandes Pereira** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2024
-- **Sammara Valim Luz dos Santos** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2024
 - **Ana Cristina Gouvêa Lopes** (estudante de pós-graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - desde 2024
 - **Maria José Bocorny Finatto** (Professora Titular, Universidade Federal do Rio Grande do Sul) - preparação do córpus - desde 2025
-- **Beyonce Jeannot** - transcrição, preparação e conferência do córpus - desde 2026
+- **Beyonce Jeannot** (estudante de graduação, Universidade Federal do Rio Grande do Sul) - transcrição, preparação e conferência do córpus - desde 2026
 
 ## Colaboradores eventuais
 - **Geovanna Salvino de Lima** (estudante de pós-graduação, Universidade Federal da Grande Dourados) - elaboração de verbetes
 
 ## Antigos colaboradores
+- **Ernany de Almeida Neto** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - 2025-2026
+- **Sammara Valim Luz dos Santos** (estudante de graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - 2024-2026
+- **Marilizi Arruda Tarifa** (estudante de pós-graduação, Universidade Federal da Grande Dourados) - preparação do córpus, pesquisa etimológica - 2023-2025
 - **Vinícius Matheus Nunes** (bolsista do PIBIC-Ensino Médio) - transcrição e preparação do córpus, desenho do *website* - 2025
 - **Guilherme Ferreira Mendes Vieira** (estudante de graduação, Universidade Federal da Grande Dourados) - desenho do *website*, programação do código e automação de tarefas - 2024-2025
 - **Ana Luísa Rodrigues Lopes** (bolsista do PIBIC-Ensino Médio) - transcrição e preparação do córpus - 2024-2025
