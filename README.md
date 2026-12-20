@@ -87,7 +87,7 @@ O projeto contou com financiamento do CNPq (2023-2024) e atualmente conta com o 
 
 ## Como citar
 
-MARONEZE, Bruno Oliveira. **Dicionário Histórico de Termos da Biologia**. Versão 0.9.0. Dourados: Universidade Federal da Grande Dourados, 2026. Disponível em: https://dicbio.org.
+MARONEZE, Bruno Oliveira. **Dicionário Histórico de Termos da Biologia**. Versão 1.0.0. Dourados: Universidade Federal da Grande Dourados, 2026. Disponível em: https://dicbio.org.
 
 Os dados para citação também estão no arquivo [CITATION.cff](CITATION.cff). Para citar um verbete específico, use a referência indicada ao final do verbete, no site.
 

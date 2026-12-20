@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-2821-9448"
 
 # Atualizar a cada release, antes de criar a tag.
-version: "0.9.0"
+version: "1.0.0"
 # date-released: "AAAA-MM-DD"
 
 # Depois da primeira release, incluir aqui o DOI geral (todas as versões) do Zenodo.
