@@ -6,7 +6,15 @@ autores: Bruno Maroneze
 # Publicações científicas
 Incluem-se aqui as publicações científicas dos membros da equipe relacionadas ao **Dicionário Histórico de Termos da Biologia**.
 
+- MARONEZE, Bruno Oliveira; BARBOSA, Kamila da Silva; RIO-TORTO, Graça. [A derivação sufixal na terminologia do século XVIII: um estudo dos sufixos -os(o) e -ad(o) na obra de Vandelli](https://seer.ufu.br/index.php/GTLex/article/view/80864). **Revista GTLEX**, v. 11, p. 1, 2026.
+
+- MARONEZE, Bruno Oliveira; DORES, Marcus; ARAUJO, Mariangela de; KEWITZ, Verena. [As unidades lexicais da saúde: explorando diferentes corpora antigos.](https://seer.ufrgs.br/index.php/organon/article/view/149494) **Organon** (UFRGS), v. 40, p. 4, 2025.
+
 - TARIFA, Marilizi Arruda. **[Neologia na obra "Anatomia do Corpo Humano" de Bernardo Santucci (1739)](https://repositorio.ufgd.edu.br/jspui/handle/prefix/6894)**. 2025. 65 p. Dissertação (mestrado em Letras) - Faculdade de Comunicação, Artes e Letras, Universidade Federal da Grande Dourados, Dourados, 2025.
+
+- ALVES, Ieda Maria; MARONEZE, Bruno Oliveira. Estudos sobre a neologia do português: reflexões sobre a detecção de neologismos. In: Rodrigues-Pereira, Renato; Nadin, Odair Luiz. (Org.). **Estudos do Léxico: múltiplas abordagens**. Campinas: Pontes, 2025, v. 1, p. 23-43.
+
+- TARIFA, Marilizi Arruda; MARONEZE, Bruno Oliveira. [Alguns neologismos na obra "Anatomia do Corpo Humano" de Bernardo Santucci (1739).](https://static.even3.com/anais/707962.pdf) In: ZACARIAS, R.; ORENHA-OTTAIANO, A.; SOUZA, J.; ZUCCHI, A.; MARONEZE, B. (Org.). **Perspectivas Contemporâneas em Lexicografia: AmericaLex-S Congresso Inaugural/2023**. São Paulo: USP-UNESP, 2024, v. 1, p. 1-17.
 
 - BORGES, Luana da Silva. **[Termos neológicos na obra de Brotero (1788)](https://repositorio.ufms.br/handle/123456789/9290)**. 2024. 53 p. Dissertação (mestrado em Estudos de Linguagens) - Faculdade de Artes, Letras e Comunicação, Universidade Federal de Mato Grosso do Sul, Campo Grande, 2024.
 
