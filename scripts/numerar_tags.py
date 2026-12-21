@@ -3,7 +3,12 @@
 # seguindo o padrão definido, garantindo unicidade e continuidade.
 
 import os
+import sys
+from pathlib import Path
 from lxml import etree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from dicbio.caminhos import pasta_das_obras  # noqa: E402
 
 # 1. Configuração dos arquivos e seus respectivos "Slugs" de obra
 # Isso resolve o problema de autores com mais de um livro.
@@ -18,7 +23,8 @@ MAPA_OBRAS = {
     "fazendeiroimbert.xml": "imbert",
 }
 # O MAPA_OBRAS também é usado por gerar_indice_ttl.py.
-DIRETORIO_CORPUS = "corpus_digital/obras/"
+# Os XML ficam no repositório corpusHistoricoMedicina (ver dicbio/caminhos.py).
+DIRETORIO_CORPUS = str(pasta_das_obras())
 
 # Tags que queremos numerar e seus respectivos prefixos de ID
 TAGS_INTERESSE = {

@@ -1,11 +1,12 @@
 from lxml import etree
 from pathlib import Path
 from corpus_digital.models import Obra
+from django.conf import settings
 from django.utils.text import slugify
 import re
 
-# Caminho da pasta onde estão os arquivos TEI
-base_path = Path('web/corpus_digital/obras')
+# Caminho da pasta onde estão os arquivos TEI (repositório corpusHistoricoMedicina)
+base_path = Path(settings.CORPUS_XML_ROOT)
 xml_files = list(base_path.glob('*.xml'))
 
 ns = {'tei': 'http://www.tei-c.org/ns/1.0'}

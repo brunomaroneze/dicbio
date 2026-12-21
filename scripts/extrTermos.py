@@ -2,10 +2,14 @@ import os
 import csv
 import re
 from lxml import etree
+import sys
 from pathlib import Path
 
-# Caminho da pasta onde estão os arquivos XML
-base_dir = Path('../web/corpus_digital/obras')
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from dicbio.caminhos import pasta_das_obras
+
+# Caminho da pasta onde estão os arquivos XML (repositório corpusHistoricoMedicina)
+base_dir = pasta_das_obras()
 print(f"🔍 Caminho absoluto da pasta: {base_dir.resolve()}")
 
 xml_files = list(base_dir.glob('*.xml'))

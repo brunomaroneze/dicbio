@@ -147,19 +147,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # --- MINHAS CONFIGURAÇÕES PERSONALIZADAS ---
-# O córpus fica num repositório próprio (brunomaroneze/corpusHistoricoMedicina).
-# CORPUS_DIR indica a pasta dele; sem a variável, usa-se a pasta "corpus" dentro do
-# projeto (assim faz a implantação na VPS) ou, no computador, o clone ao lado deste.
-def _pasta_do_corpus():
-    if os.environ.get('CORPUS_DIR'):
-        return Path(os.environ['CORPUS_DIR'])
-    for pasta in (BASE_DIR / 'corpus', BASE_DIR.parent / 'corpusHistoricoMedicina'):
-        if pasta.is_dir():
-            return pasta
-    return BASE_DIR.parent / 'corpusHistoricoMedicina'
+# O córpus fica num repositório próprio (brunomaroneze/corpusHistoricoMedicina);
+# a regra para achar a pasta está em dicbio/caminhos.py, que os scripts também usam.
+from dicbio.caminhos import pasta_do_corpus  # noqa: E402
 
-
-CORPUS_DIR = _pasta_do_corpus()
+CORPUS_DIR = pasta_do_corpus()
 CORPUS_XML_ROOT = CORPUS_DIR / 'obras'
 CORPUS_DOC_ROOT = CORPUS_DIR / 'documentacao'
 GRAFIA_TABELA = CORPUS_DIR / 'grafia' / 'formas.csv'

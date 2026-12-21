@@ -2,6 +2,7 @@ import xml.etree.ElementTree as ET
 import re
 from collections import Counter
 import os
+import sys
 import csv
 
 # --- Configuração ---
@@ -196,12 +197,11 @@ if __name__ == "__main__":
     # Define o diretório atual do script para calcular caminhos relativos
     SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-    # Caminho para a pasta das obras
-    # partindo do script em dicio_biologia/scripts, subimos um nível (..) e vamos para corpus_digital/obras
-    CORPUS_DIR = os.path.join(SCRIPT_DIR, '..', 'corpus_digital', 'obras')
-
-    # Garante que o diretório do corpus exista
-    os.makedirs(CORPUS_DIR, exist_ok=True)
+    # Caminho para a pasta das obras, no repositório corpusHistoricoMedicina
+    # (ver dicbio/caminhos.py)
+    sys.path.insert(0, os.path.join(SCRIPT_DIR, '..'))
+    from dicbio.caminhos import pasta_das_obras
+    CORPUS_DIR = str(pasta_das_obras())
 
     # --- Lista de arquivos XML a serem processados ---
     xml_file_paths = []
@@ -211,12 +211,7 @@ if __name__ == "__main__":
                 xml_file_paths.append(os.path.join(CORPUS_DIR, f))
     else:
         print(f"Erro: O diretório do corpus '{CORPUS_DIR}' não foi encontrado.")
-        print("Por favor, verifique se a estrutura de pastas está correta:")
-        print(f" - dicio_biologia/")
-        print(f"   - corpus_digital/")
-        print(f"     - obras/ (seus arquivos XML aqui)")
-        print(f"   - scripts/")
-        print(f"     - extract_ngrams.py (este script)")
+        print("Clone o repositório corpusHistoricoMedicina ao lado deste ou defina CORPUS_DIR.")
         exit() # Sai do script se o diretório principal não existe
 
     if not xml_file_paths:

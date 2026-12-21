@@ -36,12 +36,13 @@ from lxml import etree
 from rdflib import Literal, Namespace, RDF, URIRef
 
 from numerar_tags import MAPA_OBRAS
+from dicbio.caminhos import pasta_das_obras  # numerar_tags já põe a raiz no sys.path
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
-DIRETORIO_CORPUS = ROOT / "corpus_digital" / "obras"
+DIRETORIO_CORPUS = pasta_das_obras()  # repositório corpusHistoricoMedicina
 ENTRIES = ROOT / "data" / "entries"
 SOURCES = ROOT / "data" / "sources.ttl"
 SAIDA = ROOT / "data" / "corpus_index.ttl"
