@@ -16,6 +16,10 @@ class ImportarOcorrenciasTests(TestCase):
         self.addCleanup(self.temp_dir.cleanup)
         self.base_dir = Path(self.temp_dir.name)
         (self.base_dir / 'data').mkdir()
+        # O comando lê estes dois arquivos para ocultar os verbetes provisórios;
+        # vazios, nenhum verbete fica oculto.
+        (self.base_dir / 'data' / 'DadosDoDicionario.csv').write_text('Headword,Credits\n', encoding='utf-8')
+        (self.base_dir / 'data' / 'definitions.csv').write_text('Headword,Definition\n', encoding='utf-8')
 
     def importar(self, headwords):
         csv_path = self.base_dir / 'data' / 'termos_extraidos.csv'
