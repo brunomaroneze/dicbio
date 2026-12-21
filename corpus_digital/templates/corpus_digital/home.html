@@ -1,8 +1,8 @@
-{% extends 'base.html' %}
+{% extends 'base_corpus.html' %}
 {% load static %}
 
 {% block title %}
-{% if obra_atual %}{{ obra_atual.titulo }} - {% endif %}Córpus Digital - {{ block.super }}
+{% if obra_atual %}{{ obra_atual.titulo }} - {% endif %}{{ block.super }}
 {% endblock %}
 
 {% block extra_head_css %}
@@ -98,7 +98,15 @@
             {% elif obra_atual %}
             <p><em>O conteúdo desta obra ainda não foi processado ou não está disponível.</em></p>
             {% else %}
-            <p class="text-center mt-5"><em>Selecione uma obra na lista ao lado para visualizar o conteúdo.</em></p>
+            <div class="mt-4">
+                <h2 class="h4">Corpus Histórico da Linguagem da Medicina em Português</h2>
+                <p>Obras impressas em língua portuguesa nos séculos XVIII e XIX, sobre Medicina, Anatomia,
+                    Botânica e História Natural, transcritas e anotadas em TEI-XML. Organização:
+                    Maria José Bocorny Finatto (UFRGS) e Bruno Oliveira Maroneze (UFGD).</p>
+                <p>Selecione uma obra na lista ao lado para ler o texto ao lado das imagens, ou faça uma
+                    <a href="{% url 'corpus_digital:busca' %}">busca em todas as obras</a>. Mais informações
+                    na <a href="{% url 'corpus_digital:documentacao' %}">documentação</a>.</p>
+            </div>
             {% endif %}
         </div>
 

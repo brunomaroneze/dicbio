@@ -26,7 +26,7 @@ Seus objetivos específicos são:
 Este dicionário destina-se principalmente a pesquisadores das áreas de Linguística Histórica, Lexicografia, Terminologia, História da Ciência e História da Língua Portuguesa. Também interessará especialmente a biólogos e professores de Biologia.
 
 ## Organização do *site*
-Os verbetes do dicionário podem ser consultados na aba **Consulta**. Os textos que compõem o córpus deste dicionário podem ser consultados em **Córpus**, ao lado das imagens das obras (quando disponíveis) e com *links* para os verbetes no próprio texto. A descrição detalhada do córpus é encontrada [aqui](../corpus/).
+Os verbetes do dicionário podem ser consultados na aba **Consulta**. Os textos que compõem o córpus deste dicionário podem ser consultados no site próprio do córpus (aba **Córpus**), ao lado das imagens das obras (quando disponíveis) e com *links* para os verbetes no próprio texto. A descrição detalhada do córpus é encontrada [aqui](../corpus/).
 
 Em **Documentação** encontram-se diversos textos de apoio a respeito do Dicionário.
 
@@ -54,7 +54,7 @@ O projeto mantém parcerias com a **Universidade Federal do Rio Grande do Sul (U
 ### Universidade Federal do Rio Grande do Sul (UFRGS)
 O **Dicionário Histórico de Termos da Biologia** mantém parceria com o projeto [***Lexicometria para uma Epidemiologia Histórica luso-brasileira: doenças, tratamentos e entidades nomeadas em textos impressos dos séculos XVIII e XIX***](https://sites.google.com/view/projeto38597), coordenado pela Profa. Dra. **Maria José Bocorny Finatto**, do Instituto de Letras da UFRGS. Esse projeto estuda a linguagem e a terminologia da Medicina em obras impressas em língua portuguesa e disponibiliza transcrições dessas obras para pesquisa. Conta com o apoio do CNPq (bolsa PQ, Processo 306273/2023-3), do Programa de Pós-Graduação em Letras da UFRGS e do PIBIC-CNPq-UFRGS.
 
-Os dois projetos têm interesses em comum: o vocabulário da Medicina e o da Biologia, em especial o da Anatomia e o da Botânica, compartilham muitos termos e fontes nesse período. Por meio da parceria, os textos transcritos pela equipe da UFRGS são incorporados ao córpus deste dicionário, onde recebem anotação em TEI-XML e *links* para os verbetes. O primeiro deles foi o das *Observaçoens medicas doutrinaes* (1707), de João Curvo Semedo; os demais textos já transcritos por aquele projeto serão incluídos progressivamente.
+Os dois projetos têm interesses em comum: o vocabulário da Medicina e o da Biologia, em especial o da Anatomia e o da Botânica, compartilham muitos termos e fontes nesse período. Da parceria resultou o [***Corpus Histórico da Linguagem da Medicina em Português***](https://corpus.dicbio.org), organizado pelos dois coordenadores e empregado nos dois projetos, que reúne os textos transcritos pelas duas equipes, anotados em TEI-XML e com *links* para os verbetes deste dicionário. O primeiro texto vindo da UFRGS foi o das *Observaçoens medicas doutrinaes* (1707), de João Curvo Semedo; os demais textos já transcritos por aquele projeto serão incluídos progressivamente.
 
 ## Financiamento
 O projeto contou com o valiosíssimo financiamento do CNPq por meio do Edital Pró-Humanidades 2022, sob a forma de bolsas de Iniciação Científica e de Apoio Técnico, no período de 2023-2024.

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load enderecos %}
 
 {% block title %}Página Inicial - Dicionário Histórico de Termos da Biologia{% endblock %}
 
@@ -128,7 +129,7 @@
                         <li><a href="{% url 'documentacao:texto_documentacao' 'equipe' %}">Equipe</a></li>
                         <li><a href="{% url 'documentacao:texto_documentacao' 'criterios' %}">Critérios lexicográficos</a></li>
                         <li><a href="{% url 'documentacao:home_documentacao' %}">Documentação Completa</a></li>
-                        <li><a href="{% url 'corpus_digital:corpus' %}">Córpus Digital</a></li>
+                        <li><a href="{% url_corpus 'corpus' %}">Córpus Digital</a></li>
                     </ul>
                 </div>
             </div>

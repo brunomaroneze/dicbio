@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
+{% extends 'base_corpus.html' %}
 {% load static %}
 
-{% block title %}{% if consulta %}{{ consulta }} - {% endif %}Busca no córpus - {{ block.super }}{% endblock %}
+{% block title %}{% if consulta %}{{ consulta }} - {% endif %}Busca - {{ block.super }}{% endblock %}
 
 {% block extra_head_css %}
 <link rel="stylesheet" href="{% static 'css/_base.css' %}">

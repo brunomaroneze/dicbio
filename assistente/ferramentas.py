@@ -14,6 +14,7 @@ from django.db.models import Q
 from django.urls import reverse
 
 from corpus_digital.busca import ExpressaoInvalida, expressao, normalizar
+from corpus_digital.enderecos import url_corpus
 from corpus_digital.models import Obra, Trecho
 from verbetes.models import Definition, OcorrenciaCorpus, Verbete
 
@@ -214,7 +215,7 @@ def buscar_no_corpus(consulta, obra=None, grafia_atual=True):
             'secao': t.secao,
             'palavras_encontradas': {u: t.texto[m.start():m.end()] for u, m in achados},
             'texto': _recorte(t.texto, *primeiro.span()),
-            'endereco': (reverse('corpus_digital:obra_detalhe', args=[t.obra.slug])
+            'endereco': (url_corpus('obra_detalhe', t.obra.slug)
                          + f'?{urlencode(parametros)}#{t.ancora}'),
         })
     return {'palavras_buscadas': unidades,
