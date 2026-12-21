@@ -95,13 +95,12 @@ body {
 }
 
 /* Estilos para as imagens de apoio no rodapé */
+/* Cada logotipo traz a sua largura (atributo width), calculada para que
+   todos ocupem mais ou menos a mesma área: largura = raiz(5000 × proporção),
+   em que proporção = largura/altura da imagem original. */
 .support-logo {
-    max-height: 40px;
-    min-height: 30px;
-    width: auto;
-
-    /* Considere adicionar margem aqui se for consistente */
-    /* margin-bottom: 8px; */
+    height: auto;
+    max-width: 100%;
 }
 
 /* Estilo para o link da licença no rodapé */
