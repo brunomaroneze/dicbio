@@ -6,6 +6,8 @@ autores: Bruno Maroneze
 # Publicações científicas
 Incluem-se aqui as publicações científicas dos membros da equipe relacionadas ao **Dicionário Histórico de Termos da Biologia**.
 
+- TARIFA, Marilizi Arruda. **[Neologia na obra "Anatomia do Corpo Humano" de Bernardo Santucci (1739)](https://repositorio.ufgd.edu.br/jspui/handle/prefix/6894)**. 2025. 65 p. Dissertação (mestrado em Letras) - Faculdade de Comunicação, Artes e Letras, Universidade Federal da Grande Dourados, Dourados, 2025.
+
 - BORGES, Luana da Silva. **[Termos neológicos na obra de Brotero (1788)](https://repositorio.ufms.br/handle/123456789/9290)**. 2024. 53 p. Dissertação (mestrado em Estudos de Linguagens) - Faculdade de Artes, Letras e Comunicação, Universidade Federal de Mato Grosso do Sul, Campo Grande, 2024.
 
 - BARBOSA, Kamila da Silva. **[Termos neológicos formados pelo sufixo -ado na obra de Vandelli (1788)](https://repositorio.ufms.br/handle/123456789/6740)**. 2023. 100 p. Dissertação (mestrado em Estudos de Linguagens) - Faculdade de Artes, Letras e Comunicação, Universidade Federal de Mato Grosso do Sul, Campo Grande, 2023.

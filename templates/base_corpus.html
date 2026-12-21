@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static enderecos %}
+{# Base das páginas do site do córpus (corpus.dicbio.org). #}
+
+{% block title %}Corpus Histórico da Linguagem da Medicina em Português{% endblock %}
+{% block meta_description %}Obras históricas em língua portuguesa (séculos XVIII e XIX) sobre Medicina, Anatomia, Botânica e História Natural, transcritas e anotadas em TEI-XML.{% endblock %}
+
+{% block header %}
+<a class="navbar-brand d-flex align-items-center" href="{% url 'corpus_digital:corpus' %}">
+    <i class="bi bi-journal-text fs-3 me-2 text-white"></i>
+    <span class="fw-bold fs-5 text-white lh-sm" style="font-family: 'Roboto Slab', serif;">Corpus Histórico da<br>Linguagem da Medicina</span>
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar"
+    aria-controls="menuNavbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menuNavbar">
+    <form class="d-flex mx-auto search-box position-relative my-2 my-lg-0"
+        action="{% url 'corpus_digital:busca' %}" method="get" style="max-width: 350px; width: 100%;">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" name="q" placeholder="Buscar no córpus..." class="form-control search-input"
+            aria-label="Buscar no córpus">
+        <button class="btn search-btn" type="submit">
+            <i class="bi bi-search"></i>
+        </button>
+    </form>
+{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link text-success fw-semibold" href="{% url 'corpus_digital:corpus' %}">Obras</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-success fw-semibold" href="{% url 'corpus_digital:busca' %}">Busca</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-success fw-semibold" href="{% url 'corpus_digital:documentacao' %}">Documentação</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-success fw-semibold" href="{% url_dicionario 'pagina_inicial:home' %}">Dicionário</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-success fw-semibold" href="https://sites.google.com/view/projeto38597"
+        target="_blank" rel="noopener">Lexicometria</a>
+</li>
+{% endblock %}
+
+{% block rodape_sobre %}
+<div>
+    <strong>Corpus Histórico da Linguagem da Medicina em Português</strong><br>
+    <span class="small">Organização: Maria José Bocorny Finatto (UFRGS)<br>e Bruno Oliveira Maroneze (UFGD)</span>
+</div>
+<div>
+    <strong>Sobre</strong><br>
+    <a href="{% url 'corpus_digital:documentacao' %}" class="text-decoration-none">Documentação</a><br>
+    <a href="{% url_dicionario 'pagina_inicial:home' %}" class="text-decoration-none">Dicionário Histórico de Termos da Biologia</a><br>
+    <a href="https://sites.google.com/view/projeto38597" class="text-decoration-none" target="_blank" rel="noopener">Projeto Lexicometria (UFRGS)</a>
+</div>
+{% endblock %}
+
+{# Larguras calculadas para áreas parecidas: ver .support-logo em _styles.css. #}
+{% block rodape_apoio %}
+<img src="{% static 'img/cnpq.png' %}" alt="CNPq" width="127" class="my-2 support-logo">
+<img src="{% static 'img/logotipo-ufgd.png' %}" alt="UFGD" width="84" class="my-2 support-logo">
+<img src="{% static 'img/Logo-UFRGS-horizontal.svg' %}" alt="UFRGS" width="163" class="my-2 support-logo">
+{% endblock %}
+
+{% block rodape_licenca %}
+<strong>Licença</strong><br>
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer"
+    class="text-decoration-none d-inline-block footer-license-link">
+    <img src="{% static 'img/creativecommons.png' %}" alt="Licença Creative Commons CC BY 4.0"
+        class="footer-license-logo"><br>
+    <span class="small">Transcrições e anotações sob a Licença CC BY 4.0 Internacional</span>
+</a><br>
+<a href="https://github.com/brunomaroneze/corpusHistoricoMedicina/blob/main/LICENSE.md" target="_blank"
+    rel="noopener" class="text-decoration-none small">Detalhes e materiais de terceiros</a>
+{% endblock %}

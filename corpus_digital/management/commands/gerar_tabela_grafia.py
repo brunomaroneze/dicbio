@@ -51,8 +51,13 @@ class Command(BaseCommand):
                 lexico[chave] = forma
         self.stdout.write(f'{len(lexico)} delas no léxico do VERO ({time.time() - inicio:.0f} s).')
 
-        lemas = self.lemas_dos_termos()
-        conferidas = {l['forma']: l for l in ler_tabela() if l.get('conferida', '').strip()}
+        normas, lemas = self.marcacao_dos_termos()
+        anterior = ler_tabela()
+        conferidas = {l['forma']: l for l in anterior if l.get('conferida', '').strip()}
+        # Forma atual preenchida à mão numa linha sem correspondência (porisso >
+        # por isso), mas não marcada como conferida: também não se perde.
+        a_mao = {l['forma']: l['atual'] for l in anterior
+                 if l['metodo'] == 'sem correspondência' and l['atual'].strip()}
 
         linhas, metodos = [], Counter()
         for forma, frequencia in frequencias.most_common():
@@ -60,6 +65,14 @@ class Command(BaseCommand):
                 linha = dict(conferidas.pop(forma), frequencia=frequencia)
             elif forma in EXCECOES:
                 linha = {'atual': EXCECOES[forma], 'metodo': 'exceção'}
+            # A marcação dos termos vale mais que o léxico: o VERO aceita grafias
+            # como insecto, que o lema (inseto) diz não serem as de hoje.
+            elif forma in normas:
+                linha = {'atual': lexico.get(normalizar(normas[forma]), normas[forma]),
+                         'metodo': 'norma do termo'}
+            elif forma in lemas and normalizar(lemas[forma]) in {c for c, _ in opcoes[forma]}:
+                linha = {'atual': lexico.get(normalizar(lemas[forma]), lemas[forma]),
+                         'metodo': 'lema do termo'}
             elif forma in lexico:
                 continue  # já é a grafia atual
             else:
@@ -69,7 +82,7 @@ class Command(BaseCommand):
                 elif forma in lemas:
                     linha = {'atual': lemas[forma], 'metodo': 'lema do termo'}
                 else:
-                    linha = {'atual': '', 'metodo': 'sem correspondência'}
+                    linha = {'atual': a_mao.get(forma, ''), 'metodo': 'sem correspondência'}
             linha.update(forma=forma, frequencia=frequencia)
             linha.setdefault('conferida', '')
             metodos[linha['metodo'].split(':')[0]] += 1
@@ -95,18 +108,26 @@ class Command(BaseCommand):
                 urllib.request.urlretrieve(VERO + nome, pasta / nome)
         return pasta / 'pt_BR.dic', pasta / 'pt_BR.aff'
 
-    def lemas_dos_termos(self):
-        """Forma antiga > @lemma dos <term> de uma palavra só, quando o lema não muda
-        o número nem o gênero (o lema de "plantas" é "planta")."""
-        lemas = {}
-        for caminho in Path(settings.CORPUS_XML_ROOT).glob('*.xml'):
+    def marcacao_dos_termos(self):
+        """({forma antiga: @norm}, {forma antiga: @lemma}) dos <term> de uma palavra só.
+
+        Valem os que não mudam o número nem o gênero (o lema de "plantas" é
+        "planta"). O @norm é a forma atual daquela ocorrência e vale sempre; o
+        @lemma, na frente do léxico, só quando as regras levam a forma até ele
+        (insecto > inseto, mas não nutre > nutrir). Se os termos discordam, fica o
+        valor mais frequente."""
+        normas, lemas = {}, {}
+        for caminho in sorted(Path(settings.CORPUS_XML_ROOT).glob('*.xml')):
             for term in etree.parse(str(caminho)).iter(f'{TEI}term'):
-                lema = (term.get('lemma') or '').strip()
                 forma = normalizar(''.join(term.itertext()).strip())
-                chave = normalizar(lema)
-                if (not lema or ' ' in lema or not PALAVRA.fullmatch(forma) or chave == forma
-                        or forma.endswith('s') != chave.endswith('s')
-                        or forma.endswith('a') != chave.endswith('a')):
+                if not PALAVRA.fullmatch(forma):
                     continue
-                lemas.setdefault(forma, lema)
-        return lemas
+                for atributo, destino in (('norm', normas), ('lemma', lemas)):
+                    valor = (term.get(atributo) or '').strip()
+                    chave = normalizar(valor)
+                    if (valor and ' ' not in valor and chave != forma
+                            and forma.endswith('s') == chave.endswith('s')
+                            and forma.endswith('a') == chave.endswith('a')):
+                        destino.setdefault(forma, Counter())[valor.lower()] += 1
+        return ({f: c.most_common(1)[0][0] for f, c in normas.items()},
+                {f: c.most_common(1)[0][0] for f, c in lemas.items()})

@@ -74,6 +74,10 @@ class Command(BaseCommand):
                 # Extrair título
                 title_text = bibl_element.findtext('tei:title', default='(Sem título)', namespaces=ns_tei)
                 title_text = re.sub(r'\s+', ' ', title_text).strip()
+                # Obras em vários volumes (um XML por volume): "Título, vol. N"
+                volume = bibl_element.findtext("tei:biblScope[@unit='volume']", namespaces=ns_tei)
+                if volume and volume.strip():
+                    title_text = f'{title_text}, vol. {volume.strip()}'
                 
                 # Extrair autor
                 author_text = '; '.join(

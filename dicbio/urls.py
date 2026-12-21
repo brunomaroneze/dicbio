@@ -19,6 +19,15 @@ from django.urls import path, include, re_path
 from django.views.static import serve
 from django.conf import settings
 from django.conf.urls.static import static
+from django.http import HttpResponsePermanentRedirect
+
+
+def redirecionar_corpus(request, resto):
+    """dicbio.org/corpus/... passou para o endereço próprio do córpus."""
+    destino = f"{settings.CORPUS_URL}/{resto}"
+    if request.META.get('QUERY_STRING'):
+        destino += '?' + request.META['QUERY_STRING']
+    return HttpResponsePermanentRedirect(destino)
 
 
 urlpatterns = [
@@ -26,8 +35,12 @@ urlpatterns = [
     path('', include('pagina_inicial.urls', namespace='pagina_inicial')),
     path('documentacao/', include('documentacao.urls', namespace='documentacao')),
     path('consulta/', include('verbetes.urls', namespace='verbetes')),
-    path('corpus/', include('corpus_digital.urls', namespace='corpus_digital')),
 ]
+
+if settings.CORPUS_HOST:
+    urlpatterns.append(re_path(r'^corpus/(?P<resto>.*)$', redirecionar_corpus))
+else:
+    urlpatterns.append(path('corpus/', include('corpus_digital.urls', namespace='corpus_digital')))
 
 # Comentei para verificar se é esta a fonte do erro de servir arquivos estáticos
 #urlpatterns += [

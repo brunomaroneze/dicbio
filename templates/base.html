@@ -1,4 +1,4 @@
-{% load static %}
+{% load static enderecos %}
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -73,18 +73,20 @@
 
                     <!-- Links -->
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        {% block nav_links %}
                         <li class="nav-item link-underline-opacity-75-hover">
                             <a class="nav-link text-success fw-semibold"
                                 href="{% url 'verbetes:consulta' %}">Consulta</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-success fw-semibold"
-                                href="{% url 'corpus_digital:corpus' %}">Córpus</a>
+                                href="{% url_corpus 'corpus' %}">Córpus</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-success fw-semibold"
                                 href="{% url 'documentacao:home_documentacao' %}">Documentação e curiosidades</a>
                         </li>
+                        {% endblock %}
                     </ul>
                 </div>
             </div>
@@ -118,6 +120,7 @@
     <!-- Rodapé -->
     <footer class="pt-4 pb-3 mt-auto border-top">
         <div class="container d-flex flex-wrap justify-content-between">
+            {% block rodape_sobre %}
             <div>
                 <strong>Dicionário Histórico de Termos da Biologia</strong><br>
                 <a href="https://www.instagram.com/dicbio" target="_blank" class="text-decoration-none">
@@ -135,15 +138,19 @@
                     curiosidades</a><br>
 
                 {# Link para a página principal do corpus digital #}
-                <a href="{% url 'corpus_digital:corpus' %}" class="text-decoration-none">Córpus</a>
+                <a href="{% url_corpus 'corpus' %}" class="text-decoration-none">Córpus</a>
             </div>
+            {% endblock %}
             <div class="d-flex flex-column align-items-start">
                 <strong>Apoio</strong>
-                <img src="{% static 'img/cnpq.png' %}" alt="CNPq" class="img-fluid my-2 support-logo">
-                <img src="{% static 'img/logotipo-ufgd.png' %}" alt="UFGD" class="img-fluid my-2 support-logo">
-                <img src="{% static 'img/02_logo_fflch_horizontal.png' %}" alt="FFLCH-USP" class="support-logo">
+                {% block rodape_apoio %}
+                <img src="{% static 'img/cnpq.png' %}" alt="CNPq" width="127" class="my-2 support-logo">
+                <img src="{% static 'img/logotipo-ufgd.png' %}" alt="UFGD" width="84" class="my-2 support-logo">
+                <img src="{% static 'img/02_logo_fflch_horizontal.png' %}" alt="FFLCH-USP" width="193" class="my-2 support-logo">
+                {% endblock %}
             </div>
             <div>
+                {% block rodape_licenca %}
                 <strong>Licença</strong><br>
                 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer"
                     class="text-decoration-none d-inline-block footer-license-link">
@@ -153,6 +160,7 @@
                         Este conteúdo está licenciado sob a Licença CC BY 4.0 Internacional
                     </span>
                 </a>
+                {% endblock %}
             </div>
         </div>
     </footer>

@@ -35,7 +35,7 @@ def verbete_detalhe(request, slug):
     ocorrencias = OcorrenciaCorpus.objects.filter(verbete=verbete).select_related('definicao')
     for o in ocorrencias:
         sense = o.definicao.sensenumber if o.definicao else '0'
-        gram = o.gram.strip() or 'N/A'
+        gram = o.gram.strip()  # vazio quando o <term> não tem @msd: nada é exibido
         autor = o.autor.strip().upper() or 'N/A'
         token_ocorrencia = o.token.strip()
         exemplo = {

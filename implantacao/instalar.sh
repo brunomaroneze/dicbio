@@ -1,18 +1,22 @@
 #!/bin/bash
-# Uso: sudo bash implantacao/instalar.sh dicbio.org [ramo]
-# Instala o site do dicionário na VPS. Pode ser repetido. Não altera a conferência
-# nem os outros sites. Requer Ubuntu com Python 3.12 ou superior.
+# Uso: sudo bash implantacao/instalar.sh dicbio.org [ramo] [endereço do córpus]
+# Instala o site do dicionário e o do córpus (por padrão, corpus.DOMÍNIO) na VPS. Pode
+# ser repetido. Não altera a conferência nem os outros sites. Requer Ubuntu com
+# Python 3.12 ou superior.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Execute com sudo"; exit 1; }
 DOMINIO=${1:?informe o domínio}
 RAMO=${2:-main}
+CORPUS=${3:-corpus.$DOMINIO}
 REPO=https://github.com/brunomaroneze/dicbio.git
+# O córpus tem repositório próprio; o site usa sempre o ramo main dele.
+REPO_CORPUS=https://github.com/brunomaroneze/corpusHistoricoMedicina.git
 BASE=/srv/dicbio/site
 IMAGENS=/srv/dicbio/imagens
 # Registro das perguntas do assistente: fora das versões e gravável pelo site.
 ASSISTENTE=/srv/dicbio/assistente
 PORTA=8378
-if ! [[ $DOMINIO =~ ^[a-z0-9.-]+$ && $RAMO =~ ^[A-Za-z0-9._/-]+$ ]]; then
+if ! [[ $DOMINIO =~ ^[a-z0-9.-]+$ && $CORPUS =~ ^[a-z0-9.-]+$ && $RAMO =~ ^[A-Za-z0-9._/-]+$ ]]; then
   echo "Argumento inválido"; exit 1
 fi
 if ! git ls-remote --exit-code "$REPO" "refs/heads/$RAMO" >/dev/null; then
@@ -28,13 +32,16 @@ command -v certbot >/dev/null || apt-get install -y -q certbot python3-certbot-n
 id dicbio &>/dev/null || useradd --system --user-group --home-dir /srv/dicbio --shell /usr/sbin/nologin dicbio
 install -d -m 755 /srv/dicbio
 [ -d "$IMAGENS" ] || install -d -m 755 "$IMAGENS"
-install -d -m 755 -o dicbio -g dicbio "$BASE" "$BASE/repo" "$BASE/venv"
+install -d -m 755 -o dicbio -g dicbio "$BASE" "$BASE/repo" "$BASE/repo-corpus" "$BASE/venv"
 install -d -m 750 -o dicbio -g dicbio "$ASSISTENTE"
 echo "$RAMO" > "$BASE/ramo.txt"
 : > "$BASE/publicado.txt"
 chown dicbio: "$BASE/publicado.txt"
 if [ ! -d "$BASE/repo/.git" ]; then
   runuser -u dicbio -- git clone --quiet --depth 1 --branch "$RAMO" "$REPO" "$BASE/repo"
+fi
+if [ ! -d "$BASE/repo-corpus/.git" ]; then
+  runuser -u dicbio -- git clone --quiet --depth 1 --branch main "$REPO_CORPUS" "$BASE/repo-corpus"
 fi
 [ -x "$BASE/venv/bin/python" ] || runuser -u dicbio -- python3 -m venv "$BASE/venv"
 
@@ -45,11 +52,16 @@ if [ ! -s "$AMBIENTE" ]; then
 SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(50))')
 DJANGO_ENV=production
 DEBUG=False
-ALLOWED_HOSTS=$DOMINIO,www.$DOMINIO
+ALLOWED_HOSTS=$DOMINIO,www.$DOMINIO,$CORPUS
 IMAGENS_ROOT=$IMAGENS
 FIM
   )
 fi
+# Endereços dos dois sites (acrescentados também numa instalação anterior à separação).
+grep -q '^ALLOWED_HOSTS=.*'"$CORPUS" "$AMBIENTE" || sed -i "s/^ALLOWED_HOSTS=.*/&,$CORPUS/" "$AMBIENTE"
+grep -q '^CORPUS_HOST=' "$AMBIENTE" || echo "CORPUS_HOST=$CORPUS" >> "$AMBIENTE"
+grep -q '^CORPUS_URL=' "$AMBIENTE" || echo "CORPUS_URL=https://$CORPUS" >> "$AMBIENTE"
+grep -q '^DICIONARIO_URL=' "$AMBIENTE" || echo "DICIONARIO_URL=https://$DOMINIO" >> "$AMBIENTE"
 
 # O script fica fora do repositório: só muda quando este instalador é executado.
 install -m 755 "$(dirname "$0")/atualizar.sh" /usr/local/bin/dicbio-site-atualizar
@@ -127,7 +139,7 @@ server {
         alias $BASE/atual/mediafiles/;
     }
     # Só as obras com imagens liberadas (OBRAS_COM_IMAGENS, em dicbio/settings.py).
-    location ~ ^/imagens/((?:carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
+    location ~ ^/imagens/((?:bluteau01|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
         alias $IMAGENS/\$1;
         add_header Cache-Control "public, max-age=604800";
     }
@@ -154,7 +166,51 @@ FIM
   fi
   systemctl reload nginx
 fi
+# Site do córpus: o mesmo serviço, em outro endereço; as imagens das obras ficam aqui.
+SITE_CORPUS=/etc/nginx/sites-available/dicbio-corpus
+ATIVO_CORPUS=/etc/nginx/sites-enabled/dicbio-corpus
+if [ -f "$SITE_CORPUS" ]; then
+  echo "Mantida a configuração existente: $SITE_CORPUS"
+else
+  cat > "$SITE_CORPUS" <<FIM
+server {
+    listen 80;
+    server_name $CORPUS;
+    charset utf-8;
+    gzip on;
+    gzip_types text/css application/javascript application/json;
+    location /static/ {
+        alias $BASE/atual/staticfiles/;
+        add_header Cache-Control "public, max-age=3600";
+    }
+    # Só as obras com imagens liberadas (OBRAS_COM_IMAGENS, em dicbio/settings.py).
+    location ~ ^/imagens/((?:bluteau01|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
+        alias $IMAGENS/\$1;
+        add_header Cache-Control "public, max-age=604800";
+    }
+    location /imagens/ {
+        return 404;
+    }
+    location /admin {
+        return 404;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:$PORTA;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-For \$remote_addr;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+    }
+}
+FIM
+  ln -s "$SITE_CORPUS" "$ATIVO_CORPUS"
+  if ! nginx -t; then
+    rm "$ATIVO_CORPUS" "$SITE_CORPUS"
+    echo "Erro na configuração do nginx do córpus; nada foi ativado."; exit 1
+  fi
+  systemctl reload nginx
+fi
 sleep 2
 systemctl is-active dicbio-site.service
 echo "Instalado. Com o DNS já apontando para esta VPS, ative o HTTPS:"
 echo "  sudo certbot --nginx --redirect -d $DOMINIO -d www.$DOMINIO"
+echo "  sudo certbot --nginx --redirect -d $CORPUS"

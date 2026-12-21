@@ -7,11 +7,12 @@ import sys
 from pathlib import Path
 
 from django.conf import settings
-from django.urls import reverse
 from django.utils.text import slugify
 from lxml import etree
 
-sys.path.append(str(settings.BASE_DIR / 'revisao'))
+from .enderecos import url_dicionario
+
+sys.path.append(str(settings.CORPUS_DIR / 'revisao'))
 from nucleo import paginas  # noqa: E402  (identificadores das imagens da conferência)
 
 TEI = '{http://www.tei-c.org/ns/1.0}'
@@ -242,7 +243,7 @@ def converter(caminho_xml, slugs_verbetes):
         slug = slug_do_termo(term)
         if slug in slugs_verbetes:
             term.tag = f'{TEI}a'
-            term.set('href', reverse('verbetes:detalhe', args=[slug]))
+            term.set('href', url_dicionario('verbetes:detalhe', slug))
 
     # Títulos: o nível depende de quantos <div> os contêm.
     for head in list(texto.iter(f'{TEI}head')):

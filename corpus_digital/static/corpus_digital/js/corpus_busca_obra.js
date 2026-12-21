@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (consultaInicial) {
         padrao = padraoInicial;
         const voltar = document.getElementById('voltar-busca');
-        if (voltar && document.referrer.includes('/corpus/busca/')) {
+        if (voltar && document.referrer && new URL(document.referrer).pathname === new URL(voltar.href).pathname) {
             voltar.href = document.referrer;
             voltar.hidden = false;
         }

@@ -57,6 +57,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'dicbio.hosts.HostDoCorpus',  # corpus.dicbio.org usa as rotas de dicbio/urls_corpus.py
 #    'whitenoise.middleware.WhiteNoiseMiddleware', # Para servir arquivos estáticos em produção
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -146,8 +147,31 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # --- MINHAS CONFIGURAÇÕES PERSONALIZADAS ---
-# Caminho para a pasta raiz onde os arquivos XML do corpus estão armazenados
-CORPUS_XML_ROOT = BASE_DIR / 'corpus_digital' / 'obras'
+# O córpus fica num repositório próprio (brunomaroneze/corpusHistoricoMedicina).
+# CORPUS_DIR indica a pasta dele; sem a variável, usa-se a pasta "corpus" dentro do
+# projeto (assim faz a implantação na VPS) ou, no computador, o clone ao lado deste.
+def _pasta_do_corpus():
+    if os.environ.get('CORPUS_DIR'):
+        return Path(os.environ['CORPUS_DIR'])
+    for pasta in (BASE_DIR / 'corpus', BASE_DIR.parent / 'corpusHistoricoMedicina'):
+        if pasta.is_dir():
+            return pasta
+    return BASE_DIR.parent / 'corpusHistoricoMedicina'
+
+
+CORPUS_DIR = _pasta_do_corpus()
+CORPUS_XML_ROOT = CORPUS_DIR / 'obras'
+CORPUS_DOC_ROOT = CORPUS_DIR / 'documentacao'
+GRAFIA_TABELA = CORPUS_DIR / 'grafia' / 'formas.csv'
+
+# Endereços dos dois sites. Com CORPUS_HOST (por exemplo, corpus.dicbio.org), o córpus
+# é servido nesse endereço e dicbio.org/corpus/... redireciona para lá. Sem ele (no
+# computador), o córpus fica em /corpus/ no mesmo endereço do dicionário.
+# CORPUS_URL e DICIONARIO_URL são usados nos links de um site para o outro; vazios,
+# os links ficam relativos.
+CORPUS_HOST = os.environ.get('CORPUS_HOST', '').strip()
+CORPUS_URL = os.environ.get('CORPUS_URL', f'https://{CORPUS_HOST}' if CORPUS_HOST else '').rstrip('/')
+DICIONARIO_URL = os.environ.get('DICIONARIO_URL', '').rstrip('/')
 
 # Imagens das obras: IMAGENS_ROOT contém as pastas OBRA_imagens. Em produção,
 # quem serve IMAGENS_URL é o nginx.
@@ -170,6 +194,9 @@ OBRAS_COM_IMAGENS = {
     'observSemmedo': (
         'Biblioteca Nacional Central de Roma / Google, via Internet Archive',
         'https://archive.org/details/bub_gb_qCVH54Hs2i0C', 'domínio público'),
+    'bluteau01': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-01-completo', 'domínio público'),
 }
 
 # --- Configuração de Cache ---
