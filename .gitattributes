@@ -1,3 +1,0 @@
-# Arquivos que não entram no pacote das releases (GitHub e Zenodo).
-# Cópia integral do texto do Corpus Lexicográfico do Português, sem licença declarada:
-corpus_digital/obras/bluteauintegral.txt export-ignore

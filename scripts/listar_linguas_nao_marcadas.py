@@ -25,7 +25,8 @@ from corpus_digital.grafia import formas_do_lexico, ler_tabela  # noqa: E402
 
 TEI = '{http://www.tei-c.org/ns/1.0}'
 XML_LANG = '{http://www.w3.org/XML/1998/namespace}lang'
-OBRAS = RAIZ / 'corpus_digital' / 'obras'
+from django.conf import settings  # noqa: E402
+OBRAS = settings.CORPUS_XML_ROOT
 BLOCOS = {'p', 'head', 'note', 'item', 'cell', 'l', 'quote', 'epigraph', 'label', 'entry',
           'sense', 'def', 'titlePart', 'docTitle', 'byline', 'trailer', 'closer', 'opener', 'ab'}
 PALAVRA = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")

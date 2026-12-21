@@ -1,3 +1,0 @@
-# Contas do GitHub cujas issues de conferência são aceitas, uma por linha.
-# Os envios da tela usam a conta do dono do token; os alunos não entram aqui.
-brunomaroneze

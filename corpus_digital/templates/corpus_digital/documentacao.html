@@ -1,0 +1,38 @@
+{% extends 'base_corpus.html' %}
+{% load static verbetes_extras %}
+
+{% block title %}{{ ativo.titulo }} - {{ block.super }}{% endblock %}
+
+{% block extra_head_css %}
+<link rel="stylesheet" href="{% static 'css/_base.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <nav class="col-md-3 mb-4 documentacao-sidebar" aria-label="Textos da documentação">
+            <h5>Documentação</h5>
+            <ul class="nav flex-column">
+                {% for t in textos %}
+                <li class="nav-item">
+                    <a class="nav-link{% if t.slug == ativo.slug %} active fw-bold{% endif %}"
+                        href="{% url 'corpus_digital:documentacao_texto' t.slug %}">{{ t.titulo }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <div class="col-md-9">
+            <div class="markdown-content">
+                {{ conteudo|safe }}
+            </div>
+            <div class="citation-section mt-5 border-top pt-3">
+                <p><strong>Como citar este texto:</strong></p>
+                <p>{{ ativo.autores|formatar_autores }}. {{ ativo.titulo }}. In: FINATTO, Maria José Bocorny;
+                    MARONEZE, Bruno Oliveira (org.). <em>Corpus Histórico da Linguagem da Medicina em
+                    Português</em>. {{ ativo.ano_publicacao|default:"[s.d.]" }}. Disponível em:
+                    {{ request.build_absolute_uri }}. Acesso em: {{ hoje|date:"d M Y" }}.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
