@@ -21,6 +21,7 @@ MAPA_OBRAS = {
     "novaesfebreamarela.xml": "novaes",
     "carvalhoaviso.xml": "carvalho",
     "fazendeiroimbert.xml": "imbert",
+    "bluteau01.xml": "bluteau01",  # um XML por volume: bluteau02.xml → "bluteau02" etc.
 }
 # O MAPA_OBRAS também é usado por gerar_indice_ttl.py.
 # Os XML ficam no repositório corpusHistoricoMedicina (ver dicbio/caminhos.py).
