@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load verbetes_extras %}
+{% load enderecos %}
 
 {% block title %}
     {% if verbete %}
@@ -115,7 +116,7 @@
                                     {{ exemplo.data }}
                                     {% endif %}
                                     ,
-                                    <a href="{% url 'corpus_digital:obra_detalhe' exemplo.slug_obra %}#{{ exemplo.pagina_id }}"
+                                    <a href="{% url_corpus 'obra_detalhe' exemplo.slug_obra %}#{{ exemplo.pagina_id }}"
                                         class="text-decoration-none text-dark">
                                         {{ exemplo.titulo_obra }}
                                         {% if exemplo.pagina_obra %}

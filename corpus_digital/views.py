@@ -206,3 +206,35 @@ def busca_obra(request, slug):
             'recorte': recorte(detalhes[i].texto, posicoes, LARGURA_NA_OBRA),
         } for i, posicoes in mostrados],
     })
+
+
+# Ordem dos textos da documentação do córpus; os demais vêm depois, em ordem alfabética.
+ORDEM_DOCUMENTACAO = ['apresentacao', 'obras', 'codificacao', 'equipe', 'como-citar']
+
+
+def textos_da_documentacao():
+    from documentacao.views import extrair_metadados_texto_md
+    pasta = Path(settings.CORPUS_DOC_ROOT)
+    arquivos = sorted(pasta.glob('*.md')) if pasta.is_dir() else []
+    posicao = {slug: i for i, slug in enumerate(ORDEM_DOCUMENTACAO)}
+    arquivos.sort(key=lambda p: (posicao.get(p.stem, len(posicao)), p.stem))
+    return [{**extrair_metadados_texto_md(p), 'slug': p.stem, 'caminho': p} for p in arquivos]
+
+
+def documentacao(request, texto=None):
+    """Textos da pasta documentacao do repositório do córpus."""
+    import markdown
+    from datetime import date
+    from django.http import Http404
+
+    textos = textos_da_documentacao()
+    if not textos:
+        raise Http404('Documentação do córpus não encontrada.')
+    ativo = next((t for t in textos if t['slug'] == texto), None) if texto else textos[0]
+    if ativo is None:
+        raise Http404('Texto não encontrado.')
+    conteudo = markdown.markdown(ativo['caminho'].read_text(encoding='utf-8'),
+                                 extensions=['extra', 'smarty', 'meta'])
+    return render(request, 'corpus_digital/documentacao.html', {
+        'textos': textos, 'ativo': ativo, 'conteudo': conteudo, 'hoje': date.today(),
+    })
