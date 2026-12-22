@@ -1,0 +1,25 @@
+# Só aceita PRs para a main vindos da develop (ou de hotfix/*).
+# O job "origem-pr-main" deve ser marcado como status check obrigatório
+# no ruleset que protege a main.
+name: Origem do PR para a main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  origem-pr-main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir a branch de origem
+        env:
+          ORIGEM: ${{ github.head_ref }}
+        run: |
+          case "$ORIGEM" in
+            develop|hotfix/*)
+              echo "Origem aceita: $ORIGEM" ;;
+            *)
+              echo "::error::PRs para a main só a partir da develop ou de hotfix/* (origem: $ORIGEM)"
+              exit 1 ;;
+          esac
