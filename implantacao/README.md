@@ -24,7 +24,10 @@ O site usa `/srv/dicbio/imagens`, a mesma pasta da conferência, mas **sem senha
     sudo truncate -s 0 /srv/dicbio/site/publicado.txt
     sudo systemctl start dicbio-site-atualizar.service
 
-Para liberar uma obra: incluí-la, com o crédito, em `OBRAS_COM_IMAGENS`, em `dicbio/settings.py`; acrescentar o nome do arquivo XML à lista da linha `location ~ ^/imagens/`, em `/etc/nginx/sites-available/dicbio-corpus` e nos dois blocos do nginx de `instalar.sh`; depois, `sudo nginx -t && sudo systemctl reload nginx`.
+Para liberar uma obra: incluí-la, com o crédito, em `OBRAS_COM_IMAGENS`, em `dicbio/settings.py`; acrescentar o nome do arquivo XML à lista da linha `location ~ ^/imagens/` nos dois arquivos do nginx da VPS (`/etc/nginx/sites-available/dicbio-site` e `/etc/nginx/sites-available/dicbio-corpus`) e nos dois blocos correspondentes de `instalar.sh`; depois, `sudo nginx -t && sudo systemctl reload nginx`. Por exemplo, para o vol. 2 do Bluteau:
+
+       sudo sed -i 's/(?:bluteau01|/(?:bluteau01|bluteau02|/' /etc/nginx/sites-available/dicbio-site /etc/nginx/sites-available/dicbio-corpus
+       sudo nginx -t && sudo systemctl reload nginx
 
 ## Uso cotidiano
 
