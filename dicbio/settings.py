@@ -197,6 +197,9 @@ OBRAS_COM_IMAGENS = {
     'bluteau01': (
         'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
         'https://archive.org/details/002994-01-completo', 'domínio público'),
+    'bluteau02': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-02-completo', 'domínio público'),
 }
 
 # --- Configuração de Cache ---
