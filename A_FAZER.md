@@ -11,9 +11,9 @@
   - [ ] Conferir as 33 linhas com `comparacao` = "córpus mais antigo": ver a ocorrência na imagem da página, consultar o Houaiss e preencher `datacao_houaiss`. Seis já superam uma data do Houaiss: bulboso, resinoso, fibroso, longitudinal, oblongo e foliáceo.
   - [ ] Atualizar a primeira atestação dos verbetes confirmados.
   - [ ] Conferir nas imagens as 31 atestações que vêm dos vols. 3 a 10 de Bluteau (`marcada_no_xml` = "ainda sem XML"), e as datas desses volumes nas folhas de rosto.
-  - [ ] Marcar com `<term>`, nos XML do córpus, as 175 atestações com `marcada_no_xml` = "não" (arquivo e linha estão na tabela).
+  - [ ] Marcar com `<term>`, nos XML do córpus, as 173 atestações com `marcada_no_xml` = "não" (arquivo e linha estão na tabela).
   - [ ] Rever os lemas provisórios ruibardo (ruibarbo?) e icterice (icterícia?).
   - [ ] Seguir as pistas da coluna `abonacoes_em_bluteau`: procurar a palavra na obra e página citadas, sem esperar a transcrição da obra inteira. A lista das fontes está no `A_FAZER.md` do corpusHistoricoMedicina.
-  - [ ] Guardar no repositório o script que gera a tabela, com as decisões manuais (latim, homógrafos, acepções), para refazê-la a cada obra nova do córpus.
+  - [ ] A cada obra nova no córpus, refazer a tabela com `python scripts/primeiras_atestacoes.py`, conferir os verbetes que ele listar em "A conferir" e registrar as decisões em `data/primeiras_atestacoes_decisoes.csv` (explicação no início do script).
   - [ ] Consultar também o Corpus do Português, o Tycho Brahe e o *Dicionário Histórico do Português do Brasil*.
 - [ ] Córpus: as tarefas do córpus (transcrição, conferência, grafia, imagens, Bluteau, textos da UFRGS) estão no `A_FAZER.md` do repositório corpusHistoricoMedicina.
