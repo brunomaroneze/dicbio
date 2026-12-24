@@ -7,8 +7,7 @@ Uso (na raiz do projeto, com o venv; leva cerca de meio minuto):
 O que o script faz:
 1. Lê os verbetes de data/DadosDoDicionario.csv e as formas de data/entries/*.ttl.
 2. Procura essas formas em todos os obras/*.xml do córpus (a data vem do <docDate> ou
-   <date>) e, para os volumes de Bluteau que ainda não têm XML, em bluteauintegral.txt.
-   As grafias antigas são reconhecidas por uma chave simplificada (ph > f, ct > t...).
+   <date>). As grafias antigas são reconhecidas por uma chave simplificada (ph > f, ct > t...).
 3. Escolhe a primeira ocorrência que não parece estar em latim.
 4. Aplica as decisões manuais de data/primeiras_atestacoes_decisoes.csv.
 
@@ -37,12 +36,12 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+from html import unescape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DECISOES = RAIZ / 'data' / 'primeiras_atestacoes_decisoes.csv'
 SAIDA = RAIZ / 'relatorios' / 'primeiras_atestacoes.csv'
-TXT_BLUTEAU = 'bluteauintegral.txt'
 
 NOMES = {
     'observSemmedo': 'SEMEDO, Observaçoens medicas doutrinaes',
@@ -55,11 +54,7 @@ NOMES = {
     'novaesfebreamarela': 'NOVAES, Febre amarela',
 }  # obra sem nome aqui aparece com o nome do arquivo
 
-# Volumes de Bluteau: letras iniciais e data (dos vols. 3 a 10, conferir na folha de rosto).
-VOLUMES = {1: ('a', 1712), 2: ('bc', 1712), 3: ('de', 1713), 4: ('fghij', 1713), 5: ('klmn', 1716),
-           6: ('op', 1720), 7: ('qrs', 1720), 8: ('tuvwxyz', 1721)}
-SUPLEMENTO = {9: ('abcdefghijkl', 1727), 10: ('mnopqrstuvwxyz', 1728)}
-LINHA_DO_B, LINHA_DO_D = 4350, 10151  # primeiras linhas do TXT nas letras B e D
+SUPLEMENTO = (9, 10)  # volumes de Bluteau
 
 PALAVRA = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ\u0300-\u036f\u1e00-\u1eff]+')
 MARCACAO = re.compile(r'<!--.*?-->|<\?.*?\?>|<[^>]*>|[^<]+', re.S)
@@ -193,26 +188,12 @@ def ler_xml(caminho):
     return ano, ''.join(partes), palavras
 
 
-def volume_do_txt(numero, linha):
-    """(volume, ano) de uma linha (um verbete) de bluteauintegral.txt."""
-    letra = normalizar(re.sub(r'^[^A-Za-zÀ-ÿ]*', '', linha))[:1]
-    if linha.startswith('*'):  # verbete do Suplemento
-        grupo = SUPLEMENTO
-    elif numero < LINHA_DO_B:
-        return 1, VOLUMES[1][1]
-    elif numero < LINHA_DO_D:
-        return 2, VOLUMES[2][1]
-    else:
-        grupo = VOLUMES
-    return next(((v, ano) for v, (letras, ano) in grupo.items() if letra and letra in letras), (10, 1728))
-
-
 def recortar(texto, inicio, fim):
     return re.sub(r'\s+', ' ', texto[max(0, inicio - CONTEXTO):inicio] + '«' + texto[inicio:fim]
                   + '»' + texto[fim:fim + CONTEXTO]).strip()
 
 
-def procurar(alvos, lemas, pasta, linhas_txt):
+def procurar(alvos, lemas, pasta):
     """{verbete: [ocorrências]}, da mais antiga à mais nova, e o conjunto de obras lidas."""
     tamanhos = defaultdict(set)
     for a in alvos:
@@ -239,7 +220,7 @@ def procurar(alvos, lemas, pasta, linhas_txt):
             continue
         obra = caminho.stem
         obras.add(obra)
-        base = {'obra': obra, 'ano': ano, 'arquivo': caminho.name, 'cabeca': ''}
+        base = {'obra': obra, 'ano': ano, 'arquivo': caminho.name}
         buscar(texto, palavras, base)
         # Termos marcados cujo @lemma é um verbete, em formas que a chave não alcança.
         vistos = set()
@@ -256,15 +237,6 @@ def procurar(alvos, lemas, pasta, linhas_txt):
                     base, inicio=term['ini'], fim=term['fim'], linha=p[2], pagina=p[3], estrangeiro=p[4],
                     term=True, forma=forma, contexto=recortar(texto, term['ini'], term['fim'])))
 
-    com_xml = set(obras)
-    for numero, linha in enumerate(linhas_txt, 1):
-        volume, ano = volume_do_txt(numero, linha)
-        obra = f'bluteau{volume:02d}'
-        if obra in com_xml:
-            continue
-        obras.add(obra)
-        buscar(linha, [(p[0], p.start(), numero, '', False, None) for p in PALAVRA.finditer(linha)],
-               {'obra': obra, 'ano': ano, 'arquivo': TXT_BLUTEAU, 'cabeca': linha[:40]})
     for lista in achados.values():
         for x in lista:
             x['forma'] = re.sub(r'\s+', ' ', x['forma']).strip()
@@ -327,8 +299,6 @@ def localizacao(x):
         nome = f'BLUTEAU, Vocabulario, v. {n}' + (' (Suplemento)' if n in SUPLEMENTO else '')
     else:
         nome = NOMES.get(x['obra'], x['obra'])
-    if x['arquivo'] == TXT_BLUTEAU:
-        return nome, 's.v. ' + re.split(r'[.,(§]', x['cabeca'].lstrip('*\ufeff '))[0].strip()
     return nome, x['pagina']
 
 
@@ -356,8 +326,8 @@ def comparar(data, ano, ano_acepcao):
     return 'mesma data' if ano <= limites[1] else 'dicionário mais antigo'
 
 
-def abonacoes(linhas_txt, ocorrencias, ignorar):
-    """{verbete: [referências]} das abonações ({...}) de Bluteau que têm a palavra."""
+def abonacoes(pasta, ocorrencias, ignorar):
+    """{verbete: [referências]} das abonações (<cit type="abonacao">) de Bluteau que têm a palavra."""
     formas = defaultdict(set)
     for lema, lista in ocorrencias.items():
         if ' ' not in lema and lema not in ignorar:
@@ -365,9 +335,10 @@ def abonacoes(linhas_txt, ocorrencias, ignorar):
                 if not x['latim']:
                     formas[normalizar(x['forma'])].add(lema)
     refs = defaultdict(list)
-    for linha in linhas_txt:
-        for m in re.finditer(r'\{([^{}]*)\}', linha):
-            texto = m[1].strip('() ')
+    for caminho in sorted(pasta.glob('bluteau*.xml')):
+        for m in re.finditer(r'<cit type="abonacao">(.*?)</cit>', caminho.read_text(encoding='utf-8'), re.S):
+            texto = re.sub(r'<!--.*?-->|<[^>]*>', '', re.sub(r'<lb/>|</quote>', ' ', m[1]), flags=re.S)
+            texto = re.sub(r'\s+', ' ', unescape(texto)).strip('() ')
             for p in PALAVRA.finditer(texto):
                 for lema in formas.get(normalizar(p[0]), ()):
                     ref = texto[p.end():].partition('. ')[2]
@@ -404,16 +375,15 @@ def main():
         verbetes = list(csv.DictReader(f))
     decisoes = ler_decisoes()
     extras = [(lema, v) for lema, lista in decisoes['forma_extra'].items() for _, v in lista]
-    linhas_txt = (pasta / TXT_BLUTEAU).read_bytes().decode('utf-8', 'replace').split('\n')
 
     alvos, lemas = formas_procuradas(verbetes, extras)
-    achados, obras = procurar(alvos, lemas, pasta, linhas_txt)
+    achados, obras = procurar(alvos, lemas, pasta)
     for lema, lista in achados.items():
         fora = {f for _, v in decisoes['excluir_forma'][lema] for f in v.split()}
         achados[lema] = [x for x in lista if not x['estrangeiro'] and normalizar(x['forma']) not in fora]
         for x in achados[lema]:
             x['latim'] = parece_latim(x['contexto'])
-    refs = abonacoes(linhas_txt, achados, set(decisoes['sem_abonacoes']))
+    refs = abonacoes(pasta, achados, set(decisoes['sem_abonacoes']))
     revistas = {obra for obra, _ in decisoes['obra_revista']['']}
 
     colunas_antes, antes = ler_tabela_anterior(args.saida if args.saida.exists() else SAIDA)
@@ -449,7 +419,7 @@ def main():
             obra, pagina = localizacao(x)
             linha.update(
                 data_corpus=x['ano'], obra=obra, pagina=pagina, forma=x['forma'], contexto=x['contexto'],
-                marcada_no_xml='ainda sem XML' if x['arquivo'] == TXT_BLUTEAU else 'sim' if x['term'] else 'não',
+                marcada_no_xml='sim' if x['term'] else 'não',
                 arquivo=x['arquivo'], linha=x['linha'],
                 comparacao=comparar(data, x['ano'], y['ano'] if y else x['ano']))
         else:
