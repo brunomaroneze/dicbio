@@ -35,7 +35,7 @@ dbres:etym_carpo_sense1 a lemonety:Etymology ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:confidenceLevel dicbio:certain ;
     dicbio:semanticEtymon dbres:entry_carpus_sense1 ;
-    dicbio:etymologicalArgumentation "O étimo é o latim científico *carpus*, empregado desde pelo menos o século XVII (por exemplo, na obra \"Systema Physicum\" de Friedemann Bechmann, 1664 - https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC). É, por sua vez, a latinização da forma grega καρπός (karpós), empregada desde a Antiguidade, conforme informa o dicionário de Liddell, Scott e Jones, já com o sentido de \"punho\"."@pt .
+    dicbio:etymologicalArgumentation "O étimo é o latim científico *carpus*, empregado desde pelo menos o século XVII (por exemplo, na obra \"Systema Physicum\" de Friedemann Bechmann, 1664 - https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC). É, por sua vez, a latinização da forma grega καρπός (karpós), empregada desde a Antiguidade, conforme informa o dicionário de Liddell, Scott e Jones, já com o sentido de \"pulso\"."@pt .
 
 dbres:entry_carpus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
@@ -49,7 +49,7 @@ dbres:form_carpus a ontolex:Form ;
     ontolex:writtenRep "carpus"@la .
 
 dbres:entry_carpus_sense1 a ontolex:LexicalSense ;
-    skos:definition "Punho."@pt ;
+    skos:definition "Pulso."@pt ;
     dicbio:hasAttestation dbres:attestation_carpus_sense1_bechmann_systema_physicum_1664 ;
     lemonety:etymology dbres:etym_carpus_lat .
 
@@ -62,7 +62,7 @@ dbres:etym_carpus_lat a lemonety:Etymology ;
     dcterms:creator dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_karpos_sense1 ;
-    dicbio:etymologicalArgumentation "É, por sua vez, a latinização da forma grega καρπός (karpós), empregada desde a Antiguidade, conforme informa o dicionário de Liddell, Scott e Jones, já com o sentido de \"punho\"."@pt ;
+    dicbio:etymologicalArgumentation "É, por sua vez, a latinização da forma grega καρπός (karpós), empregada desde a Antiguidade, conforme informa o dicionário de Liddell, Scott e Jones, já com o sentido de \"pulso\"."@pt ;
     dicbio:confidenceLevel dicbio:certain .
 
 dbres:entry_karpos a ontolex:LexicalEntry ;
@@ -78,7 +78,7 @@ dbres:form_karpos a ontolex:Form ;
     ontolex:writtenRep "καρπός"@grc .
 
 dbres:entry_karpos_sense1 a ontolex:LexicalSense ;
-    skos:definition "Punho."@pt ;
+    skos:definition "Pulso."@pt ;
     dicbio:hasAttestation dbres:attestation_karpos_sense1_lsj .
 
 dbres:attestation_karpos_sense1_lsj a dicbio:Attestation ;
@@ -90,6 +90,6 @@ dbres:form_carpo a ontolex:Form ;
     ontolex:writtenRep "carpo"@pt .
 
 dbres:entry_carpo_sense1 a ontolex:LexicalSense ;
-    skos:definition "Punho."@pt ;
+    skos:definition "Pulso."@pt ;
     lemonety:etymology dbres:etym_carpo_sense1 .
 
