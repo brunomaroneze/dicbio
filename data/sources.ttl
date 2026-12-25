@@ -167,12 +167,12 @@ dbsrc:source_douglas_descriptio_comparata_1729 a bibo:Book ;
     dcterms:title "Descriptio comparata musculorum corporis humani et quadrupedis" ;
     dcterms:creator <https://www.wikidata.org/entity/Q321500> ; # James Douglas (1675-1742), anatomista escocês
     dcterms:issued "1729"^^xsd:gYear ;
-    foaf:page <https://www.google.com.br/books/edition/Descriptio_comparata_mvscvlorvm_corporis/ddihNnLG1asC?hl=pt-BR&gbpv=1&dq=capsulae&pg=PA165&printsec=frontcover> . # REVISAR (skill): a obra não tem item no Wikidata
+    foaf:page <https://www.google.com.br/books/edition/Descriptio_comparata_mvscvlorvm_corporis/ddihNnLG1asC> . # A obra não tem item no Wikidata
 
 # Bechmann, Systema Physicum (1664)
 dbsrc:source_bechmann_systema_physicum_1664 a bibo:Book ;
     dcterms:title "Systema Physicum" ;
-    dcterms:creator <https://www.wikidata.org/entity/Q1262294> ; # REVISAR (skill): Friedemann Bechmann (1628-1703); único resultado da busca no Wikidata ("German theologian"), confira
+    dcterms:creator <https://www.wikidata.org/entity/Q1262294> ; # Friedemann Bechmann (1628-1703)
     dcterms:issued "1664"^^xsd:gYear ;
     foaf:page <https://www.google.com.br/books/edition/Systema_physicum/1XCAVudr-JoC> . # a obra não tem item no Wikidata
 
@@ -191,7 +191,7 @@ dbsrc:source_ernout_meillet a bibo:Book, bibo:ReferenceSource ;
 dbsrc:source_degravers_treatise_eye_1780 a bibo:Book ;
     dcterms:title "A Complete Physico-Medical and Chirurgical Treatise on the Human Eye" ;
     dcterms:issued "1780"^^xsd:gYear ;
-    foaf:page <https://www.google.com.br/books/edition/A_complete_physico_medical_and_chirurgic/0Q1eAAAAcAAJ> . # REVISAR (skill): autor (Peter Degravers) não localizado no Wikidata; sem dcterms:creator
+    foaf:page <https://www.google.com.br/books/edition/A_complete_physico_medical_and_chirurgic/0Q1eAAAAcAAJ> . # O autor (Peter Degravers, também conhecido como Pierre de Gravers) não localizado no Wikidata; sem dcterms:creator
 
 # Winslow, An Anatomical Exposition of the Structure of the Human Body (1756)
 dbsrc:source_winslow_anatomical_exposition_1756 a bibo:Book ;

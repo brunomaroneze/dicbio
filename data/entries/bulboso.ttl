@@ -32,13 +32,12 @@ dbres:entry_bulboso a ontolex:LexicalEntry ;
         dbres:form_bulbosos ;
     ontolex:sense dbres:entry_bulboso_sense1 .
 
-# REVISAR (skill): a argumentação apresenta duas origens (derivação de "bulbo" e empréstimo de bulbosus), separadas em h1 e h2. Como as duas estão numa só frase, a frase inteira foi repetida nas duas hipóteses, sem alteração; ajuste se preferir dividi-la.
 dbres:etym_bulboso_sense1_h1 a lemonety:Etymology ;
     dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:created ;
     dicbio:hasWordFormationRelation dbres:bulboso_derivation ;
-    dicbio:etymologicalArgumentation "É possível considerar o termo como tendo se formado por derivação sufixal a partir de “bulbo”, bem como também considerar um empréstimo direto do latim *bulbosus,a,um*, já empregado no latim científico, conforme atesta o dicionário de Vandelli."@pt ;
+    dicbio:etymologicalArgumentation "É possível considerar o termo como tendo se formado por derivação sufixal a partir de “bulbo”."@pt ;
     dicbio:confidenceLevel dicbio:plausible .
 
 dbres:bulboso_derivation a morph:WordFormationRelation ;
@@ -51,7 +50,7 @@ dbres:etym_bulboso_sense1_h2 a lemonety:Etymology ;
     dcterms:creator dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_bulbosus_sense1 ;
-    dicbio:etymologicalArgumentation "É possível considerar o termo como tendo se formado por derivação sufixal a partir de “bulbo”, bem como também considerar um empréstimo direto do latim *bulbosus,a,um*, já empregado no latim científico, conforme atesta o dicionário de Vandelli."@pt ;
+    dicbio:etymologicalArgumentation "É possível o termo considerar um empréstimo direto do latim *bulbosus,a,um*, já empregado no latim científico, conforme atesta o dicionário de Vandelli."@pt ;
     dicbio:confidenceLevel dicbio:plausible .
 
 dbres:entry_bulbosus a ontolex:LexicalEntry ;

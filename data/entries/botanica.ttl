@@ -34,7 +34,7 @@ dbres:entry_botanica a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_botanica_sense1 .
 
 dbres:etym_botanica_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação própria do projeto; a Institutio Philosophica e o LSJ só atestam
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:raissa_buss ;
     dicbio:etymologicalProcess dicbio:borrowed ;

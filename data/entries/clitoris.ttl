@@ -33,11 +33,11 @@ dbres:entry_clitoris a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_clitoris_sense1 .
 
 dbres:etym_clitoris_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; Verheyen e o LSJ só atestam
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:ana_cristina_lopes,
         dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;
-    dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "muito provavelmente o latim científico"
+    dicbio:confidenceLevel dicbio:probable ;
     dicbio:semanticEtymon dbres:entry_clitoris_lat_sense1 ;
     dicbio:etymologicalArgumentation "O étimo é muito provavelmente o latim científico *clitoris, idis*, que ocorre, por exemplo, na \"Anatomia\" de Verheyen, 1706 (https://www.google.com.br/books/edition/Corporis_humani_anatomia_etc_With_Philip/gXoAaisWinMC). A forma latina, por sua vez, é um empréstimo do grego κλειτορίς, -ίδος (*kleitorís, -ídos*), forma esta já atestada desde a Antiguidade com o mesmo sentido que o atual, em Rufo de Éfeso (séculos I-II d.C.), conforme informa o dicionário de Liddell, Scott e Jones. Assim, é possível que a forma grega já tenha passado para o latim em data mais remota; mas isso é improvável, visto que os dicionários de latim da Antiguidade que consultamos (Gaffiot e Oxford Latin Dictionary) não registram o termo. Assim, até que mais dados sejam encontrados, é mais adequado supor que se trata de termo do latim científico.<br>É interessante notar que tanto grego κλειτορίς quanto o latim *clitoris* são de gênero feminino; esse também é o gênero em que ocorre a palavra na primeira atestação portuguesa, em Santucci. São necessários mais estudos para identificar quando a palavra passa a ser empregada no gênero masculino."@pt .
 
@@ -47,7 +47,7 @@ dbres:entry_clitoris_lat a ontolex:LexicalEntry ;
         dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): "clitoris, idis", feminino segundo a argumentação; não está no L&S
+    lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_clitoris_lat ;
     ontolex:sense dbres:entry_clitoris_lat_sense1 .
 
@@ -55,7 +55,7 @@ dbres:form_clitoris_lat a ontolex:Form ;
     ontolex:writtenRep "clitoris"@la .
 
 dbres:entry_clitoris_lat_sense1 a ontolex:LexicalSense ;
-    skos:definition "Clitóris."@pt ;  # REVISAR (skill): a argumentação diz que o sentido é "o mesmo que o atual"
+    skos:definition "Clitóris."@pt ;
     dicbio:hasAttestation dbres:attestation_clitoris_lat_sense1_verheyen_corporis_humani_anatomia_1706 ;
     lemonety:etymology dbres:etym_clitoris_lat .
 
@@ -66,13 +66,13 @@ dbres:attestation_clitoris_lat_sense1_verheyen_corporis_humani_anatomia_1706 a d
 
 # Cadeia etimológica: o latim científico toma o termo do grego.
 dbres:etym_clitoris_lat a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): afirmação do projeto; o LSJ atesta a forma grega
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:ana_cristina_lopes,
         dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_kleitoris_sense1 ;
-    dicbio:etymologicalArgumentation "A forma latina, por sua vez, é um empréstimo do grego κλειτορίς, -ίδος (*kleitorís, -ídos*), forma esta já atestada desde a Antiguidade com o mesmo sentido que o atual, em Rufo de Éfeso (séculos I-II d.C.), conforme informa o dicionário de Liddell, Scott e Jones. Assim, é possível que a forma grega já tenha passado para o latim em data mais remota; mas isso é improvável, visto que os dicionários de latim da Antiguidade que consultamos (Gaffiot e Oxford Latin Dictionary) não registram o termo."@pt ;  # trecho copiado da argumentação de etym_clitoris_sense1
-    dicbio:confidenceLevel dicbio:probable .  # REVISAR (skill): "é um empréstimo do grego", afirmado sem ressalva
+    dicbio:etymologicalArgumentation "A forma latina é um empréstimo do grego κλειτορίς, -ίδος (*kleitorís, -ídos*), forma esta já atestada desde a Antiguidade com o mesmo sentido que o atual, em Rufo de Éfeso (séculos I-II d.C.), conforme informa o dicionário de Liddell, Scott e Jones. Assim, é possível que a forma grega já tenha passado para o latim em data mais remota; mas isso é improvável, visto que os dicionários de latim da Antiguidade que consultamos (Gaffiot e Oxford Latin Dictionary) não registram o termo."@pt ;
+    dicbio:confidenceLevel dicbio:certain .
 
 dbres:entry_kleitoris a ontolex:LexicalEntry ;
     dcterms:created "2026-12-04"^^xsd:date ;
@@ -80,7 +80,7 @@ dbres:entry_kleitoris a ontolex:LexicalEntry ;
         dbauth:bruno_maroneze ;
     dcterms:language glotto:gree1276 ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): feminino segundo a argumentação ("κλειτορίς, -ίδος")
+    lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_kleitoris ;
     ontolex:sense dbres:entry_kleitoris_sense1 .
 

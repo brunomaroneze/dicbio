@@ -60,7 +60,6 @@ dbres:entry_branchia_sense1 a ontolex:LexicalSense ;
     dicbio:hasAttestation dbres:attestation_branchia_sense1_old ;
     lemonety:etymology dbres:etym_branchia_lat .
 
-# REVISAR (skill): a fonte "OLD/LSJ" foi separada: o OLD atesta o latim (Plínio) e o LSJ atesta o grego (Aristóteles), na cadeia abaixo
 dbres:attestation_branchia_sense1_old a dicbio:Attestation ;
     dcterms:source dbsrc:source_old ;
     skos:note "O Oxford Latin Dictionary abona o termo em Plínio, o Velho."@pt ;

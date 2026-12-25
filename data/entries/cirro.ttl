@@ -35,7 +35,7 @@ dbres:entry_cirro a ontolex:LexicalEntry ;
         dbres:entry_cirro_sense2 .
 
 dbres:etym_cirro_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; OLD, Milne e Gronovius só atestam o étimo
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, especializado no latim científico
     dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim cirrus"; "o mais provável é que o étimo latino seja o mesmo" para as duas grafias
@@ -47,7 +47,7 @@ dbres:entry_cirrus a ontolex:LexicalEntry ;
     dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    lexinfo:gender lexinfo:masculine ;  # REVISAR (skill): L&S "cirrus, i, m."
+    lexinfo:gender lexinfo:masculine ;
     ontolex:canonicalForm dbres:form_cirrus ;
     ontolex:otherForm dbres:form_cirrhus_lat ;  # REVISAR (skill): grafia do latim científico citada na argumentação
     ontolex:sense dbres:entry_cirrus_sense1,

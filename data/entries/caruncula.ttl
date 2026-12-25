@@ -36,10 +36,10 @@ dbres:entry_caruncula a ontolex:LexicalEntry ;
         dbres:entry_caruncula_sense3 .
 
 dbres:etym_caruncula_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; OLD, Winslow e Degravers só atestam o étimo
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:matheus_casarin ;
-    dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): "entrou em português pela via erudita"
+    dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): "O étimo é o latim caruncula" sem ressalva; "provavelmente" só na hipótese sobre a fonte de Vandelli
     dicbio:semanticEtymon dbres:entry_caruncula_lat_sense2 ;  # REVISAR (skill): aponta para o sentido de "protuberância" (sense2); a acepção falsa "carúncula seminal" (modelo antigo) foi retirada daqui
     dicbio:etymologicalArgumentation "O étimo é o latim *caruncula*, que tinha, na Antiguidade, o sentido de “pequeno pedaço de carne”, mas já aparece, em Celso (“De Medicina” 6.8.2.A, citado pelo Oxford Language Dictionary), com o sentido de “protuberância” (especificamente dentro das narinas). A palavra entrou em português pela via erudita (como fica evidenciado pela conservação do -u- postônico). No latim científico, *caruncula* parece ter sido empregada para nomear diversas estruturas anatômicas. Por exemplo, a expressão “caruncula lacrymalis” é empregada para nomear as estruturas que produzem as lágrimas no “Treatise of the human eye” de Peter Degravers (1780 - https://www.google.com.br/books/edition/A_complete_physico_medical_and_chirurgic/0Q1eAAAAcAAJ); na obra “An Anatomical Exposition of the Structure of the Human Body”, de James Benignus Winslow (1756 - https://www.google.com.br/books/edition/An_Anatomical_Exposition_of_the_Structur/vq-wTrSjhGQC), *caruncula* designa uma estrutura presente na próstata. Assim, Vandelli provavelmente buscou esse termo no latim científico para designar diversas estruturas anatômicas animais."@pt .
@@ -50,7 +50,7 @@ dbres:entry_caruncula_lat a ontolex:LexicalEntry ;
         dbauth:matheus_casarin ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): L&S "căruncŭla, ae, f."
+    lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_caruncula_lat ;
     ontolex:sense dbres:entry_caruncula_lat_sense1,
         dbres:entry_caruncula_lat_sense2 .

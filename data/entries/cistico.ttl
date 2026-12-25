@@ -37,14 +37,13 @@ dbres:etym_cistico_sense1_h1 a lemonety:Etymology ;
     dicbio:etymologicalProcess dicbio:created ;
     dicbio:hasWordFormationRelation dbres:cistico_derivation ;
     dicbio:etymologicalArgumentation "De acordo com o dicionário Houaiss, o adjetivo \"cístico\" é considerado uma formação vernácula, sendo formado pela combinação do radical \"cisto-\" com o sufixo \"-ico\"."@pt ;
-    dicbio:confidenceLevel dicbio:plausible .  # REVISAR (skill): o projeto contesta ("não necessariamente"), mas não refuta
+    dicbio:confidenceLevel dicbio:plausible .
 
 dbres:cistico_derivation a morph:WordFormationRelation ;
     vartrans:source dbres:entry_cisto_radical ;
     vartrans:target dbres:entry_cistico ;
     vartrans:category dicbio:Suffixation .
 
-# Radical (lexinfo:RootMorph), sem classe gramatical, como no verbete branquióstego.
 dbres:entry_cisto_radical a ontolex:LexicalEntry, lexinfo:RootMorph ;
     dcterms:language glotto:port1283 ;
     dcterms:created "2026-12-04"^^xsd:date ;
@@ -65,20 +64,20 @@ dbres:etym_cisto_radical_sense1 a lemonety:Etymology ;
     dicbio:confidenceLevel dicbio:notApplicable .
 
 dbres:etym_cistico_sense1_h2 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): hipótese do projeto, contra o Houaiss; König só atesta o étimo
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:fabiani_goncalves ;
     dicbio:etymologicalProcess dicbio:borrowed ;
     dicbio:semanticEtymon dbres:entry_cysticus_sense1 ;
     dicbio:etymologicalArgumentation "A forma \"cysticus\" não consta nos dicionários Gaffiot, Oxford Latin Dictionary e Lexicon Totius Latinitatis. No entanto, a expressão \"bilis cystica\" já aparece em latim científico, por exemplo, na obra \"Regnum animale, sectionibus 3\" de Emanuel König de 1698 (https://www.google.com.br/books/edition/Emanuelis_K%C3%B6nig_Regnum_animale_sectioni/xwMPRS1BbiUC). Dessa forma, é possível que o étimo da forma portuguesa seja o latim científico, e não necessariamente uma formação vernácula, ao contrário do que é sugerido pelo dicionário Houaiss."@pt ;
-    dicbio:confidenceLevel dicbio:plausible .  # REVISAR (skill): "é possível que o étimo … seja o latim científico"
+    dicbio:confidenceLevel dicbio:plausible .
 
 dbres:entry_cysticus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze,
         dbauth:fabiani_goncalves ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR (skill): adjetivo pela expressão "bilis cystica"; não está no L&S
+    lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_cysticus ;
     ontolex:sense dbres:entry_cysticus_sense1 .
 

@@ -29,7 +29,7 @@ dbres:entry_coarctado a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_coarctado_sense1 .
 
 dbres:etym_coarctado_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:source_houaiss ;  # REVISAR (skill): "Conforme informa o Dicionário Houaiss, o étimo é…"
+    dcterms:source dbsrc:source_houaiss ;
     dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, já usado na Botânica no latim do séc. XVIII
     dicbio:confidenceLevel dicbio:probable ;  # REVISAR (skill): afirmação direta, com apoio do Houaiss e da atestação em Vandelli
     dicbio:semanticEtymon dbres:entry_coarctatus_sense1 ;
@@ -39,7 +39,7 @@ dbres:entry_coarctatus a ontolex:LexicalEntry ;
     dcterms:created "2026-11-15"^^xsd:date ;
     dcterms:creator dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
-    lexinfo:partOfSpeech lexinfo:adjective ;  # REVISAR (skill): particípio passado de coarctare usado como adjetivo ("coarctatus, a, um"); não está no L&S
+    lexinfo:partOfSpeech lexinfo:adjective ;
     ontolex:canonicalForm dbres:form_coarctatus ;
     ontolex:sense dbres:entry_coarctatus_sense1 .
 

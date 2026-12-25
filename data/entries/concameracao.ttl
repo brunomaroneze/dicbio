@@ -34,7 +34,7 @@ dbres:entry_concameracao a ontolex:LexicalEntry ;
     ontolex:sense dbres:entry_concameracao_sense1 .
 
 dbres:etym_concameracao_sense1 a lemonety:Etymology ;
-    dcterms:source dbsrc:dicbio_project ;  # REVISAR (skill): argumentação do projeto; o OLD e Klein só atestam o étimo
+    dcterms:source dbsrc:dicbio_project ;
     dcterms:creator dbauth:ana_menegassi_rocha,
         dbauth:bruno_maroneze ;
     dicbio:etymologicalProcess dicbio:borrowed ;  # REVISAR (skill): étimo latino, com o sentido de Vandelli já no latim científico
@@ -48,7 +48,7 @@ dbres:entry_concameratio a ontolex:LexicalEntry ;
         dbauth:bruno_maroneze ;
     dcterms:language glotto:lati1261 ;
     lexinfo:partOfSpeech lexinfo:noun ;
-    lexinfo:gender lexinfo:feminine ;  # REVISAR (skill): L&S "concameratio, ōnis, f."
+    lexinfo:gender lexinfo:feminine ;
     ontolex:canonicalForm dbres:form_concameratio ;
     ontolex:sense dbres:entry_concameratio_sense1,
         dbres:entry_concameratio_sense2 .
@@ -58,15 +58,16 @@ dbres:form_concameratio a ontolex:Form ;
 
 # REVISAR (skill): uma acepção por sentido, conforme a nota antiga: "abóbada" na Antiguidade (sense1) e "cavidade em forma de abóbada" no latim científico (sense2).
 dbres:entry_concameratio_sense1 a ontolex:LexicalSense ;
-    skos:definition "Abóbada, arcada."@pt ;  # REVISAR (skill): glosa dada na argumentação
+    skos:definition "Abóbada, arcada."@pt ;
     dicbio:hasAttestation dbres:attestation_concameratio_sense1_old .
 
 dbres:attestation_concameratio_sense1_old a dicbio:Attestation ;
-    dcterms:source dbsrc:source_old ;  # REVISAR (skill): a data -0020 estava com a fonte de Klein; atribuí-a ao OLD, citado na argumentação (o L&S abona em Vitrúvio)
+    dcterms:source dbsrc:source_old ;
+    skos:note "O dicionário OLD abona o termo em Vitrúvio."@pt ;
     dicbio:attestationDate "-0020"^^xsd:gYear .
 
 dbres:entry_concameratio_sense2 a ontolex:LexicalSense ;
-    skos:definition "Cavidade em forma de abóbada presente em estruturas animais e vegetais."@pt ;  # REVISAR (skill): sentido de Vandelli, segundo a nota antiga; mesma redação da acepção portuguesa
+    skos:definition "Cavidade em forma de abóbada presente em estruturas animais e vegetais."@pt ;
     dicbio:hasAttestation dbres:attestation_concameratio_sense2_klein_tentamen_1753 .
 
 dbres:attestation_concameratio_sense2_klein_tentamen_1753 a dicbio:Attestation ;
