@@ -31,7 +31,6 @@ alteradas na tabela são mantidas.
 """
 import argparse
 import csv
-import os
 import re
 import sys
 import unicodedata
@@ -40,6 +39,9 @@ from html import unescape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+from dicbio.caminhos import pasta_das_obras  # noqa: E402
+
 DECISOES = RAIZ / 'data' / 'primeiras_atestacoes_decisoes.csv'
 SAIDA = RAIZ / 'relatorios' / 'primeiras_atestacoes.csv'
 
@@ -361,13 +363,10 @@ def ler_tabela_anterior(caminho):
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     argumentos = argparse.ArgumentParser(description='Primeiras atestações dos verbetes no córpus.')
-    argumentos.add_argument('--corpus', type=Path, help='pasta do repositório do córpus')
+    argumentos.add_argument('--corpus', type=Path, help='pasta do repositório do córpus (padrão: ver dicbio/caminhos.py)')
     argumentos.add_argument('--saida', type=Path, default=SAIDA)
     args = argumentos.parse_args()
-    corpus = args.corpus or next(
-        (p for p in (Path(os.environ.get('CORPUS_DIR') or RAIZ / 'corpus'), RAIZ / 'corpus')
-         if (p / 'obras').is_dir()), RAIZ.parent / 'corpusHistoricoMedicina')
-    pasta = corpus / 'obras'
+    pasta = args.corpus / 'obras' if args.corpus else pasta_das_obras()
     if not pasta.is_dir():
         sys.exit(f'Não achei a pasta das obras: {pasta} (use --corpus)')
 
