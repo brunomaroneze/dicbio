@@ -139,7 +139,7 @@ server {
         alias $BASE/atual/mediafiles/;
     }
     # Só as obras com imagens liberadas (OBRAS_COM_IMAGENS, em dicbio/settings.py).
-    location ~ ^/imagens/((?:bluteau01|bluteau02|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
+    location ~ ^/imagens/((?:bluteau0[1-9]|bluteau10|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
         alias $IMAGENS/\$1;
         add_header Cache-Control "public, max-age=604800";
     }
@@ -184,7 +184,7 @@ server {
         add_header Cache-Control "public, max-age=3600";
     }
     # Só as obras com imagens liberadas (OBRAS_COM_IMAGENS, em dicbio/settings.py).
-    location ~ ^/imagens/((?:bluteau01|bluteau02|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
+    location ~ ^/imagens/((?:bluteau0[1-9]|bluteau10|carvalhoaviso|diciovandelli|fazendeiroimbert|observSemmedo)_imagens/.+)\$ {
         alias $IMAGENS/\$1;
         add_header Cache-Control "public, max-age=604800";
     }

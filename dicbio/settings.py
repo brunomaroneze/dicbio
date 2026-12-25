@@ -200,6 +200,30 @@ OBRAS_COM_IMAGENS = {
     'bluteau02': (
         'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
         'https://archive.org/details/002994-02-completo', 'domínio público'),
+    'bluteau03': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-03-completo', 'domínio público'),
+    'bluteau04': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-04-completo', 'domínio público'),
+    'bluteau05': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-05-completo', 'domínio público'),
+    'bluteau06': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-06-completo', 'domínio público'),
+    'bluteau07': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-07-completo', 'domínio público'),
+    'bluteau08': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-08-completo', 'domínio público'),
+    'bluteau09': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-09-completo', 'domínio público'),
+    'bluteau10': (
+        'Biblioteca Brasiliana Guita e José Mindlin (USP), via Internet Archive',
+        'https://archive.org/details/002994-10-completo', 'domínio público'),
 }
 
 # --- Configuração de Cache ---
